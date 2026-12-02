@@ -522,8 +522,9 @@ function tools() {
     var conc = amt / bv, mlhr = perHrBag / conc;
     steps.push('Concentration ' + fmt(amt, 3) + ' ' + bu + ' ÷ ' + fmt(bv, 1) + ' mL = ' + fmt(conc, 4) + ' ' + bu + '/mL');
     steps.push(fmt(perHrBag, 4) + ' ' + bu + '/hr ÷ ' + fmt(conc, 4) + ' ' + bu + '/mL = ' + fmt(mlhr, 2) + ' mL/hr');
-    o.innerHTML = '<div class="big">' + fmt(mlhr, 1) + ' <small>mL/hr</small></div>' +
-      '<div class="muted">On a ' + df + ' gtt/mL set: ' + fmt(mlhr * df / 60, 0) + ' gtt/min</div>' +
+    steps.push(fmt(mlhr, 2) + ' mL/hr × ' + df + ' gtt/mL ÷ 60 min = ' + fmt(mlhr * df / 60, 1) + ' gtt/min');
+    o.innerHTML = '<div class="big">' + fmt(mlhr * df / 60, 0) + ' <small>gtt/min</small></div>' +
+      '<div class="muted">On a ' + df + ' gtt/mL set · ' + fmt(mlhr, 1) + ' mL/hr</div>' +
       '<ol class="work">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
   }
   ['fv', 'ft', 'fu', 'df', 'id', 'iu', 'ba', 'bu', 'bv'].forEach(function (id) { $(id).addEventListener('input', runDrip); $(id).addEventListener('change', runDrip); });
