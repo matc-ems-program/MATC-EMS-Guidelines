@@ -14,6 +14,6 @@ description: Potent synthetic opioid agonist used for moderate-to-severe acute p
 * **Class:** Synthetic opioid analgesic
 * **Indications:** Moderate to severe acute pain
 * **Dosing:**
-* **Adult:** 0.5–1 mg IV/IM (or 0.015 mg/kg IV/IO/IM; max initial 1 mg)
+* **Adult:** 0.015 mg/kg IV/IO/IM; max initial 2 mg, max cumulative 4 mg
 * **Contraindications:** Respiratory depression, hypotension, paralytic ileus, acute bronchial asthma, hypersensitivity
 * **Protocols:** See: medical-pain-management, See: tox-airway-respiratory-irritants
