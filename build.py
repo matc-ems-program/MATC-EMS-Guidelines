@@ -272,6 +272,8 @@ def load():
             meta, body = parse_frontmatter(text)
             if not meta:
                 skipped.append(rel); warn("SKIPPED          %s (no frontmatter)" % rel); continue
+            body = re.sub(r"^[ \t]*<!--.*?-->[ \t]*\n?", "", body, flags=re.S | re.M)   # whole-line comments
+            body = re.sub(r"<!--.*?-->", "", body, flags=re.S)                          # inline comments
             if HIDE_NEMSIS: body = strip_nemsis(body)
             stem = fn[:-3]
             is_med = "medication" in meta
