@@ -127,6 +127,9 @@ code { font-size: .88em; background: var(--bg); padding: 1px 4px; border-radius:
 .card.dosing { border-left: 4px solid var(--m); }
 .card.contra { background: var(--bad-soft); border-color: transparent; border-left: 4px solid var(--bad); }
 .card.contra h3 { color: var(--bad); }
+.card.warn { background: var(--warn-soft); border-color: transparent; border-left: 4px solid var(--warn); }
+.card.warn h3 { color: var(--warn); }
+.card.warn h3::before { content: "\26A0\FE0E"; }
 .dose { border-top: 1px solid var(--line); padding: 9px 0; }
 .dose:first-of-type { border-top: 0; padding-top: 2px; }
 .dose .dl { font-weight: 700; }
@@ -316,7 +319,7 @@ function medication(it) {
       if (l.indexOf('brand') === 0 && f.value) h = h.replace('</div><div class="doc">', '<div class="meta">' + esc(f.label) + ': ' + f.value + '</div></div><div class="doc">');
       return;
     }
-    var cls = l === 'dosing' ? ' dosing' : /contraind/.test(l) ? ' contra' : '';
+    var cls = l === 'dosing' ? ' dosing' : /contraind/.test(l) ? ' contra' : /warning|precaution/.test(l) ? ' warn' : '';
     h += '<div class="card' + cls + '"><h3>' + esc(f.label) + '</h3>' + (f.value ? '<div>' + f.value + '</div>' : '');
     f.items.forEach(function (d) {
       h += '<div class="dose">' + (d.label ? '<div class="dl">' + d.label + '</div>' : '') + '<div class="dv">' +

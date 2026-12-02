@@ -30,7 +30,7 @@ MED_SECTION = "Formulary"
 # Bullet labels on a medication page that are fields of their own (everything else after
 # "Dosing:" is treated as a dose line, because the source files list doses un-indented).
 MED_FIELDS = ["Brand Name", "Brand Names", "Class", "Mechanism of Action", "Indications", "Dosing",
-              "Contraindications", "Precautions", "Warnings", "Side Effects", "Adverse Effects",
+              "Contraindications", "Precautions", "Warning", "Warnings", "Black Box Warning", "Side Effects", "Adverse Effects",
               "Onset", "Duration", "Pregnancy", "Notes", "Special Considerations", "Protocols"]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
