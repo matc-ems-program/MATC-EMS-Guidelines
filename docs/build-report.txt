@@ -1,5 +1,0 @@
-EMS Guideline Reference build 3692d5bd91  (2026-12-02 02:31)
-71 guidelines in 9 sections, 61 medications
-0 broken link target(s), 0 other warning(s)
-
-No problems found.
