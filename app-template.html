@@ -105,6 +105,12 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .doc h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 4px; }
 .doc ul, .doc ol { padding-left: 1.3em; margin: 4px 0 8px; }
 .doc li { margin: 5px 0; }
+/* nested numbered lists: 1. a. i. 1. */
+.doc ol { list-style-type: decimal; }
+.doc ol ol { list-style-type: lower-alpha; }
+.doc ol ol ol { list-style-type: lower-roman; }
+.doc ol ol ol ol { list-style-type: decimal; }
+.doc li > ol, .doc li > ul { margin: 4px 0 2px; }
 .doc p { margin: 6px 0; }
 .doc .s-patient-safety-considerations { background: var(--warn-soft); border-color: transparent; border-left: 4px solid var(--warn); }
 .doc .s-patient-safety-considerations h2 { color: var(--warn); }
