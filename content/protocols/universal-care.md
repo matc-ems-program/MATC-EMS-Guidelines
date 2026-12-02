@@ -27,11 +27,11 @@ description: "Foundational guideline for all EMS patient encounters covering sce
 ### Assessment
 1. **Assess scene safety:** <!--Evaluate hazards, remove patient from danger before care, determine patient count and mechanism/source, request resources, or declare MCI per-->
    1. Evaluate for hazards to EMS personnel, patient, or bystanders
-      1. Safely remove patient from hazards prior to beginning medical care
-      1. Determine # of Patients
-      1. Determine Mechanism of Injury/Nature of Illness
-      1. Request additional Resources as needed
-      1. Consider declaration of Mass Casualty Incident as Needed [Trauma Mass Casualty Incident](trauma-mci.md)
+   1. Safely remove patient from hazards prior to beginning medical care
+   1. Determine # of Patients
+   1. Determine Mechanism of Injury/Nature of Illness
+   1. Request additional Resources as needed
+   1. Consider declaration of Mass Casualty Incident as Needed [Trauma Mass Casualty Incident](trauma-mci.md)
 2. **Use appropriate PPE & visibility:**
    2. Consider Suspected or Confirmed Hazards on Scene; Wear Hi-Vis, Reflective Apparel when operating at night, or near roadways.
    2. Consider Suspected or Confirmed Highly Contagious Infectious Disease (e.g., Contact, Droplet, or Airborne)
