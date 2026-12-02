@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__APP_NAME__</title>
+<meta name="theme-color" content="__THEME__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="__APP_NAME__">
+<link rel="icon" href="__FAVICON__">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root {
+  /* colours taken from the program logo: black field, orange trim, MATC blue, white */
+  --bar: __THEME__; --orange: #f89720; --blue: #1885c9;
+  --bg: #f4f4f2; --card: #fff; --text: #14181c; --muted: #5d656d; --line: #dfe1e3;
+  --p: #12679f; --p-soft: #e3f0f9; --m: #b35f00; --m-soft: #fff0dd; --warn: #7a6200; --warn-soft: #fdf6d2;
+  --bad: #b3261e; --bad-soft: #fdecea; --info-soft: #e9f3fa; --mark: #ffe08a; --tab-on: #b35f00;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #08090a; --card: #15181b; --text: #eceeef; --muted: #9aa2a9; --line: #2a2f34;
+    --p: #5cb2ea; --p-soft: #10263a; --m: #f89720; --m-soft: #33210a; --warn: #f3d34a; --warn-soft: #2a250c;
+    --bad: #ff8a80; --bad-soft: #3a1b1a; --info-soft: #0f2233; --mark: #6b5212; --tab-on: #f89720; }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; } html.fs1 { font-size: 18px; } html.fs2 { font-size: 20px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.45;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom)); -webkit-text-size-adjust: 100%; }
+a { color: var(--p); }
+button { font: inherit; color: inherit; }
+
+/* app bar */
+header { position: sticky; top: 0; z-index: 10; background: var(--bar); color: #fff;
+  padding: calc(6px + env(safe-area-inset-top)) 12px 10px; border-bottom: 3px solid var(--orange); box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.bar { display: flex; align-items: center; gap: 6px; min-height: 40px; }
+.bar h1 { flex: 1; text-align: center; font-size: 1.05rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 650; }
+.ib { background: none; border: 0; color: #fff; min-width: 40px; height: 40px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
+.ib:active { background: rgba(255,255,255,.15); }
+#back[hidden] { display: inline-block; visibility: hidden; }  /* keeps the title centred */
+.search { position: relative; margin-top: 4px; }
+.search input:focus { box-shadow: 0 0 0 2px var(--orange); }
+.search input { width: 100%; border: 0; border-radius: 10px; padding: 10px 38px 10px 36px; font-size: 1rem;
+  background: rgba(255,255,255,.95); color: #111; outline: none; -webkit-appearance: none; }
+.search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: .55; }
+.search .clr { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); color: #555; font-size: 1.1rem; }
+
+main { max-width: 760px; margin: 0 auto; padding: 12px 12px 24px; }
+
+/* tab bar */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; background: var(--card);
+  border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+nav.tabs a { flex: 1; text-align: center; padding: 8px 0 7px; font-size: .72rem; color: var(--muted); text-decoration: none; font-weight: 600; }
+nav.tabs a span { display: block; font-size: 1.25rem; line-height: 1.2; }
+nav.tabs a.on { color: var(--tab-on); }
+
+/* lists */
+.group { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; overflow: hidden; }
+.group > summary, .ghead { list-style: none; cursor: pointer; padding: 13px 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary::after { content: "›"; margin-left: auto; color: var(--muted); font-size: 1.3rem; transition: transform .15s; }
+.group[open] > summary::after { transform: rotate(90deg); }
+.count { color: var(--muted); font-weight: 500; font-size: .85rem; }
+.row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--line);
+  text-decoration: none; color: var(--text); min-height: 48px; }
+.row:active { background: var(--p-soft); }
+.row .tx { flex: 1; min-width: 0; }
+.row .t { font-weight: 600; }
+.row .sub { color: var(--muted); font-size: .84rem; margin-top: 1px; }
+.row .snip { color: var(--muted); font-size: .82rem; margin-top: 3px; }
+.row::after { content: "›"; color: var(--muted); font-size: 1.2rem; }
+.badge { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: .7rem; font-weight: 800; }
+.badge.p { background: var(--p-soft); color: var(--p); } .badge.m { background: var(--m-soft); color: var(--m); }
+.letter { padding: 6px 14px; font-size: .8rem; font-weight: 800; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+.brand { text-align: center; padding: 10px 0 4px; }
+.brand img { width: 132px; height: auto; display: inline-block; filter: drop-shadow(0 2px 6px rgba(0,0,0,.2)); }
+.lead { color: var(--muted); font-size: .88rem; margin: 2px 2px 12px; }
+.empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+
+/* detail */
+.hero { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; border-top: 4px solid var(--p); }
+.hero.m { border-top-color: var(--m); }
+.hero h2 { margin: 6px 0 4px; font-size: 1.45rem; line-height: 1.2; }
+.hero .top { display: flex; align-items: center; gap: 8px; }
+.chip { display: inline-block; font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; text-decoration: none;
+  background: var(--p-soft); color: var(--p); }
+.m .chip, .chip.m { background: var(--m-soft); color: var(--m); }
+.star { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; font-size: .82rem; cursor: pointer; color: var(--muted); }
+.star.on { color: #c78a00; border-color: #e6b84a; }
+.aka, .meta { color: var(--muted); font-size: .86rem; margin-top: 4px; }
+.desc { margin: 8px 0 0; font-size: .93rem; }
+.medbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.medbar b { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-right: 2px; }
+.medbar .chip { font-size: .84rem; padding: 5px 11px; }
+.jumps { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.jumps::-webkit-scrollbar { display: none; }
+.jumps button { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 12px; font-size: .82rem; cursor: pointer; white-space: nowrap; }
+
+.doc .sec, .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px; margin-bottom: 10px; scroll-margin-top: 130px; }
+.doc h2, .card h3 { font-size: 1.05rem; margin: 10px 0 6px; }
+.doc h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 4px; }
+.doc ul, .doc ol { padding-left: 1.3em; margin: 4px 0 8px; }
+.doc li { margin: 5px 0; }
+.doc p { margin: 6px 0; }
+.doc .s-patient-safety-considerations { background: var(--warn-soft); border-color: transparent; border-left: 4px solid var(--warn); }
+.doc .s-patient-safety-considerations h2 { color: var(--warn); }
+.doc .s-notes-educational-pearls { background: var(--info-soft); border-color: transparent; border-left: 4px solid var(--p); }
+.doc .s-quality-improvement { opacity: .9; }
+.doc .s-related-protocols ul { list-style: none; padding: 0; }
+.doc .s-related-protocols li { margin: 0; border-top: 1px solid var(--line); }
+.doc .s-related-protocols li:first-child { border-top: 0; }
+.doc .s-related-protocols li > a, .doc .s-related-protocols li > .missing { display: block; padding: 10px 0; }
+a.medlink { color: var(--m); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.missing { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; }
+.s-related-protocols .missing::after, .reflist .missing::after { content: "not in this build"; margin-left: 6px; font-size: .72em; padding: 1px 6px; border-radius: 99px; background: var(--bg); display: inline-block; text-decoration: none; }
+.tbl { overflow-x: auto; } table { border-collapse: collapse; font-size: .9rem; margin: 6px 0; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+blockquote { margin: 8px 0; padding: 4px 12px; border-left: 3px solid var(--line); color: var(--muted); }
+code { font-size: .88em; background: var(--bg); padding: 1px 4px; border-radius: 4px; }
+
+/* medication cards */
+.card h3 { display: flex; align-items: center; gap: 6px; }
+.card.dosing { border-left: 4px solid var(--m); }
+.card.contra { background: var(--bad-soft); border-color: transparent; border-left: 4px solid var(--bad); }
+.card.contra h3 { color: var(--bad); }
+.dose { border-top: 1px solid var(--line); padding: 9px 0; }
+.dose:first-of-type { border-top: 0; padding-top: 2px; }
+.dose .dl { font-weight: 700; }
+.dose .dv { margin-top: 2px; }
+.dose .dv div + div { margin-top: 3px; }
+.dose .k { display: inline-block; min-width: 0; font-weight: 600; color: var(--m); margin-right: 4px; }
+.reflist a, .reflist span { display: block; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.reflist a:first-child, .reflist span:first-child { border-top: 0; }
+.reflist small { display: block; color: var(--muted); font-size: .8rem; }
+
+footer.disc { color: var(--muted); font-size: .76rem; text-align: center; margin: 18px 8px 0; }
+.howto { font-size: .9rem; } .howto p { margin: 6px 0; }
+.btn { border: 0; background: var(--p); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <button class="ib" id="back" aria-label="Back" hidden>&#8592;</button>
+    <h1 id="ttl">__APP_NAME__</h1>
+    <button class="ib" id="fs" aria-label="Text size" title="Text size" style="font-size:1rem;font-weight:700">Aa</button>
+  </div>
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="Search guidelines, meds, aliases…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <button class="ib clr" id="clr" aria-label="Clear search" hidden>&#10005;</button>
+  </div>
+</header>
+<main id="view"></main>
+<nav class="tabs">
+  <a href="#/" data-tab="p"><span>&#128203;</span>Guidelines</a>
+  <a href="#/meds" data-tab="m"><span>&#128138;</span>Medications</a>
+  <a href="#/saved" data-tab="s"><span>&#9733;</span>Saved</a>
+</nav>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+'use strict';
+var D = JSON.parse(document.getElementById('data').textContent);
+var VERSION = '__VERSION__', LOGO = '__LOGO__';
+var items = D.items, bySlug = {};
+items.forEach(function (it) { bySlug[it.t + '/' + it.s] = it; });
+var protos = items.filter(function (i) { return i.t === 'p'; });
+var meds = items.filter(function (i) { return i.t === 'm'; }).sort(byTitle);
+function byTitle(a, b) { return a.title.localeCompare(b.title); }
+
+/* storage that never throws (private mode, sandboxed previews) */
+var mem = {};
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem('epr.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } },
+  set: function (k, v) { mem[k] = v; try { localStorage.setItem('epr.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+var $ = function (id) { return document.getElementById(id); };
+var view = $('view'), q = $('q');
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function href(it) { return '#/' + it.t + '/' + it.s; }
+
+/* ---------- search ---------- */
+function norm(s) { return ' ' + String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+items.forEach(function (it) {
+  it._t = norm(it.title); it._a = it.al.map(norm); it._s = norm(it.sec + ' ' + (it.cls || ''));
+  it._d = norm(it.desc); it._x = norm(it.txt);
+});
+function search(query) {
+  var nq = norm(query).trim(); if (!nq) return [];
+  var toks = nq.split(' '), res = [];
+  items.forEach(function (it) {
+    var score = 0, body = [], alias = null;
+    for (var i = 0; i < toks.length; i++) {
+      var t = ' ' + toks[i], best = 0, al = null;
+      if (it._t.indexOf(t) > -1) best = 10;
+      else {
+        for (var j = 0; j < it._a.length; j++) if (it._a[j].indexOf(t) > -1) { best = 8; al = it.al[j]; break; }
+        if (!best && it._s.indexOf(t) > -1) best = 4;
+        else if (!best && it._d.indexOf(t) > -1) best = 3;
+        else if (!best && it._x.indexOf(t) > -1) { best = 1; body.push(toks[i]); }
+      }
+      if (!best) return;
+      if (al && !alias) alias = al;
+      score += best;
+    }
+    var full = ' ' + nq + ' ';
+    if (it._t === full) score += 30;
+    else if (it._t.indexOf(' ' + nq) === 0) score += 15;
+    if (it._a.indexOf(full) > -1) { score += 20; alias = it.al[it._a.indexOf(full)]; }
+    res.push({ it: it, score: score, alias: alias, body: body });
+  });
+  res.sort(function (a, b) { return b.score - a.score || byTitle(a.it, b.it); });
+  return res.slice(0, 60);
+}
+function snippet(txt, toks) {
+  var low = txt.toLowerCase(), at = -1, tok = '';
+  for (var i = 0; i < toks.length && at < 0; i++) { at = low.search(new RegExp('\\b' + toks[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); tok = toks[i]; }
+  if (at < 0) return '';
+  var a = Math.max(0, at - 50), b = Math.min(txt.length, at + 90);
+  var s = (a ? '…' : '') + txt.slice(a, b) + (b < txt.length ? '…' : '');
+  return hl(s, toks);
+}
+function hl(s, toks) {
+  var out = esc(s);
+  toks.forEach(function (t) { if (t.length > 1) out = out.replace(new RegExp('\\b(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
+  return out;
+}
+function row(it, extra) {
+  var sub = it.t === 'p' ? it.sec : (it.cls || 'Medication');
+  return '<a class="row" href="' + href(it) + '"><span class="badge ' + it.t + '">' + (it.t === 'p' ? 'G' : 'Rx') + '</span>' +
+    '<span class="tx"><div class="t">' + esc(it.title) + '</div><div class="sub">' + esc(sub) + '</div>' + (extra || '') + '</span></a>';
+}
+function renderSearch(query) {
+  var r = search(query), toks = norm(query).trim().split(' ');
+  setTitle('Search');
+  if (!r.length) { view.innerHTML = '<div class="empty">No matches for “' + esc(query) + '”.<br>Try a symptom, drug, brand name or abbreviation.</div>'; return; }
+  view.innerHTML = '<div class="lead">' + r.length + (r.length === 60 ? '+' : '') + ' result' + (r.length === 1 ? '' : 's') + '</div><div class="group">' +
+    r.map(function (x) {
+      var extra = '';
+      if (x.alias) extra = '<div class="snip">Also known as: ' + hl(x.alias, toks) + '</div>';
+      else if (x.body.length) extra = '<div class="snip">' + snippet(x.it.txt, x.body) + '</div>';
+      return row(x.it, extra);
+    }).join('').replace('class="row"', 'class="row" style="border-top:0"') + '</div>';
+}
+
+/* ---------- pages ---------- */
+function setTitle(t) { $('ttl').textContent = t; }
+var openSecs = store.get('open', null);
+function home() {
+  setTitle(D.name);
+  var html = (LOGO ? '<div class="brand"><img src="' + LOGO + '" alt="Program logo"></div>' : '') +
+    '<div class="lead"' + (LOGO ? ' style="text-align:center"' : '') + '>' + protos.length + ' guidelines · ' + meds.length + ' medications · tap a section</div>';
+  D.sections.forEach(function (sec) {
+    var list = protos.filter(function (p) { return p.sec === sec; }).sort(byTitle);
+    var open = openSecs ? openSecs.indexOf(sec) > -1 : false;
+    html += '<details class="group" data-sec="' + esc(sec) + '"' + (open ? ' open' : '') + '><summary>' + esc(sec) +
+      ' <span class="count">' + list.length + '</span></summary>' +
+      list.map(function (p) { return '<a class="row" href="' + href(p) + '"><span class="tx"><div class="t">' + esc(p.title) + '</div>' +
+        (p.al.length ? '<div class="sub">' + esc(p.al.slice(0, 4).join(' · ')) + '</div>' : '') + '</span></a>'; }).join('') + '</details>';
+  });
+  view.innerHTML = html + disclaimer();
+  view.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      openSecs = [].map.call(view.querySelectorAll('details[open]'), function (x) { return x.dataset.sec; });
+      store.set('open', openSecs);
+    });
+  });
+}
+function section(sec) {
+  setTitle(sec);
+  var list = protos.filter(function (p) { return p.sec === sec; }).sort(byTitle);
+  view.innerHTML = '<div class="group"><div class="ghead">' + esc(sec) + ' <span class="count">' + list.length + '</span></div>' +
+    list.map(function (p) { return row(p); }).join('') + '</div>' + disclaimer();
+}
+function medList() {
+  setTitle('Medications');
+  var html = '<div class="group">', last = '';
+  meds.forEach(function (m) {
+    var L = m.title.charAt(0).toUpperCase();
+    if (L !== last) { html += '<div class="letter"' + (last ? '' : ' style="border-top:0"') + '>' + L + '</div>'; last = L; }
+    html += row(m, m.al.length ? '<div class="snip">' + esc(m.al.join(', ')) + '</div>' : '');
+  });
+  view.innerHTML = html + '</div>' + disclaimer();
+}
+function starBtn(it) {
+  var on = favs().indexOf(it.t + '/' + it.s) > -1;
+  return '<button class="star' + (on ? ' on' : '') + '" id="star">' + (on ? '★ Saved' : '☆ Save') + '</button>';
+}
+function protocol(it) {
+  setTitle(it.sec);
+  var h = '<div class="hero"><div class="top"><a class="chip" href="#/s/' + encodeURIComponent(it.sec) + '">' + esc(it.sec) + '</a>' + starBtn(it) + '</div>' +
+    '<h2>' + esc(it.title) + '</h2>' +
+    (it.al.length ? '<div class="aka">Also: ' + esc(it.al.join(' · ')) + '</div>' : '') +
+    (it.upd ? '<div class="meta">Updated ' + esc(it.upd) + '</div>' : '');
+  if (it.meds.length) h += '<div class="medbar"><b>Meds</b>' + it.meds.map(function (m) { return '<a class="chip m" href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</div>';
+  h += '</div>';
+  if (it.jumps.length > 2) h += '<div class="jumps">' + it.jumps.map(function (j) { return '<button data-j="' + esc(j[0]) + '">' + esc(j[1]) + '</button>'; }).join('') + '</div>';
+  view.innerHTML = h + '<div class="doc">' + it.html + '</div>' + disclaimer();
+  view.querySelectorAll('.jumps button').forEach(function (b) {
+    b.onclick = function () { var el = view.querySelector('.s-' + b.dataset.j); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  });
+}
+function medication(it) {
+  setTitle('Medication');
+  var h = '<div class="hero m"><div class="top"><span class="chip">Medication</span>' + starBtn(it) + '</div><h2>' + esc(it.title) + '</h2>' +
+    (it.cls ? '<div class="aka">' + esc(it.cls) + '</div>' : '') + '</div><div class="doc">';
+  it.fields.forEach(function (f) {
+    var l = f.label.toLowerCase();
+    if (l === 'class' || l.indexOf('brand') === 0) {
+      if (l.indexOf('brand') === 0 && f.value) h = h.replace('</div><div class="doc">', '<div class="meta">' + esc(f.label) + ': ' + f.value + '</div></div><div class="doc">');
+      return;
+    }
+    var cls = l === 'dosing' ? ' dosing' : /contraind/.test(l) ? ' contra' : '';
+    h += '<div class="card' + cls + '"><h3>' + esc(f.label) + '</h3>' + (f.value ? '<div>' + f.value + '</div>' : '');
+    f.items.forEach(function (d) {
+      h += '<div class="dose">' + (d.label ? '<div class="dl">' + d.label + '</div>' : '') + '<div class="dv">' +
+        d.lines.map(function (x) { return '<div>' + (x[0] ? '<span class="k">' + esc(x[0]) + ':</span>' : '') + x[1] + '</div>'; }).join('') + '</div></div>';
+    });
+    h += '</div>';
+  });
+  if (it.html) h += '<div class="card">' + it.html + '</div>';
+  if (it.refs.length) h += '<div class="card"><h3>Used in guidelines</h3><div class="reflist">' + it.refs.map(function (r) {
+    return r.href ? '<a href="' + r.href + '">' + esc(r.title) + '<small>' + esc(r.sec) + '</small></a>'
+                  : '<span class="missing" title="Not in this build">' + esc(r.title) + '</span>';
+  }).join('') + '</div></div>';
+  view.innerHTML = h + '</div>' + disclaimer();
+}
+function favs() { return store.get('favs', []); }
+function saved() {
+  setTitle('Saved');
+  var f = favs().map(function (k) { return bySlug[k]; }).filter(Boolean);
+  var r = store.get('recent', []).map(function (k) { return bySlug[k]; }).filter(Boolean);
+  var h = '<div class="group"><div class="ghead">★ Saved <span class="count">' + f.length + '</span></div>' +
+    (f.length ? f.map(function (x) { return row(x); }).join('') : '<div class="row" style="color:var(--muted)">Tap ☆ Save on any guideline or medication to pin it here.</div>') + '</div>';
+  if (r.length) h += '<div class="group"><div class="ghead">Recently viewed</div>' + r.map(function (x) { return row(x); }).join('') + '</div>';
+  h += '<div class="card howto"><h3>Add to your home screen</h3>' +
+    '<p><b>iPhone (Safari):</b> tap the Share button, then <i>Add to Home Screen</i>.</p>' +
+    '<p><b>Android (Chrome):</b> tap ⋮, then <i>Install app</i> or <i>Add to Home screen</i>.</p>' +
+    '<p>Once added, it opens full screen and works without signal.</p>' +
+    (installEvt ? '<p><button class="btn" id="inst">Install app</button></p>' : '') + '</div>';
+  view.innerHTML = h + disclaimer();
+  var b = $('inst'); if (b) b.onclick = function () { installEvt.prompt(); installEvt = null; };
+}
+function disclaimer() { return '<footer class="disc">' + esc(D.disclaimer) + '<br>Build ' + esc(D.built) + ' · ' + VERSION + '</footer>'; }
+
+/* ---------- routing ---------- */
+var scrollPos = {};
+function route() {
+  var h = location.hash || '#/', m;
+  var tab = 'p';
+  $('back').hidden = (h === '#/' || h === '#/meds' || h === '#/saved' || h === '');
+  if ((m = h.match(/^#\/([pm])\/(.+)$/))) {
+    var it = bySlug[m[1] + '/' + decodeURIComponent(m[2])];
+    if (!it) { view.innerHTML = '<div class="empty">That page isn’t in this build.</div>'; }
+    else {
+      (it.t === 'p' ? protocol : medication)(it);
+      var key = it.t + '/' + it.s, rec = store.get('recent', []).filter(function (k) { return k !== key; });
+      rec.unshift(key); store.set('recent', rec.slice(0, 12));
+      var sb = $('star');
+      if (sb) sb.onclick = function () {
+        var f = favs(), i = f.indexOf(key);
+        if (i > -1) f.splice(i, 1); else f.unshift(key);
+        store.set('favs', f); sb.outerHTML = starBtn(it); route.rebind(it);
+      };
+    }
+    tab = m[1];
+  } else if ((m = h.match(/^#\/s\/(.+)$/))) section(decodeURIComponent(m[1]));
+  else if (h === '#/meds') { medList(); tab = 'm'; }
+  else if (h === '#/saved') { saved(); tab = 's'; }
+  else home();
+  document.querySelectorAll('nav.tabs a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === tab); });
+  window.scrollTo(0, scrollPos[h] || 0);
+}
+route.rebind = function (it) {   // re-attach the star handler after it is redrawn
+  var sb = $('star'), key = it.t + '/' + it.s;
+  sb.onclick = function () { var f = favs(), i = f.indexOf(key); if (i > -1) f.splice(i, 1); else f.unshift(key); store.set('favs', f); sb.outerHTML = starBtn(it); route.rebind(it); };
+};
+var current = location.hash || '#/';
+window.addEventListener('hashchange', function () {
+  scrollPos[current] = window.scrollY; current = location.hash || '#/';
+  if (q.value) { q.value = ''; $('clr').hidden = true; }
+  route();
+});
+document.addEventListener('click', function (e) {          // links open at the top; Back restores position
+  var a = e.target.closest && e.target.closest('a[href^="#/"]');
+  if (a) delete scrollPos[a.getAttribute('href')];
+});
+$('back').onclick = function () { if (history.length > 1) history.back(); else location.hash = '#/'; };
+
+var timer;
+q.addEventListener('input', function () {
+  $('clr').hidden = !q.value;
+  clearTimeout(timer);
+  timer = setTimeout(function () { if (q.value.trim()) { renderSearch(q.value); window.scrollTo(0, 0); } else route(); }, 80);
+});
+q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
+$('clr').onclick = function () { q.value = ''; $('clr').hidden = true; route(); q.focus(); };
+
+var fs = store.get('fs', 0);
+function applyFs() { document.documentElement.className = fs ? 'fs' + fs : ''; }
+$('fs').onclick = function () { fs = (fs + 1) % 3; store.set('fs', fs); applyFs(); };
+applyFs();
+
+var installEvt = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+}
+route();
+var pre = new URLSearchParams(location.search).get('q');   // ?q=croup opens with a search
+if (pre) { q.value = pre; $('clr').hidden = false; renderSearch(pre); }
+})();
+</script>
+</body>
+</html>
