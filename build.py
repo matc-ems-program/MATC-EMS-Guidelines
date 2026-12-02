@@ -496,7 +496,7 @@ def star_inside(x, y, size):
     return False
 
 def png_icon(size):
-    bg, fg = (0x12, 0x35, 0x5b), (255, 255, 255)
+    bg, fg = (0x05, 0x07, 0x08), (0x18, 0x85, 0xc9)
     raw = bytearray()
     ss = [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)]
     for y in range(size):
@@ -510,8 +510,8 @@ def png_icon(size):
 
 def svg_icon():
     bars = "".join('<rect x="19" y="5.5" width="10" height="37" rx="1" transform="rotate(%d 24 24)"/>' % a for a in (0, 60, 120))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#12355b"/>'
-            '<g fill="#fff">%s</g></svg>' % bars)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#050708"/>'
+            '<g fill="#1885c9">%s</g></svg>' % bars)
 
 # ----------------------------------------------------------------------------- service worker
 SW = r"""// Offline cache for the protocol app. Serves the saved copy instantly, then refreshes it in the background.
