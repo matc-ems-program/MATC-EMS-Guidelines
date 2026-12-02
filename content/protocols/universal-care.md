@@ -26,95 +26,95 @@ description: "Foundational guideline for all EMS patient encounters covering sce
 ## Patient Management
 ### Assessment
 1. **Assess scene safety:** <!--Evaluate hazards, remove patient from danger before care, determine patient count and mechanism/source, request resources, or declare MCI per-->
-     a. Evaluate for hazards to EMS personnel, patient, or bystanders
-     b. Safely remove patient from hazards prior to beginning medical care
-     c. Determine # of Patients
-     d. Determine Mechanism of Injury/Nature of Illness
-     e. Request additional Resources as needed
-     f. Consider declaration of Mass Casualty Incident as Needed [Trauma Mass Casualty Incident](trauma-mci.md)
+   1. Evaluate for hazards to EMS personnel, patient, or bystanders
+      1. Safely remove patient from hazards prior to beginning medical care
+      1. Determine # of Patients
+      1. Determine Mechanism of Injury/Nature of Illness
+      1. Request additional Resources as needed
+      1. Consider declaration of Mass Casualty Incident as Needed [Trauma Mass Casualty Incident](trauma-mci.md)
 2. **Use appropriate PPE & visibility:**
-     a. Consider Suspected or Confirmed Hazards on Scene; Wear Hi-Vis, Reflective Apparel when operating at night, or near roadways.
-     b. Consider Suspected or Confirmed Highly Contagious Infectious Disease (e.g., Contact, Droplet, or Airborne)
+   2. Consider Suspected or Confirmed Hazards on Scene; Wear Hi-Vis, Reflective Apparel when operating at night, or near roadways.
+   2. Consider Suspected or Confirmed Highly Contagious Infectious Disease (e.g., Contact, Droplet, or Airborne)
 3. **Consider spinal stabilization:** Initiate cervical collar and SMR if traumatic mechanism with clinical indications per [Spinal Care](trauma-spinal-care.md).
 4. **Perform primary survey (ABCDs) & baseline vitals:** Manage immediate airway, breathing, circulation, or disability threats; obtain pulse, BP, RR, SpO2, temperature, GCS, and blood glucose as indicated.
-    a. Airway - Assess for patency/open airway as indicated [Airway Management](resp-airway-management.md)
-       i. Patient is unable to maintain airway patency
-         1. Head tilt/Chin lift
-         2. Jaw Thrust
-         3. Suction
+   4. Airway - Assess for patency/open airway as indicated [Airway Management](resp-airway-management.md)
+      4. Patient is unable to maintain airway patency
+         4. Head tilt/Chin lift
+         4. Jaw Thrust
+         4. Suction
          4. Airway Adjunct (OPA, NPA, SGA, ETT)
-         5. For patients with laryngectomies or tracheostomies, remove all objects or clothing that may obstruct the opening of the device, maintain flow of oxygen, reposition head and/or neck
-     b. Breathing
-       i. Evaluate Rate, Sounds, Accessory Muscle use, retractions, Patient Positioning, Oxygen Saturation
-       ii. Provide Supplemental Oxygen as appropriate to achieve target of 94%-98% oxygen saturation (SPO2) based on presentation and assessment of ventilation (e.g., EtCO2)
-       iii. Apnea - go to [Airway Management Guideline](resp-airway-management.md)
-     c. Circulation
-       i. Control any Major External Bleeding
-       ii. Assess Pulse
-         1. If none - go to [Resuscitation Section](resus-cardiac-arrest.md)
-         2. Assess Rate and Quality of Carotid and Radial Pulses
-       iii. Evaluate Perfusion by assessing Skin Color and Temperature, Capillary Refill
-     d. Disability
-       i. Evaluate patient Responsiveness: AVPU (Alert, Verbal, Painful, Unresponsive)
-       ii. Evaluate Gross Motor and Sensory function in all extremities
-       iii. Check Blood Glucose in Patients with AMS (Altered Mental Status).
-         1. If Blood Glucose is less than 60 mg/dL - [Hypoglycemia Guideline](medical-hypoglycemia.md)
-       iv. If Acute Stroke Suspected - [Suspected Stroke/TIA Guideline](cv-stroke-tia.md)
-     e. Expose Patient for exam as appropriate to complaint
-       i. Be considerate of patient modesty
-       ii. Keep Patient Warm
-   5. Assess for Urgency of Transport
+         4. For patients with laryngectomies or tracheostomies, remove all objects or clothing that may obstruct the opening of the device, maintain flow of oxygen, reposition head and/or neck
+   4. Breathing
+      4. Evaluate Rate, Sounds, Accessory Muscle use, retractions, Patient Positioning, Oxygen Saturation
+      4. Provide Supplemental Oxygen as appropriate to achieve target of 94%-98% oxygen saturation (SPO2) based on presentation and assessment of ventilation (e.g., EtCO2)
+      4. Apnea - go to [Airway Management Guideline](resp-airway-management.md)
+   4. Circulation
+      4. Control any Major External Bleeding
+      4. Assess Pulse
+         4. If none - go to [Resuscitation Section](resus-cardiac-arrest.md)
+         4. Assess Rate and Quality of Carotid and Radial Pulses
+      4. Evaluate Perfusion by assessing Skin Color and Temperature, Capillary Refill
+   5. Disability
+       5. Evaluate patient Responsiveness: AVPU (Alert, Verbal, Painful, Unresponsive)
+       5. Evaluate Gross Motor and Sensory function in all extremities
+       5. Check Blood Glucose in Patients with AMS (Altered Mental Status).
+           5. If Blood Glucose is less than 60 mg/dL - [Hypoglycemia Guideline](medical-hypoglycemia.md)
+       5. If Acute Stroke Suspected - [Suspected Stroke/TIA Guideline](cv-stroke-tia.md)
+   6. Expose Patient for exam as appropriate to complaint
+       6. Be considerate of patient modesty
+       6. Keep Patient Warm
+   7. Assess for Urgency of Transport
   
-   6. Secondary Survey - Do NOT delay transport for critical patients. The following are suggestions tailored to patient presentation and complaint:
-     a. Head
-      i. Pupils
-      ii. Ears
-      iii. Naso-oropharnyx
-      iv. Skull and Scalp
-     b. Neck
-      i. Jugular Venous Distension
-      ii. Tracheal Position
-      iii. Spinal Tendernes
-     c. Chest
-      i. Retractions
-      ii. Breath Sounds
-      iii. Chest Wall Tenderness, Deformity, Crepitus, and Excursion
-      iv. Respiratory pattern, Symmetry of Chest Movement with Respiration
-     d. Abdomen/Back
-      i. Tenderness or Bruising
-      ii. Abdominal Distension, Rebound, or Guarding
-      iii. Spinal Tenderness, Crepitus, or Step-offs
-      iv. Pelvic Stability or Tenderness
-     e. Extremities
-      i. Pulses
-      ii. Edema
-      iii. Deformity/Crepitus
-     f. Neurologic
-      i. Mental Status/Orientation
-      ii. Motor/Sensory
-     g. Evaluate for Medical Equipment (e.g., Pacemaker/defibrilator, LVAD (Left Ventricular Assist Device), Insulin Pump, Dialysis Fistula)
-   7. Obtain Baseline Vital Signs - An initial full set of vital signs is required: Pulse, B/P, RR, Neurologic Status, and SPO2
-     a. Neurologic Status Assessment
-      i. GCS (Glasgow Coma Scale)
-      ii. Sternal Rub as a stimulus is discouraged
-     b. Patient with Cardiac or Respiratory Complaints
-      i. Pulse Oximetry
-      ii. 12-Lead ECG
-      iii. Continuous Cardiac Monitoring
-      iv. Consider Waveform Capnography for patients with Respiratory Complaints
-     c. Patient with AMS
-      i. Check Blood Glucose
-      ii. Consider Waveform Capnography
-     d. Stable Patients should have at least two sets of pertinent vital signs, ideally one set obtained shortly before arrival at receiving facility
-     e. Critical Patients should have pertinent vital signs frequently monitored
-   8. Obtain **SAMPLE** History
+   8. Secondary Survey - Do NOT delay transport for critical patients. The following are suggestions tailored to patient presentation and complaint:
+       8. Head
+          8. Pupils
+          8. Ears
+          8. Naso-oropharnyx
+          8. Skull and Scalp
+       8. Neck
+          8. Jugular Venous Distension
+          8. Tracheal Position
+          8. Spinal Tendernes
+       8. Chest
+          8. Retractions
+          8. Breath Sounds
+          8. Chest Wall Tenderness, Deformity, Crepitus, and Excursion
+          8. Respiratory pattern, Symmetry of Chest Movement with Respiration
+       8. Abdomen/Back
+          8. Tenderness or Bruising
+          8. Abdominal Distension, Rebound, or Guarding
+          8. Spinal Tenderness, Crepitus, or Step-offs
+          8. Pelvic Stability or Tenderness
+       8. Extremities
+          8. Pulses
+          8. Edema
+          8. Deformity/Crepitus
+       8. Neurologic
+          8. Mental Status/Orientation
+          8. Motor/Sensory
+       8. Evaluate for Medical Equipment (e.g., Pacemaker/defibrilator, LVAD (Left Ventricular Assist Device), Insulin Pump, Dialysis Fistula)
+   9. Obtain Baseline Vital Signs - An initial full set of vital signs is required: Pulse, B/P, RR, Neurologic Status, and SPO2
+      9. Neurologic Status Assessment
+         9. GCS (Glasgow Coma Scale)
+         9. Sternal Rub as a stimulus is discouraged
+      9. Patient with Cardiac or Respiratory Complaints
+         9. Pulse Oximetry
+         9. 12-Lead ECG
+         9. Continuous Cardiac Monitoring
+         9. Consider Waveform Capnography for patients with Respiratory Complaints
+      9. Patient with AMS
+         9. Check Blood Glucose
+         9. Consider Waveform Capnography
+      9. Stable Patients should have at least two sets of pertinent vital signs, ideally one set obtained shortly before arrival at receiving facility
+      9. Critical Patients should have pertinent vital signs frequently monitored
+   10. Obtain **SAMPLE** History
       **S**igns/Symptoms
       **A**llergies
       **M**edications
       **P**ast Pertinent History
       **L**ast Oral Intake
       **E**vents leading up to Call
-   9. Obtain **OPQRST** History
+   11. Obtain **OPQRST** History
       **O**nset
       **P**rovocation
       **Q**uality
