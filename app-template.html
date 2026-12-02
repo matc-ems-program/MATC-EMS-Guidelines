@@ -146,6 +146,32 @@ code { font-size: .88em; background: var(--bg); padding: 1px 4px; border-radius:
 .reflist a:first-child, .reflist span:first-child { border-top: 0; }
 .reflist small { display: block; color: var(--muted); font-size: .8rem; }
 
+/* tools */
+.tool label, .lbl { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin: 8px 0 0; }
+.tool input[type=text], .tool select { display: block; width: 100%; margin-top: 4px; font-size: 16px; padding: 10px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); -webkit-appearance: none; appearance: none; }
+.tool select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 26px; }
+.tool input:focus, .tool select:focus { outline: 2px solid var(--orange); outline-offset: 0; }
+.tool .pair { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: end; }
+.tool .pair .eq { padding-bottom: 10px; font-weight: 700; color: var(--muted); }
+.tool .row2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+.tool .row3 { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+.tool .row2[hidden], .tool [hidden] { display: none; }
+.tool .chk { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--text); font-weight: 600; margin-top: 12px; }
+.tool .chk input { width: 20px; height: 20px; accent-color: var(--orange); }
+.tool .sub2 { margin: 14px 0 0; font-size: .74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.tool .out { margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--bg); min-height: 48px; }
+.tool .big { font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+.tool .big small { font-size: 1rem; font-weight: 700; color: var(--muted); }
+.tool .work { margin: 8px 0 0; padding-left: 1.2em; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tool .bad { color: var(--bad); font-weight: 600; }
+.muted { color: var(--muted); font-size: .86rem; }
+.hint { color: var(--muted); font-size: .8rem; margin-top: 8px; }
+.card.hint { padding: 10px 14px; }
+.seg { display: flex; background: var(--bg); border-radius: 10px; padding: 3px; gap: 3px; margin-top: 4px; }
+.seg button { flex: 1; border: 0; background: none; padding: 9px 6px; border-radius: 8px; font-weight: 700; font-size: .86rem; color: var(--muted); cursor: pointer; }
+.seg button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 footer.disc { color: var(--muted); font-size: .76rem; text-align: center; margin: 18px 8px 0; }
 .howto { font-size: .9rem; } .howto p { margin: 6px 0; }
 .btn { border: 0; background: var(--p); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
@@ -168,6 +194,7 @@ footer.disc { color: var(--muted); font-size: .76rem; text-align: center; margin
 <nav class="tabs">
   <a href="#/" data-tab="p"><span>&#128203;</span>Guidelines</a>
   <a href="#/meds" data-tab="m"><span>&#128138;</span>Medications</a>
+  <a href="#/tools" data-tab="t"><span>&#129518;</span>Tools</a>
   <a href="#/saved" data-tab="s"><span>&#9733;</span>Saved</a>
 </nav>
 <script id="data" type="application/json">__DATA__</script>
@@ -356,6 +383,152 @@ function saved() {
   view.innerHTML = h + disclaimer();
   var b = $('inst'); if (b) b.onclick = function () { installEvt.prompt(); installEvt = null; };
 }
+/* ---------- tools: weight, mL calculator, drip rate ---------- */
+var calc = { kg: '' };   // patient weight is kept for this session only, never saved
+var MASS = { mcg: 0.001, mg: 1, g: 1000 };
+function num(id) { var el = $(id); if (!el) return NaN; var v = parseFloat(String(el.value).replace(',', '.')); return isFinite(v) ? v : NaN; }
+function fmt(v, d) {
+  if (!isFinite(v)) return '–';
+  var dp = d != null ? d : (Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2);
+  return (+v.toFixed(dp)).toLocaleString('en-US', { maximumFractionDigits: dp });
+}
+function opts(list, sel) { return list.map(function (o) { return '<option' + (o === sel ? ' selected' : '') + '>' + o + '</option>'; }).join(''); }
+// convert an amount between units of the same kind; returns NaN when kinds differ (e.g. mg vs units)
+function conv(v, from, to) {
+  if (from === to) return v;
+  if (MASS[from] && MASS[to]) return v * MASS[from] / MASS[to];
+  return NaN;
+}
+function tools() {
+  setTitle('Tools');
+  var w = '<div class="card tool" id="t-wt"><h3>Patient weight</h3>' +
+    '<div class="pair"><label>Pounds<input id="lb" type="text" inputmode="decimal" placeholder="lb"></label>' +
+    '<span class="eq">=</span><label>Kilograms<input id="kg" type="text" inputmode="decimal" placeholder="kg"></label></div>' +
+    '<div class="hint">Type in either box. 1 kg = 2.2046 lb. The kg weight fills in the calculators below.</div></div>';
+
+  var ml = '<div class="card tool" id="t-ml"><h3>Medication volume (mL)</h3>' +
+    '<div class="row2"><label>Dose ordered<input id="md" type="text" inputmode="decimal"></label>' +
+    '<label>Unit<select id="mu">' + opts(['mcg', 'mg', 'g', 'units', 'mEq'], 'mg') + '</select></label></div>' +
+    '<label class="chk"><input id="mpk" type="checkbox"> Dose is per kg</label>' +
+    '<div class="row2 pk" hidden><label>Weight (kg)<input id="mkg" type="text" inputmode="decimal"></label>' +
+    '<label>Max single dose<input id="mmax" type="text" inputmode="decimal" placeholder="optional"></label></div>' +
+    '<div class="sub2">Concentration on hand</div>' +
+    '<div class="row3"><label>Amount<input id="ca" type="text" inputmode="decimal"></label>' +
+    '<label>Unit<select id="cu">' + opts(['mcg', 'mg', 'g', 'units', 'mEq'], 'mg') + '</select></label>' +
+    '<label>in mL<input id="cv" type="text" inputmode="decimal" value="1"></label></div>' +
+    '<div class="out" id="mo"></div></div>';
+
+  var dr = '<div class="card tool" id="t-dr"><h3>Drip rate</h3>' +
+    '<div class="seg"><button data-m="fluid" class="on">IV fluid</button><button data-m="med">Medication infusion</button></div>' +
+    '<div class="mode" data-m="fluid">' +
+      '<div class="row3"><label>Volume (mL)<input id="fv" type="text" inputmode="decimal"></label>' +
+      '<label>Over<input id="ft" type="text" inputmode="decimal"></label>' +
+      '<label>&nbsp;<select id="fu">' + opts(['min', 'hr'], 'min') + '</select></label></div>' +
+    '</div>' +
+    '<div class="mode" data-m="med" hidden>' +
+      '<div class="row2"><label>Dose<input id="id" type="text" inputmode="decimal"></label>' +
+      '<label>Rate<select id="iu">' + opts(['mcg/kg/min', 'mcg/min', 'mg/min', 'mg/hr', 'mg/kg/hr', 'units/hr', 'units/min'], 'mcg/kg/min') + '</select></label></div>' +
+      '<div class="row2 ikg"><label>Weight (kg)<input id="ikg" type="text" inputmode="decimal"></label><span></span></div>' +
+      '<div class="sub2">Bag / syringe</div>' +
+      '<div class="row3"><label>Drug amount<input id="ba" type="text" inputmode="decimal"></label>' +
+      '<label>Unit<select id="bu">' + opts(['mg', 'mcg', 'g', 'units'], 'mg') + '</select></label>' +
+      '<label>in mL<input id="bv" type="text" inputmode="decimal"></label></div>' +
+    '</div>' +
+    '<label class="lbl">Drip set<select id="df">' + opts(['10 gtt/mL', '15 gtt/mL', '20 gtt/mL', '60 gtt/mL'], '10 gtt/mL') + '</select></label>' +
+    '<div class="out" id="do"></div></div>';
+
+  view.innerHTML = '<div class="jumps"><button data-j="t-wt">Weight</button><button data-j="t-ml">mL calculator</button><button data-j="t-dr">Drip rate</button></div>' +
+    w + ml + dr + '<div class="card hint">Check every result against the order and the drug label before giving anything.</div>' + disclaimer();
+  view.querySelectorAll('.jumps button').forEach(function (b) { b.onclick = function () { $(b.dataset.j).scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+
+  // weight: two-way, shared with the other tools
+  function setKg(v, src) {
+    calc.kg = v;
+    ['mkg', 'ikg'].forEach(function (id) { if (src !== id) $(id).value = v; });
+    if (src !== 'kg') $('kg').value = v;
+    if (src !== 'lb') $('lb').value = v === '' ? '' : fmt(parseFloat(v) * 2.20462, 1);
+    runMl(); runDrip();
+  }
+  $('lb').oninput = function () { var lb = num('lb'); setKg(isFinite(lb) ? String(+(lb / 2.20462).toFixed(1)) : '', 'lb'); };
+  $('kg').oninput = function () { setKg(isFinite(num('kg')) ? $('kg').value : '', 'kg'); };
+  $('mkg').oninput = function () { setKg($('mkg').value, 'mkg'); };
+  $('ikg').oninput = function () { setKg($('ikg').value, 'ikg'); };
+  if (calc.kg !== '') setKg(calc.kg);
+
+  // mL calculator
+  function runMl() {
+    var o = $('mo'); if (!o) return;
+    view.querySelector('#t-ml .pk').hidden = !$('mpk').checked;
+    var d = num('md'), u = $('mu').value, a = num('ca'), cu = $('cu').value, v = num('cv');
+    if (!isFinite(d) || !isFinite(a) || !isFinite(v) || a <= 0 || v <= 0) { o.innerHTML = '<span class="muted">Enter the dose and the concentration on hand.</span>'; return; }
+    var total = d, steps = [];
+    if ($('mpk').checked) {
+      var kg = num('mkg');
+      if (!isFinite(kg) || kg <= 0) { o.innerHTML = '<span class="muted">Enter the patient weight.</span>'; return; }
+      total = d * kg;
+      steps.push(fmt(d, 3) + ' ' + u + '/kg × ' + fmt(kg, 1) + ' kg = ' + fmt(total, 3) + ' ' + u);
+      var mx = num('mmax');
+      if (isFinite(mx) && mx > 0 && total > mx) { steps.push('Capped at max dose ' + fmt(mx, 3) + ' ' + u); total = mx; }
+    }
+    var inConc = conv(total, u, cu);
+    if (!isFinite(inConc)) { o.innerHTML = '<span class="bad">Dose unit (' + esc(u) + ') and concentration unit (' + esc(cu) + ') don’t match.</span>'; return; }
+    if (u !== cu) steps.push(fmt(total, 3) + ' ' + u + ' = ' + fmt(inConc, 4) + ' ' + cu);
+    var mlv = inConc / a * v;
+    steps.push(fmt(inConc, 4) + ' ' + cu + ' ÷ (' + fmt(a, 3) + ' ' + cu + ' / ' + fmt(v, 2) + ' mL) = ' + fmt(mlv, 3) + ' mL');
+    o.innerHTML = '<div class="big">' + fmt(mlv) + ' <small>mL</small></div><div class="muted">Dose: ' + fmt(total, 3) + ' ' + esc(u) +
+      ' · Concentration ' + fmt(a / v, 3) + ' ' + esc(cu) + '/mL</div><ol class="work">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  }
+  ['md', 'mu', 'mpk', 'mmax', 'ca', 'cu', 'cv'].forEach(function (id) { $(id).addEventListener('input', runMl); $(id).addEventListener('change', runMl); });
+
+  // drip rate
+  var mode = 'fluid';
+  view.querySelectorAll('.seg button').forEach(function (b) {
+    b.onclick = function () {
+      mode = b.dataset.m;
+      view.querySelectorAll('.seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      view.querySelectorAll('.mode').forEach(function (m) { m.hidden = m.dataset.m !== mode; });
+      runDrip();
+    };
+  });
+  function dropsLine(mlhr, df) {
+    var gtt = mlhr * df / 60;
+    var every = gtt > 0 ? 60 / gtt : NaN;
+    return '<div class="big">' + fmt(gtt, 0) + ' <small>gtt/min</small></div><div class="muted">' + fmt(mlhr, 1) + ' mL/hr · ' +
+      (gtt >= 0.5 && every >= 1 ? 'about 1 drop every ' + fmt(every, 1) + ' s' : '') + (gtt > 0 && gtt < 0.5 ? 'less than 1 drop per minute; use a pump' : '') + '</div>';
+  }
+  function runDrip() {
+    var o = $('do'); if (!o) return;
+    var df = parseFloat($('df').value);
+    var hasKg = /\/kg\//.test($('iu').value);
+    view.querySelector('#t-dr .ikg').hidden = !hasKg;
+    if (mode === 'fluid') {
+      var vol = num('fv'), t = num('ft'), mins = $('fu').value === 'hr' ? t * 60 : t;
+      if (!isFinite(vol) || !isFinite(mins) || vol <= 0 || mins <= 0) { o.innerHTML = '<span class="muted">Enter the volume and the time.</span>'; return; }
+      var mlhr = vol / mins * 60;
+      o.innerHTML = dropsLine(mlhr, df) + '<ol class="work"><li>' + esc(fmt(vol, 1) + ' mL × ' + df + ' gtt/mL ÷ ' + fmt(mins, 1) + ' min = ' + fmt(vol * df / mins, 1) + ' gtt/min') + '</li></ol>';
+      return;
+    }
+    var dose = num('id'), ru = $('iu').value, amt = num('ba'), bu = $('bu').value, bv = num('bv'), kg = num('ikg');
+    if (!isFinite(dose) || !isFinite(amt) || !isFinite(bv) || amt <= 0 || bv <= 0) { o.innerHTML = '<span class="muted">Enter the dose and what is in the bag.</span>'; return; }
+    if (hasKg && (!isFinite(kg) || kg <= 0)) { o.innerHTML = '<span class="muted">Enter the patient weight.</span>'; return; }
+    var parts = ru.split('/'), du = parts[0], per = parts[parts.length - 1];
+    var perHr = dose * (hasKg || /kg/.test(ru) ? kg : 1) * (per === 'min' ? 60 : 1);
+    var steps = [];
+    if (/kg/.test(ru)) steps.push(fmt(dose, 3) + ' ' + ru + ' × ' + fmt(kg, 1) + ' kg = ' + fmt(dose * kg, 3) + ' ' + du + '/' + per);
+    if (per === 'min') steps.push(fmt(perHr / 60, 3) + ' ' + du + '/min × 60 = ' + fmt(perHr, 3) + ' ' + du + '/hr');
+    var perHrBag = conv(perHr, du, bu);
+    if (!isFinite(perHrBag)) { o.innerHTML = '<span class="bad">Dose unit (' + esc(du) + ') and bag unit (' + esc(bu) + ') don’t match.</span>'; return; }
+    if (du !== bu) steps.push(fmt(perHr, 3) + ' ' + du + '/hr = ' + fmt(perHrBag, 4) + ' ' + bu + '/hr');
+    var conc = amt / bv, mlhr = perHrBag / conc;
+    steps.push('Concentration ' + fmt(amt, 3) + ' ' + bu + ' ÷ ' + fmt(bv, 1) + ' mL = ' + fmt(conc, 4) + ' ' + bu + '/mL');
+    steps.push(fmt(perHrBag, 4) + ' ' + bu + '/hr ÷ ' + fmt(conc, 4) + ' ' + bu + '/mL = ' + fmt(mlhr, 2) + ' mL/hr');
+    o.innerHTML = '<div class="big">' + fmt(mlhr, 1) + ' <small>mL/hr</small></div>' +
+      '<div class="muted">On a ' + df + ' gtt/mL set: ' + fmt(mlhr * df / 60, 0) + ' gtt/min</div>' +
+      '<ol class="work">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  }
+  ['fv', 'ft', 'fu', 'df', 'id', 'iu', 'ba', 'bu', 'bv'].forEach(function (id) { $(id).addEventListener('input', runDrip); $(id).addEventListener('change', runDrip); });
+  runMl(); runDrip();
+}
 function disclaimer() { return '<footer class="disc">' + esc(D.disclaimer) + '<br>Build ' + esc(D.built) + ' · ' + VERSION + '</footer>'; }
 
 /* ---------- routing ---------- */
@@ -363,7 +536,7 @@ var scrollPos = {};
 function route() {
   var h = location.hash || '#/', m;
   var tab = 'p';
-  $('back').hidden = (h === '#/' || h === '#/meds' || h === '#/saved' || h === '');
+  $('back').hidden = (h === '#/' || h === '#/meds' || h === '#/saved' || h === '#/tools' || h === '');
   if ((m = h.match(/^#\/([pm])\/(.+)$/))) {
     var it = bySlug[m[1] + '/' + decodeURIComponent(m[2])];
     if (!it) { view.innerHTML = '<div class="empty">That page isn’t in this build.</div>'; }
@@ -382,6 +555,7 @@ function route() {
   } else if ((m = h.match(/^#\/s\/(.+)$/))) section(decodeURIComponent(m[1]));
   else if (h === '#/meds') { medList(); tab = 'm'; }
   else if (h === '#/saved') { saved(); tab = 's'; }
+  else if (h === '#/tools') { tools(); tab = 't'; }
   else home();
   document.querySelectorAll('nav.tabs a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === tab); });
   window.scrollTo(0, scrollPos[h] || 0);
