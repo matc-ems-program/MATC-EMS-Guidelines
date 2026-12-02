@@ -185,12 +185,13 @@ class MD:
             stack[-1]["children"].append(node); stack.append(node)
         return self._render_nodes(root["children"])
 
-    def _render_nodes(self, nodes):
+    def _render_nodes(self, nodes, nested=False):
         out, group = [], []
         def flush():
             if not group: return
             if group[0]["ordered"]:
-                start = int(re.match(r"\d+", group[0]["marker"]).group())
+                # sub-lists always restart at a./i./1., whatever number was typed
+                start = 1 if nested else int(re.match(r"\d+", group[0]["marker"]).group())
                 out.append("<ol%s>" % ("" if start == 1 else ' start="%d"' % start))
             else:
                 out.append("<ul>")
@@ -199,7 +200,7 @@ class MD:
                 if n["ordered"]:   # "1. **1. Basic Airway:**" -> drop the repeated number
                     text = re.sub(r"^\*\*\d+\.\s+", "**", text)
                 inner = self.inline(text)
-                if n["children"]: inner += self._render_nodes(n["children"])
+                if n["children"]: inner += self._render_nodes(n["children"], nested=True)
                 out.append("<li>" + inner + "</li>")
             out.append("</ol>" if group[0]["ordered"] else "</ul>")
             group.clear()
