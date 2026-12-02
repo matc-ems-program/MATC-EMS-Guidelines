@@ -82,7 +82,7 @@ description: "One sentence."
 
 The top of `build.py` holds the app name, disclaimer, colour, and the order of sections on the home screen.
 
-## Putting it on phones (GitHub Pages)
+<!--## Putting it on phones (GitHub Pages)
 
 1. Create a repository on GitHub and upload this whole `protocol-app` folder's contents (keep `docs/` at the top level).
 2. In the repository: Settings, then Pages. Under "Build and deployment" choose **Deploy from a branch**, branch **main**, folder **/docs**, and Save.
@@ -95,4 +95,4 @@ On a phone, open the link once, then:
 
 After the first visit the app works with no signal. To update: edit the .md files, run `python3 build.py`, and upload the changed files (at least everything in `docs/`). Phones pick up the new version on their next launch with signal (the build number in the footer changes).
 
-Opening `docs/index.html` directly on a computer also works, without the install and offline features.
+Opening `docs/index.html` directly on a computer also works, without the install and offline features.-->
