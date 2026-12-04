@@ -27,6 +27,7 @@ SECTION_ORDER = [   # matches the Master PDF table of contents
     "Pediatric-Specific Guidelines", "OB/GYN", "Respiratory", "Trauma", "Toxins and Environmental",
 ]
 MED_SECTION = "Formulary"
+REF_SECTION = "Quick Reference"
 # Bullet labels on a medication page that are fields of their own (everything else after
 # "Dosing:" is treated as a dose line, because the source files list doses un-indented).
 MED_FIELDS = ["Brand Name", "Brand Names", "Class", "Mechanism of Action", "Indications", "Dosing",
@@ -89,6 +90,8 @@ def parse_frontmatter(text):
 # ----------------------------------------------------------------------------- markdown
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+NUMERIC_CELL = re.compile(r"^[\d\s.,–\-+×x()<>≥≤%/]*\d[\d\s.,–\-+×x()<>≥≤%/]*(mmHg|bpm|kg|mL)?$")  # keep ranges like 30–53 on one line
 
 class MD:
     """Small Markdown renderer covering what the protocol files use: headings, nested lists,
@@ -219,7 +222,7 @@ class MD:
         out += ["<th>" + self.inline(c) + "</th>" for c in head]
         out.append("</tr></thead><tbody>")
         for r in body:
-            out.append("<tr>" + "".join("<td>" + self.inline(c) + "</td>" for c in r) + "</tr>")
+            out.append("<tr>" + "".join(("<td class=\"n\">" if NUMERIC_CELL.match(c) else "<td>") + self.inline(c) + "</td>" for c in r) + "</tr>")
         out.append("</tbody></table></div>")
         return "".join(out)
 
@@ -276,20 +279,22 @@ def load():
             body = re.sub(r"^[ \t]*<!--.*?-->[ \t]*\n?", "", body, flags=re.S | re.M)   # whole-line comments
             body = re.sub(r"<!--.*?-->", "", body, flags=re.S)                          # inline comments
             if HIDE_NEMSIS: body = strip_nemsis(body)
+            body = body.lstrip()
             stem = fn[:-3]
             is_med = "medication" in meta
+            is_ref = "reference" in meta                       # quick-reference pages (Tools tab)
             slug = meta.get("slug") or stem
-            title = meta.get("medication") if is_med else meta.get("title")
+            title = meta.get("medication") if is_med else meta.get("reference") if is_ref else meta.get("title")
             if not title:
                 m = re.search(r"^#\s+(.+)$", body, re.M)
                 title = m.group(1).strip() if m else pretty_slug(stem)
                 warn("NO TITLE         %s (using '%s')" % (rel, title))
-            section = meta.get("section") or (MED_SECTION if is_med else "Other")
-            if not is_med and not meta.get("section"):
+            section = meta.get("section") or (MED_SECTION if is_med else REF_SECTION if is_ref else "Other")
+            if not is_med and not is_ref and not meta.get("section"):
                 warn("NO SECTION       %s (filed under 'Other')" % rel)
             if stem != slug:
                 warn("SLUG MISMATCH    %s has slug '%s' (links to either name will work)" % (rel, slug))
-            docs.append(dict(type="m" if is_med else "p", slug=slug, stem=stem, file=rel, meta=meta,
+            docs.append(dict(type="m" if is_med else "r" if is_ref else "p", slug=slug, stem=stem, file=rel, meta=meta,
                              body=body, title=title, section=section))
     return docs
 
@@ -357,7 +362,7 @@ def build():
 
     for d in docs:
         meta = d["meta"]
-        if d["type"] == "p":
+        if d["type"] in ("p", "r"):
             body = re.sub(r"^#\s+.*\n", "", d["body"], count=1) if re.match(r"^#\s", d["body"]) else d["body"]
             h = d["md"].render(body)
             # link bold medication names: <strong>Ketamine 1–2 mg/kg</strong>
@@ -421,7 +426,7 @@ def build():
                     d["refs"].append({"href": "", "title": link_titles.get(s) or pretty_slug(s), "sec": ""})
             d["refs"].sort(key=lambda r: not r["href"])          # protocols in this build first
     for d in docs:
-        if d["type"] == "p":
+        if d["type"] in ("p", "r"):
             ms = set(mentions.get(d["slug"], set()))
             ms |= {m["slug"] for m in meds if d["slug"] in m["listed"] or d["stem"] in m["listed"]}
             d["meds"] = sorted(([by_key[s]["title"], href(by_key[s])] for s in ms), key=lambda x: x[0].lower())
@@ -435,8 +440,9 @@ def build():
         meta = d["meta"]
         it = {"t": d["type"], "s": d["slug"], "title": d["title"], "sec": d["section"],
               "al": d["aliases"], "desc": meta.get("description", ""), "html": d["html"]}
-        if d["type"] == "p":
+        if d["type"] in ("p", "r"):
             it.update(jumps=d["jumps"], meds=d["meds"], upd=meta.get("last_updated", ""))
+            if d["type"] == "r": it["ord"] = float(meta.get("order") or 99)
             it["txt"] = plain(d["html"])
         else:
             it.update(cls=meta.get("class", ""), fields=d["fields"], refs=d["refs"])
