@@ -34,6 +34,10 @@ a { color: var(--p); }
 button { font: inherit; color: inherit; }
 
 /* app bar */
+.simban { margin: 8px -12px -10px; padding: 5px 12px; background: var(--orange); color: #000; text-align: center;
+  font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.simban:empty { display: none; }
+.meta.ver { font-weight: 600; }
 header { position: sticky; top: 0; z-index: 10; background: var(--bar); color: #fff;
   padding: calc(6px + env(safe-area-inset-top)) 12px 10px; border-bottom: 3px solid var(--orange); box-shadow: 0 1px 6px rgba(0,0,0,.25); }
 .bar { display: flex; align-items: center; gap: 6px; min-height: 40px; }
@@ -73,7 +77,8 @@ nav.tabs a.on { color: var(--tab-on); }
 .row .snip { color: var(--muted); font-size: .82rem; margin-top: 3px; }
 .row::after { content: "›"; color: var(--muted); font-size: 1.2rem; }
 .badge { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: .7rem; font-weight: 800; }
-.badge.p { background: var(--p-soft); color: var(--p); } .badge.r { background: var(--bg); color: var(--text); border: 1px solid var(--line); } .badge.m { background: var(--m-soft); color: var(--m); }
+.badge.p { background: var(--p-soft); color: var(--p); } .badge.a { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.badge.r { background: var(--bg); color: var(--text); border: 1px solid var(--line); } .badge.m { background: var(--m-soft); color: var(--m); }
 .letter { padding: 6px 14px; font-size: .8rem; font-weight: 800; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
 mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .brand { text-align: center; padding: 10px 0 4px; }
@@ -196,6 +201,7 @@ footer.disc { color: var(--muted); font-size: .76rem; text-align: center; margin
     <input id="q" type="search" placeholder="Search guidelines, meds, aliases…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
     <button class="ib clr" id="clr" aria-label="Clear search" hidden>&#10005;</button>
   </div>
+  <div class="simban" id="simban"></div>
 </header>
 <main id="view"></main>
 <nav class="tabs">
@@ -211,6 +217,7 @@ footer.disc { color: var(--muted); font-size: .76rem; text-align: center; margin
 var D = JSON.parse(document.getElementById('data').textContent);
 var VERSION = '__VERSION__', LOGO = '__LOGO__';
 var items = D.items, bySlug = {};
+document.getElementById('simban').textContent = D.banner || '';
 items.forEach(function (it) { bySlug[it.t + '/' + it.s] = it; });
 var protos = items.filter(function (i) { return i.t === 'p'; });
 var meds = items.filter(function (i) { return i.t === 'm'; }).sort(byTitle);
@@ -276,7 +283,7 @@ function hl(s, toks) {
 }
 function row(it, extra) {
   var sub = it.t !== 'm' ? it.sec : (it.cls || 'Medication');
-  return '<a class="row" href="' + href(it) + '"><span class="badge ' + it.t + '">' + ({ p: 'G', m: 'Rx', r: 'Ref' }[it.t]) + '</span>' +
+  return '<a class="row" href="' + href(it) + '"><span class="badge ' + it.t + '">' + ({ p: 'G', m: 'Rx', r: 'Ref', a: 'i' }[it.t]) + '</span>' +
     '<span class="tx"><div class="t">' + esc(it.title) + '</div><div class="sub">' + esc(sub) + '</div>' + (extra || '') + '</span></a>';
 }
 function renderSearch(query) {
@@ -331,6 +338,9 @@ function medList() {
   });
   view.innerHTML = html + '</div>' + disclaimer();
 }
+function verLine(it) {   // per-page line: just the last-updated date (version and approval live on the About page)
+  return it.upd ? '<div class="meta">Updated ' + esc(it.upd) + '</div>' : '';
+}
 function starBtn(it) {
   var on = favs().indexOf(it.t + '/' + it.s) > -1;
   return '<button class="star' + (on ? ' on' : '') + '" id="star">' + (on ? '★ Saved' : '☆ Save') + '</button>';
@@ -340,7 +350,7 @@ function protocol(it) {
   var h = '<div class="hero"><div class="top"><a class="chip" href="' + (it.t === 'r' ? '#/tools' : '#/s/' + encodeURIComponent(it.sec)) + '">' + esc(it.sec) + '</a>' + starBtn(it) + '</div>' +
     '<h2>' + esc(it.title) + '</h2>' +
     (it.al.length ? '<div class="aka">Also: ' + esc(it.al.join(' · ')) + '</div>' : '') +
-    (it.upd ? '<div class="meta">Updated ' + esc(it.upd) + '</div>' : '');
+    verLine(it);
   if (it.meds.length) h += '<div class="medbar"><b>Meds</b>' + it.meds.map(function (m) { return '<a class="chip m" href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</div>';
   h += '</div>';
   if (it.jumps.length > 2) h += '<div class="jumps">' + it.jumps.map(function (j) { return '<button data-j="' + esc(j[0]) + '">' + esc(j[1]) + '</button>'; }).join('') + '</div>';
@@ -387,6 +397,7 @@ function saved() {
     '<p><b>Android (Chrome):</b> tap ⋮, then <i>Install app</i> or <i>Add to Home screen</i>.</p>' +
     '<p>Once added, it opens full screen and works without signal.</p>' +
     (installEvt ? '<p><button class="btn" id="inst">Install app</button></p>' : '') + '</div>';
+  if (ABOUT) h += '<div class="group">' + row(ABOUT, '') .replace('class="row"', 'class="row" style="border-top:0"') + '</div>';
   view.innerHTML = h + disclaimer();
   var b = $('inst'); if (b) b.onclick = function () { installEvt.prompt(); installEvt = null; };
 }
@@ -539,7 +550,21 @@ function tools() {
   ['fv', 'ft', 'fu', 'df', 'id', 'iu', 'ba', 'bu', 'bv'].forEach(function (id) { $(id).addEventListener('input', runDrip); $(id).addEventListener('change', runDrip); });
   runMl(); runDrip();
 }
-function disclaimer() { return '<footer class="disc">' + esc(D.disclaimer) + '<br>Build ' + esc(D.built) + ' · ' + VERSION + '</footer>'; }
+var ABOUT = items.filter(function (i) { return i.t === 'a'; })[0];
+function disclaimer() {
+  return '<footer class="disc">' + esc(D.disclaimer) + '<br>Build ' + esc(D.built) + ' · ' + VERSION +
+    (ABOUT ? '<br><a href="' + href(ABOUT) + '">About &amp; acknowledgements</a>' : '') + '</footer>';
+}
+function about(it) {
+  setTitle('About');
+  var counts = { p: 0, m: 0, r: 0 };
+  items.forEach(function (i) { if (i.t in counts) counts[i.t]++; });
+  view.innerHTML = '<div class="hero"><div class="top"><span class="chip">About</span></div><h2>' + esc(it.title) + '</h2>' + verLine(it) + '</div>' +
+    '<div class="doc">' + it.html + '</div>' +
+    '<div class="card"><h3>This copy of the app</h3><div class="reflist">' +
+    '<span>Build ' + esc(VERSION) + '<small>Built ' + esc(D.built) + '</small></span>' +
+    '<span>' + counts.p + ' guidelines · ' + counts.m + ' medications · ' + counts.r + ' quick references</span></div></div>' + disclaimer();
+}
 
 /* ---------- routing ---------- */
 var scrollPos = {};
@@ -547,11 +572,11 @@ function route() {
   var h = location.hash || '#/', m;
   var tab = 'p';
   $('back').hidden = (h === '#/' || h === '#/meds' || h === '#/saved' || h === '#/tools' || h === '');
-  if ((m = h.match(/^#\/([pmr])\/(.+)$/))) {
+  if ((m = h.match(/^#\/([pmra])\/(.+)$/))) {
     var it = bySlug[m[1] + '/' + decodeURIComponent(m[2])];
     if (!it) { view.innerHTML = '<div class="empty">That page isn’t in this build.</div>'; }
     else {
-      (it.t === 'm' ? medication : protocol)(it);
+      (it.t === 'm' ? medication : it.t === 'a' ? about : protocol)(it);
       var key = it.t + '/' + it.s, rec = store.get('recent', []).filter(function (k) { return k !== key; });
       rec.unshift(key); store.set('recent', rec.slice(0, 12));
       var sb = $('star');
@@ -561,7 +586,7 @@ function route() {
         store.set('favs', f); sb.outerHTML = starBtn(it); route.rebind(it);
       };
     }
-    tab = m[1] === 'r' ? 't' : m[1];
+    tab = m[1] === 'r' ? 't' : m[1] === 'a' ? 's' : m[1];
   } else if ((m = h.match(/^#\/s\/(.+)$/))) section(decodeURIComponent(m[1]));
   else if (h === '#/meds') { medList(); tab = 'm'; }
   else if (h === '#/saved') { saved(); tab = 's'; }

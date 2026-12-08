@@ -17,6 +17,7 @@ from datetime import datetime
 # ----------------------------------------------------------------------------- settings
 APP_NAME = "EMS Guideline Reference"
 SHORT_NAME = "Guidelines"
+BANNER = ""   # optional strip under the search bar on every screen, e.g. "Education & simulation use only"; empty = hidden
 DISCLAIMER = ("Quick reference for education and simulation use only. Always follow your agency's current "
               "protocols and online medical direction.")
 THEME = "#050708"          # app bar / home-screen colour (matches the logo)
@@ -283,18 +284,19 @@ def load():
             stem = fn[:-3]
             is_med = "medication" in meta
             is_ref = "reference" in meta                       # quick-reference pages (Tools tab)
+            is_about = "about" in meta                         # the About & acknowledgements page
             slug = meta.get("slug") or stem
-            title = meta.get("medication") if is_med else meta.get("reference") if is_ref else meta.get("title")
+            title = meta.get("medication") if is_med else meta.get("reference") if is_ref else meta.get("about") if is_about else meta.get("title")
             if not title:
                 m = re.search(r"^#\s+(.+)$", body, re.M)
                 title = m.group(1).strip() if m else pretty_slug(stem)
                 warn("NO TITLE         %s (using '%s')" % (rel, title))
-            section = meta.get("section") or (MED_SECTION if is_med else REF_SECTION if is_ref else "Other")
-            if not is_med and not is_ref and not meta.get("section"):
+            section = meta.get("section") or (MED_SECTION if is_med else REF_SECTION if is_ref else "About" if is_about else "Other")
+            if not is_med and not is_ref and not is_about and not meta.get("section"):
                 warn("NO SECTION       %s (filed under 'Other')" % rel)
             if stem != slug:
                 warn("SLUG MISMATCH    %s has slug '%s' (links to either name will work)" % (rel, slug))
-            docs.append(dict(type="m" if is_med else "r" if is_ref else "p", slug=slug, stem=stem, file=rel, meta=meta,
+            docs.append(dict(type="m" if is_med else "r" if is_ref else "a" if is_about else "p", slug=slug, stem=stem, file=rel, meta=meta,
                              body=body, title=title, section=section))
     return docs
 
@@ -362,7 +364,7 @@ def build():
 
     for d in docs:
         meta = d["meta"]
-        if d["type"] in ("p", "r"):
+        if d["type"] in ("p", "r", "a"):
             body = re.sub(r"^#\s+.*\n", "", d["body"], count=1) if re.match(r"^#\s", d["body"]) else d["body"]
             h = d["md"].render(body)
             # link bold medication names: <strong>Ketamine 1–2 mg/kg</strong>
@@ -426,7 +428,7 @@ def build():
                     d["refs"].append({"href": "", "title": link_titles.get(s) or pretty_slug(s), "sec": ""})
             d["refs"].sort(key=lambda r: not r["href"])          # protocols in this build first
     for d in docs:
-        if d["type"] in ("p", "r"):
+        if d["type"] in ("p", "r", "a"):
             ms = set(mentions.get(d["slug"], set()))
             ms |= {m["slug"] for m in meds if d["slug"] in m["listed"] or d["stem"] in m["listed"]}
             d["meds"] = sorted(([by_key[s]["title"], href(by_key[s])] for s in ms), key=lambda x: x[0].lower())
@@ -439,9 +441,11 @@ def build():
     for d in docs:
         meta = d["meta"]
         it = {"t": d["type"], "s": d["slug"], "title": d["title"], "sec": d["section"],
-              "al": d["aliases"], "desc": meta.get("description", ""), "html": d["html"]}
-        if d["type"] in ("p", "r"):
-            it.update(jumps=d["jumps"], meds=d["meds"], upd=meta.get("last_updated", ""))
+              "al": d["aliases"], "desc": meta.get("description", ""), "html": d["html"],
+              "ver": str(meta.get("version", "") or ""), "upd": str(meta.get("last_updated", "") or ""),
+              "md": str(meta.get("medical_director", "") or ""), "appr": str(meta.get("approved", "") or "")}
+        if d["type"] in ("p", "r", "a"):
+            it.update(jumps=d["jumps"], meds=d["meds"])
             if d["type"] == "r": it["ord"] = float(meta.get("order") or 99)
             it["txt"] = plain(d["html"])
         else:
@@ -451,7 +455,7 @@ def build():
     sections = sorted({d["section"] for d in docs if d["type"] == "p"},
                       key=lambda s: (SECTION_ORDER.index(s) if s in SECTION_ORDER else 999, s.lower()))
     built = datetime.now().strftime("%Y-%m-%d %H:%M")
-    data = {"items": items, "sections": sections, "built": built, "name": APP_NAME, "disclaimer": DISCLAIMER}
+    data = {"items": items, "sections": sections, "built": built, "name": APP_NAME, "disclaimer": DISCLAIMER, "banner": BANNER}
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     version = hashlib.sha1((payload + TEMPLATE).encode()).hexdigest()[:10]
 
