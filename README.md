@@ -12,6 +12,7 @@ protocol-app/
   content/
     protocols/*.md      one file per protocol
     medications/*.md    one file per medication
+    reference/*.md      one file per reference document
   docs/                 output: upload this folder to host the app
     index.html          the whole app in one file
     manifest.webmanifest, sw.js, icon-*.png   home-screen install + offline support
