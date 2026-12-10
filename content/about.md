@@ -21,13 +21,13 @@ This app is a quick reference for EMS students and preceptors. It is for **educa
 * Vital sign ranges: AHA PALS (2020)
 
 ## Acknowledgements
-* The main authors of this document are NASEMSO Medical Director Council members partnered with representatives of seven EMS medical director stakeholder organizations. The stakeholder organizations are the American Academy of Emergency Medicine (AAEM), the American Academy of Pediatrics (AAP), the American College of Emergency Physicians (ACEP), the American College of Surgeons Committee on Trauma (ACS-COT), the Air Medical Physician Association (AMPA), and the National Association of EMS Physicians (NAEMSP). 
+The main authors of this document are NASEMSO Medical Director Council members partnered with representatives of seven EMS medical director stakeholder organizations. The stakeholder organizations are the American Academy of Emergency Medicine (AAEM), the American Academy of Pediatrics (AAP), the American College of Emergency Physicians (ACEP), the American College of Surgeons Committee on Trauma (ACS-COT), the Air Medical Physician Association (AMPA), and the National Association of EMS Physicians (NAEMSP). 
 
 In honor and gratitude, the authors of the inaugural NASEMSO National Model EMS Clinical Guidelines are also included. Their invaluable contributions and expertise to build the foundation of this evolutionary document will always be deeply respected and appreciated
 
 
-## Contact
-Questions or corrections: (name or email)
+<!--## Contact
+Questions or corrections: (name or email)-->
 
 ## Change Log
 * **1.0 (2026-12-08):** Initial release.
