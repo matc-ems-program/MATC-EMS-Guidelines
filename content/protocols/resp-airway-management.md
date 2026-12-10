@@ -33,20 +33,20 @@ description: "Structured stepwise airway management guideline covering basic man
    * Apply early for alert patients (GCS 15) in severe pulmonary edema, COPD, or asthma distress without contraindications.
    
 4. **Supraglottic Airway (SGA) & ETI / RSI:**
-   * **Induction Agent** (choose one):
-     * **Etomidate** 0.3 mg/kg IVP
-     * **Ketamine** 1–2 mg/kg IVP
-     * **Midazolam** 0.05–0.1 mg/kg IVP
+   1. **Induction Agent** (choose one):
+       * **Etomidate** 0.3 mg/kg IVP
+       * **Ketamine** 1–2 mg/kg IVP
+       * **Midazolam** 0.05–0.1 mg/kg IVP
      
-   * **Paralytic Agent** (choose one):
-     * **Rocuronium** 1 mg/kg IVP
-     * **Succinylcholine** 1–2 mg/kg IVP
-     * **Vecuronium** 0.1 mg/kg IVP
+   2. **Paralytic Agent** (choose one):
+       * **Rocuronium** 1 mg/kg IVP
+       * **Succinylcholine** 1–2 mg/kg IVP
+       * **Vecuronium** 0.1 mg/kg IVP
 
-   * **Post-intubation analgesia/sedation** (choose one):
-     * **Fentanyl** 1-2 mcg/kg IVP
-     * **Midazolam** 0.02 mg/kg IVP
-     * **Ketamine** 0.5-1mg/kg IVP
+   3. **Post-intubation analgesia/sedation** (choose one):
+       * **Fentanyl** 1-2 mcg/kg IVP
+       * **Midazolam** 0.02 mg/kg IVP
+       * **Ketamine** 0.5-1mg/kg IVP
 
 5. **Surgical Airway:** Perform bougie-assisted surgical cricothyrotomy immediately in 'Cannot Intubate, Cannot Oxygenate' (CICO) emergencies.
 
