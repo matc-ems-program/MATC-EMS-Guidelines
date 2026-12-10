@@ -31,7 +31,15 @@ description: "De-escalation, scene safety, physical restraint standards, and pha
 ### Treatment and Interventions
 1. **Verbal De-escalation:** Use calm tone, non-threatening posture, clear options, and minimal stimulation.
 2. **Physical Restraint (if necessary):** Use soft restraints in supine or lateral recumbent position with extremity perfusion checks every 15 minutes; NEVER restrain prone or hog-tie.
-3. **Pharmacologic Management:** Administer **Midazolam** (5 mg IV/IM/IN), **Lorazepam** (2 mg IV / 4 mg IM), **Diazepam** (5 mg IV / 10 mg IM), **Haloperidol** (5 mg IV / 5–10 mg IM), **Droperidol** (2.5 mg IV / 5–10 mg IM), **Olanzapine** (10 mg IM/ODT), **Ziprasidone** (10 mg IM), or **Ketamine** (2 mg/kg IV or 4 mg/kg IM) for severe life-threatening agitation.
+3. **Pharmacologic Management** (choose one):
+   * **Midazolam** (5 mg IV/IM/IN)
+   * **Lorazepam** (2 mg IV / 4 mg IM)
+   * **Diazepam** (5 mg IV / 10 mg IM)
+   * **Haloperidol** (5 mg IV / 5–10 mg IM)
+   * **Droperidol** (2.5 mg IV / 5–10 mg IM)
+   * **Olanzapine** (10 mg IM/ODT)
+   * **Ziprasidone** (10 mg IM)
+   * **Ketamine** (2 mg/kg IV or 4 mg/kg IM) for severe life-threatening agitation.
 
 ## Patient Safety Considerations
 * NEVER place a restrained patient in a prone position (high risk of positional asphyxia).
