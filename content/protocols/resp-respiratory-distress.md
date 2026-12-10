@@ -29,8 +29,24 @@ description: "Differentiated management of acute bronchospasm (asthma/COPD) usin
 
 ### Treatment and Interventions
 1. **Oxygen & NIV:** Titrate O2 to SpO2 94–98% (88–92% in known chronic hypercapnic COPD); initiate **CPAP/BiPAP** early for severe pulmonary edema, COPD, or asthma.
-2. **Bronchospasm (Asthma/COPD):** Administer nebulized **Albuterol** (2.5–5 mg, repeat continuously if severe) + **Ipratropium Bromide** (0.5 mg, up to 3 doses); give systemic corticosteroid (**Dexamethasone 0.6 mg/kg** max 16 mg, **Methylprednisolone 2 mg/kg** max 125 mg, or **Prednisone 40–60 mg PO**); for severe refractory asthma, give **Magnesium Sulfate 40 mg/kg IV** (max 2 g) over 10–15 min and consider **Epinephrine IM**.
-3. **Cardiogenic Pulmonary Edema:** Apply **CPAP** immediately; administer **Nitroglycerin** 0.4 mg SL q 5 min if SBP > 100 mmHg (or 0.8 mg SL if SBP >= 160 mmHg); if hypotensive (SBP < 100 mmHg), initiate **Norepinephrine** infusion.
+2. **Bronchospasm (Asthma/COPD):** Administer
+   * Nebulized **Albuterol** (2.5–5 mg, repeat continuously if severe) + **Ipratropium Bromide** (0.5 mg, up to 3 doses)
+   * **Corticosteroid** (choose one):
+     * **Dexamethasone** 0.6 mg/kg, max 16 mg
+     * **Methylprednisolone** 2 mg/kg, max 125 mg
+     * **Prednisone** 40–60 mg PO
+   * **Severe Refractory Asthma:**
+     * **Magnesium Sulfate** 40 mg/kg IV (max 2 g) over 10–15 min
+     * Consider **Epinephrine 1mg/ml** ≥ 25 kg: 0.3 mg (1 mg/mL) IM | < 25 kg: 0.15 mg (1 mg/mL) IM
+       * Repeat q 5–15 min *or* until symptoms improve
+4. **Cardiogenic Pulmonary Edema:**
+   * Apply **CPAP** immediately
+   * Administer **Nitroglycerin**:
+     * SBP < 160 mmHg
+       * 0.4 mg SL q-5 min if SBP > 100 mmHg
+     * SBP ≥ 160 mmHg *or* MAP > 120
+       * 0.8 mg SL q-5 min until SBP < 160 mmHg
+     * If hypotensive (SBP < 100 mmHg), initiate **Norepinephrine** infusion.
 
 ## Patient Safety Considerations
 * Verify absence of hypotension (SBP <= 100 mmHg) or PDE-5 inhibitor use before administering nitroglycerin.
