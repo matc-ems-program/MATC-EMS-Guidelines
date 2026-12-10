@@ -30,9 +30,19 @@ description: "Evaluation and rate/rhythm management of narrow- and wide-complex 
 
 ### Treatment and Interventions
 1. **Unstable Tachycardia:** Perform immediate **synchronized cardioversion** (provide procedural sedation if patient is conscious and delay does not worsen instability).
-2. **Stable Regular Narrow-Complex (SVT):** Attempt vagal maneuvers (modified Valsalva); if persistent, administer **Adenosine** 6 mg rapid IVP + flush, followed by 12 mg rapid IVP (Peds: 0.1 mg/kg max 6 mg, then 0.2 mg/kg max 12 mg).
-3. **Stable Irregular Narrow-Complex (A-Fib/A-Flutter):** Rate control with **Diltiazem** (0.25 mg/kg IV over 2 min) or **Metoprolol** (5 mg IV q 5 min up to 3 doses) if no hypotension or heart failure.
-4. **Stable Wide-Complex Tachycardia:** If regular and monomorphic, consider **Adenosine**; otherwise administer **Amiodarone** (150 mg IV over 10 min; Peds: 5 mg/kg over 10 min), **Procainamide**, or **Lidocaine**; use **Magnesium Sulfate** (1–2 g IV) for Torsades de pointes.
+2. **Stable Regular Narrow-Complex (SVT):**
+   * Attempt vagal maneuvers (modified Valsalva)
+   * If persistent, administer **Adenosine**
+     * 6 mg rapid IVP + 20mL flush, if no change:
+     * 12 mg rapid IVP + 20mL flush
+     * Peds: 0.1 mg/kg max 6 mg, then 0.2 mg/kg max 12 mg
+4. **Stable Irregular Narrow-Complex (A-Fib/A-Flutter):** Rate control with
+   * **Diltiazem** (0.25 mg/kg IV over 2 min)
+   * **Metoprolol** (5 mg IV q 5 min up to 3 doses) if no hypotension or heart failure.
+6. **Stable Wide-Complex Tachycardia:**
+   * If regular and monomorphic, consider **Adenosine**
+   * Otherwise administer **Amiodarone** (150 mg IV over 10 min; Peds: 5 mg/kg over 10 min), **Procainamide**, or **Lidocaine**;
+   * If polymorphic, use **Magnesium Sulfate** (1–2 g IV) for Torsades de pointes.
 
 ## Patient Safety Considerations
 * Never administer adenosine, diltiazem, or metoprolol to irregular wide-complex tachycardia (pre-excited A-Fib / WPW)—risk of precipitating VF.
