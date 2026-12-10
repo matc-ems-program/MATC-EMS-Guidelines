@@ -29,8 +29,15 @@ description: "Multimodal adult and pediatric analgesia protocol combining non-ph
 
 ### Treatment and Interventions
 1. **Non-Pharmacologic:** Splinting, elevation, ice/cold packs, comfortable positioning.
-2. **Mild-to-Moderate Pain:** **Acetaminophen** (15 mg/kg PO/IV, max 1 g), **Ibuprofen** (400–600 mg PO; Peds >= 6 mo: 10 mg/kg), or **Ketorolac** (15 mg IV / 30 mg IM; Peds 2–16 y: 0.5 mg/kg, max 15 mg IV / 30 mg IM).
-3. **Moderate-to-Severe Pain:** **Fentanyl** (1 mcg/kg IN/IM/IV/IO, max initial 100 mcg; repeat q 5 min), **Morphine** (0.1 mg/kg IV/IO/IM, max initial 10 mg), **Hydromorphone** (0.5–1 mg IV/IM adult), or sub-dissociative **Ketamine** (0.25 mg/kg IV/IO/IM, max initial 25 mg).
+2. **Mild-to-Moderate Pain** (choose one):
+   * **Acetaminophen** (15 mg/kg PO/IV, max 1 g)
+   * **Ibuprofen** (400–600 mg PO; Peds >= 6 mo: 10 mg/kg)
+   * **Ketorolac** (15 mg IV / 30 mg IM; Peds 2–16 y: 0.5 mg/kg, max 15 mg IV / 30 mg IM)
+4. **Moderate-to-Severe Pain** (choose one):
+   * **Fentanyl** (1 mcg/kg IN/IM/IV/IO, max initial 100 mcg; repeat q 5 min)
+   * **Morphine** (0.1 mg/kg IV/IO/IM, max initial 10 mg)
+   * **Hydromorphone** (0.5–1 mg IV/IM adult)
+   * **Ketamine** sub-dissociative (0.25 mg/kg IV/IO/IM, max initial 25 mg)
 
 ## Patient Safety Considerations
 * Avoid NSAIDs (ibuprofen, ketorolac) in pregnancy, active bleeding, suspected intracranial hemorrhage, renal failure, or hypovolemia.
