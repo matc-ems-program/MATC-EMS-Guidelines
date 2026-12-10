@@ -53,6 +53,7 @@ description: "High-performance CPR, early defibrillation, airway/EtCO2 managemen
    * Hypovolemia
    * Hypoxia
    * Hydrogen Ion (Acidosis)
+   * Hypoglycemia
    * Hyper-/Hypokalemia
    * Hypothermia
    
@@ -60,6 +61,7 @@ description: "High-performance CPR, early defibrillation, airway/EtCO2 managemen
    * Tamponade
    * Tension Pneumothorax
    * Thrombosis (coronary/pulmonary)
+   * Trauma
     
 ## Patient Safety Considerations
 * Rotate compressor every 2 minutes to prevent fatigue; avoid excessive ventilation (> 10 breaths/min).
