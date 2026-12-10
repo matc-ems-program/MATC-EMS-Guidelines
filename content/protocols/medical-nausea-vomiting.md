@@ -29,9 +29,16 @@ description: "Assessment and antiemetic management (ondansetron, metoclopramide,
 
 ### Treatment and Interventions
 1. Position patient upright or lateral decubitus to protect airway; have suction immediately available.
-2. **First-Line Antiemetic:** **Ondansetron** 4 mg IV/PO/ODT (Peds 6 mo–14 y: 0.15 mg/kg IV/PO, max 4 mg) and/or **Isopropyl Alcohol** prep pad vapor inhalation.
-3. **Second-Line Antiemetics:** **Metoclopramide** (10 mg IV/IM; Peds 0.1–0.2 mg/kg, max 10 mg), **Prochlorperazine** (5 mg IV/IM; Peds > 2 y & > 12 kg: 0.1 mg/kg), **Droperidol** (1.25 mg IV/IM adult), or **Diphenhydramine** (12.5–25 mg IV/IM).
-4. Administer isotonic crystalloid bolus (20 mL/kg, max 1 L) if clinically dehydrated.
+2. **First-Line Antiemetic:**
+   * **Isopropyl Alcohol** prep pad vapor inhalation
+   * ***and/or***
+   * **Ondansetron** 4 mg IV/PO/ODT (Peds 6 mo–14 y: 0.15 mg/kg IV/PO, max 4 mg)
+4. **Second-Line Antiemetics** (choose one):
+   * **Metoclopramide** (10 mg IV/IM; Peds 0.1–0.2 mg/kg, max 10 mg)
+   * **Prochlorperazine** (5 mg IV/IM; Peds > 2 y & > 12 kg: 0.1 mg/kg)
+   * **Droperidol** (1.25 mg IV/IM adult)
+   * **Diphenhydramine** (12.5–25 mg IV/IM).
+6. Administer isotonic crystalloid bolus (20 mL/kg, max 1 L) if clinically dehydrated.
 
 ## Patient Safety Considerations
 * Avoid ondansetron and droperidol in congenital long QT syndrome; avoid prochlorperazine in children < 2 years or < 12 kg.
