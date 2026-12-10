@@ -28,10 +28,27 @@ description: "Structured stepwise airway management guideline covering basic man
 2. Pre-oxygenate to SpO2 >= 94% (plus 15 L/min nasal cannula apneic oxygenation) and optimize blood pressure prior to RSI.
 
 ### Treatment and Interventions
-1. **1. Basic Airway & BVM:** Head-tilt/chin-lift or jaw-thrust, suction (SALAD technique if soiled), OPA/NPA, and two-person BVM ventilation with PEEP.
-2. **2. Non-Invasive Ventilation (CPAP/BiPAP):** Apply early for alert patients (GCS 15) in severe pulmonary edema, COPD, or asthma distress without contraindications.
-3. **3. Supraglottic Airway (SGA) & ETI / RSI:** Administer induction agent (**Etomidate 0.3 mg/kg IVP**, **Ketamine 1–2 mg/kg IVP**, or **Midazolam 0.05–0.1 mg/kg IVP**) followed by paralytic (**Rocuronium 1 mg/kg IVP**, **Succinylcholine 1–2 mg/kg IVP**, or **Vecuronium 0.1 mg/kg IVP**); provide post-intubation analgesia/sedation.
-4. **4. Surgical Airway:** Perform bougie-assisted surgical cricothyrotomy immediately in 'Cannot Intubate, Cannot Oxygenate' (CICO) emergencies.
+1. **Basic Airway & BVM:** Head-tilt/chin-lift or jaw-thrust, suction (SALAD technique if soiled), OPA/NPA, and two-person BVM ventilation with PEEP.
+2. **Non-Invasive Ventilation (CPAP/BiPAP):**
+   * Apply early for alert patients (GCS 15) in severe pulmonary edema, COPD, or asthma distress without contraindications.
+   
+4. **Supraglottic Airway (SGA) & ETI / RSI:**
+   * **Induction Agent** (choose one):
+     * **Etomidate** 0.3 mg/kg IVP
+     * **Ketamine** 1–2 mg/kg IVP
+     * **Midazolam** 0.05–0.1 mg/kg IVP
+     
+   * **Paralytic Agent** (choose one):
+     * **Rocuronium** 1 mg/kg IVP
+     * **Succinylcholine** 1–2 mg/kg IVP
+     * **Vecuronium** 0.1 mg/kg IVP
+
+   * **Post-intubation analgesia/sedation** (choose one):
+     * **Fentanyl** 1-2 mcg/kg IVP
+     * **Midazolam** 0.02 mg/kg IVP
+     * **Ketamine** 0.5-1mg/kg IVP
+
+5. **Surgical Airway:** Perform bougie-assisted surgical cricothyrotomy immediately in 'Cannot Intubate, Cannot Oxygenate' (CICO) emergencies.
 
 ## Patient Safety Considerations
 * Avoid hypoxia (SpO2 < 90%) and hypotension (SBP < 90 mmHg) during RSI.
