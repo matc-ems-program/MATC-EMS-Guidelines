@@ -1,4 +1,4 @@
-# EMS Guideline Reference app
+# MATC EMS Guideline Reference app
 
 A phone-friendly quick reference for protocols and medications, built from Markdown files.
 No database and no extra software: one Python script turns the `.md` files into a single HTML app.
@@ -22,7 +22,7 @@ protocol-app/
 Sub-folders under `content/` are only for your convenience. A file is treated as a
 medication when its frontmatter has `medication:`, and as a protocol otherwise.
 
-## Building
+<!--## Building
 
 ```
 python3 build.py
@@ -31,7 +31,7 @@ python3 build.py
 It prints a summary and writes `docs/build-report.txt`. Check the report after adding files:
 it lists every link that points to a file that isn't in the build, which slugs are duplicated, and
 files missing a title or section. Missing targets never break the app; they show as grey text
-marked "not in this build".
+marked "not in this build".-->
 
 ## File conventions the build relies on
 
@@ -79,7 +79,7 @@ description: "One sentence."
 * Inside a dose, ` | ` splits lines, and a short `Adult:` / `Pediatric:` prefix is highlighted.
 * The stray `#### medication: ...` line and the `##### **Name**` heading at the top of the body are skipped.
 
-## Settings
+<!--## Settings
 
 The top of `build.py` holds the app name, disclaimer, colour, and the order of sections on the home screen.
 
@@ -88,7 +88,7 @@ The top of `build.py` holds the app name, disclaimer, colour, and the order of s
 1. Create a repository on GitHub and upload this whole `protocol-app` folder's contents (keep `docs/` at the top level).
 2. In the repository: Settings, then Pages. Under "Build and deployment" set **Source** to **GitHub Actions**.
    (The included `.github/workflows/build.yml` rebuilds and publishes the app on every change.)
-3. After a minute GitHub shows the address, such as `https://<your-account>.github.io/<repo-name>/`. Share that link.
+3. After a minute GitHub shows the address, such as `https://<your-account>.github.io/<repo-name>/`. Share that link.-->
 
 On a phone, open the link once, then:
 
@@ -104,4 +104,4 @@ GitHub rebuilds and republishes the app automatically in about a minute; the Act
 build report (broken links etc.). There is no need to run `build.py` yourself or touch `docs/`.
 New files work the same way: add them to `content/protocols/` or `content/medications/`. Phones pick up the new version on their next launch with signal (the build number in the footer changes).
 
-Opening `docs/index.html` directly on a computer also works, without the install and offline features.
+<!--Opening `docs/index.html` directly on a computer also works, without the install and offline features.-->
