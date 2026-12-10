@@ -30,9 +30,18 @@ description: "Management of hemodynamically unstable or symptomatic bradycardia 
 
 ### Treatment and Interventions
 1. **Oxygenation & Ventilation:** Administer high-flow O2 and assist ventilations; in pediatrics, if HR < 60 bpm with poor perfusion despite oxygenation/ventilation, initiate CPR.
-2. **Atropine:** Adult: 1 mg IV/IO q 3–5 min (max 3 mg). Pediatric (when increased vagal tone or primary AV block): 0.02 mg/kg IV/IO (min 0.1 mg, max single 0.5 mg).
-3. **Transcutaneous Pacing (TCP):** Initiate immediately for unstable high-degree AV block or atropine-refractory bradycardia; confirm mechanical capture and provide procedural sedation/analgesia.
-4. **Vasopressor / Chronotrope Infusion:** Epinephrine (2–10 mcg/min adult; 0.05–0.3 mcg/kg/min peds) or Norepinephrine / Dopamine titrated to MAP > 65 mmHg.
+2. **Atropine:**
+   * Adult: 1 mg IV/IO q 3–5 min (max 3 mg)
+   * Pediatric (when increased vagal tone or primary AV block): 0.02 mg/kg IV/IO (min 0.1 mg, max single 0.5 mg).
+4. **Transcutaneous Pacing (TCP):**
+   * Initiate immediately for unstable high-degree AV block or atropine-refractory bradycardia
+   * Confirm mechanical capture and provide procedural sedation/analgesia.
+6. **Vasopressor / Chronotrope Infusion:** 
+   * **Epinephrine** Titrated to MAP > 65 mmHg
+     * Adult: 2–10 mcg/min
+     * Peds: 0.05–0.3 mcg/kg/min
+   * **Norepinephrine** 0.02-0.4 mcg/kg/min IV/IO Titrated to MAP > 65 mmHg
+   * **Dopamine** 2-20mcg/kg/min IV/IO Titrated to MAP > 65 mmHg
 
 ## Patient Safety Considerations
 * Do not delay TCP or epinephrine infusion while waiting for atropine in unstable 2nd-degree Type II or 3rd-degree AV block.
