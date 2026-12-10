@@ -11,15 +11,15 @@ description: "Normal heart rate, respiratory rate and systolic blood pressure fo
 # Vital Signs by Age
 
 ## Normal Ranges
-| Age | HR (awake) | RR | SBP |
-| :--- | :--- | :--- | :--- |
-| Neonate (0–28 days) | 100–205 | 30–53 | 67–84 |
-| Infant (1–12 mo) | 100–180 | 30–53 | 72–104 |
-| Toddler (1–2 yr) | 98–140 | 22–37 | 86–106 |
-| Preschool (3–5 yr) | 80–120 | 20–28 | 89–112 |
-| School age (6–11 yr) | 75–118 | 18–25 | 97–115 |
-| Adolescent (12–15 yr) | 60–100 | 12–20 | 110–131 |
-| Adult | 60–100 | 12–20 | 90–140 |
+| Age | HR (awake) | RR | SBP | MAP (mmHg) |
+| :--- | :--- | :--- | :--- | :--- |
+| Neonate (0–28 days) | 100–205 | 30–53 | 67–84 | 45-60 |
+| Infant (1–12 mo) | 100–180 | 30–53 | 72–104 | 50-62 |
+| Toddler (1–2 yr) | 98–140 | 22–37 | 86–106 | 49-62 |
+| Preschool (3–5 yr) | 80–120 | 20–28 | 89–112 | 58-69 |
+| School age (6–11 yr) | 75–118 | 18–25 | 97–115 | 66-79 |
+| Adolescent (12–15 yr) | 60–100 | 12–20 | 110–131 | 73-84 |
+| Adult | 60–100 | 12–20 | 90–140 | < 65 |
 
 HR in beats/min, RR in breaths/min, SBP in mmHg.
 
