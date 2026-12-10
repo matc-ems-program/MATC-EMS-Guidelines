@@ -27,11 +27,19 @@ description: "Management of beta-adrenergic antagonist overdose using atropine, 
 1. Obtain **12-lead ECG** (evaluate PR prolongation, AV block, and QRS widening), continuous cardiac monitoring, and **point-of-care blood glucose**.
 
 ### Treatment and Interventions
-1. **Fluids & Atropine:** Administer isotonic crystalloid bolus (20 mL/kg) and **Atropine** (1 mg IV q 3–5 min, max 3 mg; Peds 0.02 mg/kg).
-2. **High-Dose Glucagon:** Administer **5 mg IVP** (Peds: 1 mg IVP if 25–40 kg; 0.5 mg IVP if < 25 kg), followed by 1 mg IVP q 5 min (up to 5–15 mg) as needed.
-3. **Vasopressors & TCP:** Initiate **Epinephrine** or **Norepinephrine** infusion and **transcutaneous pacing** per [Bradycardia](cv-bradycardia.md) for refractory shock.
-4. **QRS Widening >= 100 msec (e.g., Propranolol):** Administer **Sodium Bicarbonate 1–2 mEq/kg IV**.
-5. **Activated Charcoal (1 g/kg PO):** Consider per medical direction ONLY if alert with intact airway within 1 hour of ingestion.
+1. **Fluids & Atropine:** Administer:
+   *  **Isotonic Crystalloid bolus** (20 mL/kg)
+   *  **Atropine** (1 mg IV q 3–5 min, max 3 mg; Peds 0.02 mg/kg).
+3. **High-Dose Glucagon:** Administer:
+   * 5 mg IVP (Peds: 1 mg IVP if 25–40 kg; 0.5 mg IVP if < 25 kg)
+   * Followed by 1 mg IVP q 5 min (up to 5–15 mg) as needed.
+5. **Vasopressors & TCP:** Initiate:
+   * **Epinephrine** or **Norepinephrine** infusion
+   * **Transcutaneous Pacing** per [Bradycardia](cv-bradycardia.md) for refractory shock.
+7. **QRS Widening >= 100 msec (e.g., Propranolol):** Administer:
+   * **Sodium Bicarbonate** 1–2 mEq/kg IV
+9. **Activated Charcoal (1 g/kg PO):**
+   * Consider per medical direction ONLY if alert with intact airway within 1 hour of ingestion.
 
 ## Patient Safety Considerations
 * High-dose glucagon frequently causes vomiting—prepare suction and protect the airway prior to administration.
