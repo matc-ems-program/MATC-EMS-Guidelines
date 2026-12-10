@@ -110,6 +110,12 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .doc h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 4px; }
 .doc ul, .doc ol { padding-left: 1.3em; margin: 4px 0 8px; }
 .doc li { margin: 5px 0; }
+/* "(choose one):" option lists: boxed options with OR between them */
+.doc ul.choose { list-style: none; padding-left: 0; margin: 6px 0 8px; }
+.doc ul.choose > li { margin: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.doc ul.choose > li + li { margin-top: 22px; position: relative; }
+.doc ul.choose > li + li::before { content: "OR"; position: absolute; left: 50%; top: -19px; transform: translateX(-50%);
+  font-size: .68rem; font-weight: 800; letter-spacing: .08em; color: var(--m); background: var(--m-soft); padding: 1px 8px; border-radius: 99px; }
 /* nested numbered lists: 1. a. i. 1. */
 .doc ol { list-style-type: decimal; }
 .doc ol ol { list-style-type: lower-alpha; }
@@ -553,7 +559,7 @@ function tools() {
 var ABOUT = items.filter(function (i) { return i.t === 'a'; })[0];
 function disclaimer() {
   return '<footer class="disc">' + esc(D.disclaimer) + '<br>Build ' + esc(D.built) + ' · ' + VERSION +
-    (ABOUT ? '<br><a href="' + href(ABOUT) + '">About &amp; Acknowledgements</a>' : '') + '</footer>';
+    (ABOUT ? '<br><a href="' + href(ABOUT) + '">About &amp; acknowledgements</a>' : '') + '</footer>';
 }
 function about(it) {
   setTitle('About');

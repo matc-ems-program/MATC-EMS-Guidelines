@@ -15,8 +15,8 @@ import base64, hashlib, html, json, math, os, re, struct, sys, zlib
 from datetime import datetime
 
 # ----------------------------------------------------------------------------- settings
-APP_NAME = "MATC EMS Guideline Reference"
-SHORT_NAME = "MATC Guidelines"
+APP_NAME = "EMS Guideline Reference"
+SHORT_NAME = "Guidelines"
 BANNER = ""   # optional strip under the search bar on every screen, e.g. "Education & simulation use only"; empty = hidden
 DISCLAIMER = ("Quick reference for education and simulation use only. Always follow your agency's current "
               "protocols and online medical direction.")
@@ -93,6 +93,8 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 NUMERIC_CELL = re.compile(r"^[\d\s.,–\-+×x()<>≥≤%/]*\d[\d\s.,–\-+×x()<>≥≤%/]*(mmHg|bpm|kg|mL)?$")  # keep ranges like 30–53 on one line
+
+CHOOSE_RE = re.compile(r"\(choose one\)\s*:?\s*$", re.I)
 
 class MD:
     """Small Markdown renderer covering what the protocol files use: headings, nested lists,
@@ -189,7 +191,7 @@ class MD:
             stack[-1]["children"].append(node); stack.append(node)
         return self._render_nodes(root["children"])
 
-    def _render_nodes(self, nodes, nested=False):
+    def _render_nodes(self, nodes, nested=False, choose=False):
         out, group = [], []
         def flush():
             if not group: return
@@ -198,13 +200,16 @@ class MD:
                 start = 1 if nested else int(re.match(r"\d+", group[0]["marker"]).group())
                 out.append("<ol%s>" % ("" if start == 1 else ' start="%d"' % start))
             else:
-                out.append("<ul>")
+                out.append('<ul class="choose">' if choose else "<ul>")
             for n in group:
                 text = n["text"]
                 if n["ordered"]:   # "1. **1. Basic Airway:**" -> drop the repeated number
                     text = re.sub(r"^\*\*\d+\.\s+", "**", text)
                 inner = self.inline(text)
-                if n["children"]: inner += self._render_nodes(n["children"], nested=True)
+                if n["children"]:
+                    # "... (choose one):" -> the bullet list under it gets OR dividers
+                    pick = bool(CHOOSE_RE.search(re.sub(r"[*_]", "", n["text"])))
+                    inner += self._render_nodes(n["children"], nested=True, choose=pick)
                 out.append("<li>" + inner + "</li>")
             out.append("</ol>" if group[0]["ordered"] else "</ul>")
             group.clear()
