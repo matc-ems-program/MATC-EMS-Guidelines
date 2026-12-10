@@ -31,7 +31,15 @@ description: "Immediate intramuscular epinephrine administration and adjunct ant
 1. **First-Line Epinephrine (Anaphylaxis):** Administer **Epinephrine (1 mg/mL) 0.3 mg IM** (>= 25 kg) or **0.15 mg IM** (< 25 kg) in the anterolateral thigh; repeat every 5–15 minutes if symptoms persist.
 2. **Refractory Anaphylactic Shock:** Administer 20 mL/kg isotonic crystalloid bolus and initiate epinephrine infusion (0.05–0.5 mcg/kg/min IV/IO).
 3. **Bronchospasm:** Administer nebulized **Albuterol** (2.5–5 mg) for persistent wheezing.
-4. **Adjuncts (after Epinephrine):** **Diphenhydramine** (25–50 mg IV/IM/PO; Peds 1 mg/kg), H2 blocker (**Famotidine** 20 mg IV/PO or **Cimetidine** 300 mg IV/IM/PO), and corticosteroid (**Methylprednisolone** 80–125 mg IV/IM or **Dexamethasone** 0.6 mg/kg up to 16 mg).
+4. **Adjuncts (after Epinephrine):**
+   * H1 blocker
+     * **Diphenhydramine** (25–50 mg IV/IM/PO; Peds 1 mg/kg)
+   * H2 blocker (choose one):
+     * **Famotidine** 20 mg IV/PO
+     * **Cimetidine** 300 mg IV/IM/PO
+   * Corticosteroid (choose one):
+     * **Methylprednisolone** 80–125 mg IV/IM
+     * **Dexamethasone** 0.6 mg/kg up to 16 mg
 
 ## Patient Safety Considerations
 * Antihistamines and corticosteroids do NOT treat airway edema or hypotension—never delay IM epinephrine to give adjuncts.
