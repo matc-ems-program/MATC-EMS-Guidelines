@@ -39,7 +39,16 @@ description: "Systematic evaluation and stabilization of acute changes in level 
 
 ## Notes & Educational Pearls
 ### Key Considerations
-* Use the AEIOU-TIPS mnemonic (Alcohol, Epilepsy/Electrolytes, Insulin, Overdose/Oxygen, Uremia, Trauma, Infection, Psych, Stroke/Shock) to avoid anchoring bias.
+* Use the AEIOU-TIPS mnemonic to avoid anchoring bias:
+  * Alcohol
+  * Epilepsy/Electrolytes
+  * Insulin
+  * Overdose/Oxygen
+  * Uremia
+  * Trauma
+  * Infection
+  * Psych
+  * Stroke/Shock 
 
 ## Quality Improvement
 ### Key Documentation Elements
