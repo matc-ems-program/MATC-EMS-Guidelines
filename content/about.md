@@ -25,7 +25,9 @@ The main authors of this document are NASEMSO Medical Director Council members p
 
 In honor and gratitude, the authors of the inaugural NASEMSO National Model EMS Clinical Guidelines are also included. Their invaluable contributions and expertise to build the foundation of this evolutionary document will always be deeply respected and appreciated
 
-
+## App Credits
+* **Developed by:** Christopher Hansen, Clinical Sim Instructor
+* **Program:** MATC EMS Program
 <!--## Contact
 Questions or corrections: (name or email)-->
 
