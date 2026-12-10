@@ -30,10 +30,22 @@ description: "Airway protection, blood glucose testing, and first-line benzodiaz
 3. Assess pregnancy status in females of childbearing age.
 
 ### Treatment and Interventions
-1. **Active Seizure — No IV/IO Access (First-Line):** Administer **Midazolam 0.2 mg/kg IM (preferred) or IN** (max 10 mg); or **Diazepam 0.2 mg/kg PR** (max 20 mg) if no IM/IN/IV route.
-2. **Active Seizure — IV/IO Access Established:** Administer **Lorazepam 0.1 mg/kg IV/IO** (max 4 mg), **Midazolam 0.1 mg/kg IV/IO** (max 4 mg), or **Diazepam 0.2 mg/kg IV/IO** (max 10 mg).
+1. **Active Seizure — No IV/IO Access (First-Line)** (choose one):
+   * **Midazolam 0.2 mg/kg IM (preferred) or IN** (max 10 mg)
+   * **Diazepam 0.2 mg/kg PR** (max 20 mg) if no IM/IN/IV route.
+2. **Active Seizure — IV/IO Access Established** (choose one):
+   * **Lorazepam 0.1 mg/kg IV/IO** (max 4 mg)
+   * **Midazolam 0.1 mg/kg IV/IO** (max 4 mg)
+   * **Diazepam 0.2 mg/kg IV/IO** (max 10 mg).
 3. Repeat benzodiazepine dose once after 5 minutes if seizure persists; contact medical direction for refractory status epilepticus.
-4. Treat hypoglycemia (< 60 mg/dL) per [Hypoglycemia](medical-hypoglycemia.md); administer **Acetaminophen** (15 mg/kg, max 650 mg) or **Ketorolac** (1 mg/kg IV, max 15 mg) post-ictally for febrile seizures.
+4. Treat hypoglycemia (< 60 mg/dL) per [Hypoglycemia](medical-hypoglycemia.md)
+5. **Febrile Seizures** -
+   * Administer Postictal (choose one):
+     * **Acetaminophen** 15 mg/kg PO, max 650 mg, if able to swallow
+     * **Ibuprofen** 10mg/kg PO, max dose 600mg, if able to swallow
+     * **Ketorolac** (1 mg/kg IV, max 15 mg) post-ictally for febrile seizures.
+   * Remove excessive layers of clothing (as needed)
+   * Apply cool compresses to the body (as needed)
 
 ## Patient Safety Considerations
 * Never force bite blocks, airway adjuncts, or fingers into the mouth of an actively seizing patient.
