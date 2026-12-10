@@ -29,12 +29,38 @@ description: "High-performance CPR, early defibrillation, airway/EtCO2 managemen
 2. Apply defibrillator pads immediately and analyze rhythm every 2 minutes with < 5-second pause.
 
 ### Treatment and Interventions
-1. **High-Performance CPR:** Adult: 100–120/min, depth 2–2.4 in, 30:2 (or asynchronous 10 breaths/min with advanced airway). Pediatric: depth 1/3 AP diameter, 30:2 single rescuer / 15:2 two rescuers.
-2. **Defibrillation (VF / Pulseless VT):** Shock immediately at manufacturer-recommended energy (Adult: 120–200 J biphasic; Pediatric: 2 J/kg first, 4 J/kg second, up to 10 J/kg); resume CPR immediately post-shock.
-3. **Epinephrine:** Administer **1 mg (0.1 mg/mL) IV/IO** q 3–5 min (Pediatric: **0.01 mg/kg**, max 1 mg) — immediately for Asystole/PEA, and after 2nd shock for VF/pVT.
-4. **Antiarrhythmics (Refractory VF/pVT):** **Amiodarone** 300 mg IV/IO (repeat 150 mg; Peds 5 mg/kg) OR **Lidocaine** 1 mg/kg IV/IO; **Magnesium Sulfate** 1–2 g IV/IO for Torsades de pointes.
-5. **Reversible Causes (H's & T's):** Treat hyperkalemia/TCA overdose with **Calcium Chloride/Gluconate** and **Sodium Bicarbonate**; perform bilateral needle thoracostomy if tension pneumothorax suspected.
+1. **High-Performance CPR:**
+   * Adult: 100–120/min, depth 2–2.4in/5cm, 30:2 (or asynchronous 10 breaths/min with advanced airway)
+   * Pediatric: depth 2in/4cm, 30:2 single rescuer / 15:2 two rescuers
+   * Neonate: depth 1.5in/3cm, Two-Thumbs circling technique *or* Heel of Hand on chest, 3:1 ratio
 
+3. **Defibrillation (VF / Pulseless VT):**
+   * Shock immediately at manufacturer-recommended energy:
+     * Adult: 120–200 J biphasic
+     * Pediatric: 2 J/kg first, 4 J/kg second, up to 10 J/kg)
+     * Resume CPR immediately post-shock.
+
+4. **Epinephrine:** Administer **1 mg (0.1 mg/mL) IV/IO** q 3–5 min (Pediatric: **0.01 mg/kg**, max 1 mg) — immediately for Asystole/PEA, and after 2nd shock for VF/pVT.
+
+5. **Antiarrhythmics (Refractory VF/pVT):** (choose one)
+   * **Amiodarone** 300 mg IV/IO (repeat 150 mg; Peds 5 mg/kg)
+   * **Lidocaine** 1 mg/kg IV/IO
+
+6. **Antiarrythmics (Torsades de Pointes):**
+   * **Magnesium Sulfate** 1–2 g IV/IO
+    
+7. **Reversible Causes (H's & T's):**
+   * Hypovolemia
+   * Hypoxia
+   * Hydrogen Ion (Acidosis)
+   * Hyper-/Hypokalemia
+   * Hypothermia
+   
+   * Toxins
+   * Tamponade
+   * Tension Pneumothorax
+   * Thrombosis (coronary/pulmonary)
+    
 ## Patient Safety Considerations
 * Rotate compressor every 2 minutes to prevent fatigue; avoid excessive ventilation (> 10 breaths/min).
 * Clear all personnel visually and verbally before every defibrillation shock.
