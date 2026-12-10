@@ -15,8 +15,8 @@ import base64, hashlib, html, json, math, os, re, struct, sys, zlib
 from datetime import datetime
 
 # ----------------------------------------------------------------------------- settings
-APP_NAME = "EMS Guideline Reference"
-SHORT_NAME = "Guidelines"
+APP_NAME = "NATC EMS Guideline Reference"
+SHORT_NAME = "MATC Guidelines"
 BANNER = ""   # optional strip under the search bar on every screen, e.g. "Education & simulation use only"; empty = hidden
 DISCLAIMER = ("Quick reference for education and simulation use only. Always follow your agency's current "
               "protocols and online medical direction.")
