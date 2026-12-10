@@ -28,10 +28,18 @@ description: "Recognition, fluid resuscitation, vasopressor therapy (norepinephr
 2. Obtain 12-lead ECG, blood glucose, temperature, and waveform EtCO2.
 
 ### Treatment and Interventions
-1. **Hypovolemic / Septic Shock Fluids:** Administer isotonic crystalloid **20 mL/kg IV/IO bolus** (up to 30 mL/kg in sepsis; max 2 L total with frequent lung sound reassessment).
-2. **Cardiogenic Shock Fluids:** Cautious **250–500 mL** (5–10 mL/kg peds) isotonic crystalloid bolus only if lungs are clear.
-3. **Vasopressor Therapy (Fluid-Refractory Shock):** Initiate **Norepinephrine** (0.05–0.5 mcg/kg/min IV/IO, first-line for septic/cardiogenic/neurogenic) or **Epinephrine** (0.05–0.3 mcg/kg/min IV/IO, preferred in pediatric cold shock), titrated to MAP > 65 mmHg.
-4. **Suspected Adrenal Crisis:** Administer **Hydrocortisone** (100 mg IV/IM; Peds 2 mg/kg) or **Dexamethasone** (0.6 mg/kg, max 16 mg) or **Methylprednisolone** (2 mg/kg, max 125 mg).
+1. **Hypovolemic / Septic Shock Fluids:**
+   * Administer isotonic crystalloid **20 mL/kg IV/IO bolus**
+   * **30 mL/kg IV/IO bolus** in sepsis
+   * Max 2 L total (with frequent lung sound reassessment)
+3. **Cardiogenic Shock Fluids:** Cautious **250–500 mL** (5–10 mL/kg peds) isotonic crystalloid bolus only if lungs are clear.
+4. **Vasopressor Therapy (Fluid-Refractory Shock)** (choose one):
+   * **Norepinephrine** 0.05–0.5 mcg/kg/min IV/IO, first-line for septic/cardiogenic/neurogenic
+   * **Epinephrine** 0.05–0.3 mcg/kg/min IV/IO, preferred in pediatric cold shock, titrated to MAP > 65 mmHg.
+5. **Suspected Adrenal Crisis** (choose one):
+   * **Hydrocortisone** (100 mg IV/IM; Peds 2 mg/kg)
+   * **Dexamethasone** (0.6 mg/kg, max 16 mg)
+   * **Methylprednisolone** (2 mg/kg, max 125 mg).
 
 ## Patient Safety Considerations
 * Auscultate lung fields before and after every fluid bolus to prevent iatrogenic pulmonary edema.
