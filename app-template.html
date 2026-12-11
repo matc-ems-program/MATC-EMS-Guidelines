@@ -63,7 +63,7 @@ main:focus, main [tabindex="-1"]:focus { outline: none; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* skip link: hidden until focused */
 .skip-link { position: absolute; left: -9999px; top: 0; }
-.skip-link:focus { position: fixed; left: 8px; top: 8px; z-index: 1000; padding: 8px 12px; background: var(--card); color: var(--text); border-radius: 8px; outline: 2px solid var(--focus); outline-offset: 0; }
+.skip-link:focus { position: fixed; left: 8px; top: 8px; z-index: 1000; padding: 8px 12px; background: var(--card); color: var(--text); border-radius: 8px; outline: 2px solid var(--orange); outline-offset: 0; }
 
 /* tab bar */
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; background: var(--card);
@@ -90,8 +90,8 @@ nav.tabs a.on { color: var(--tab-on); box-shadow: inset 0 3px 0 var(--tab-on); }
 .row .snip { color: var(--muted); font-size: .82rem; margin-top: 3px; }
 .row::after { content: "›"; content: "›" / ""; color: var(--muted); font-size: 1.2rem; }
 .badge { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: .7rem; font-weight: 800; }
-.badge.p { background: var(--p-soft); color: var(--p-strong); } .badge.a { background: var(--bg); color: var(--muted-strong); border: 1px solid var(--line); }
-.badge.r { background: var(--bg); color: var(--text); border: 1px solid var(--line); } .badge.m { background: var(--m-soft); color: var(--m-strong); }
+.badge.p { background: var(--p-soft); color: var(--p-strong); } .badge.a { background: var(--bg); color: var(--muted-strong); border: 1px solid var(--field); }
+.badge.r { background: var(--bg); color: var(--text); border: 1px solid var(--field); } .badge.m { background: var(--m-soft); color: var(--m-strong); }
 .letter { margin: 0; padding: 6px 14px; font-size: .8rem; font-weight: 800; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
 mark { background: var(--mark); color: var(--text); border-radius: 2px; }
 .brand { text-align: center; padding: 10px 0 4px; }
@@ -150,7 +150,7 @@ mark { background: var(--mark); color: var(--text); border-radius: 2px; }
 a.medlink { color: var(--m); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .missing { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; }
 .s-related-protocols .missing::after, .reflist .missing::after { content: "not in this build"; margin-left: 6px; font-size: .72em; padding: 1px 6px; border-radius: 99px; background: var(--bg); display: inline-block; text-decoration: none; }
-.tbl { overflow-x: auto; margin: 8px 0 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tbl { overflow-x: auto; margin: 8px 0 10px; border: 1px solid var(--field); border-radius: 10px; }
 .tbl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 table { border-collapse: collapse; font-size: .9rem; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 8px 9px; text-align: left; vertical-align: top; }
@@ -184,7 +184,7 @@ code { font-size: .88em; background: var(--bg); padding: 1px 4px; border-radius:
 
 /* tools */
 .tool label, .lbl { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin: 8px 0 0; }
-.tool input[type=text], .tool select { display: block; width: 100%; margin-top: 4px; font-size: 16px; padding: 10px; border-radius: 9px;
+.tool input[type=text], .tool select { display: block; width: 100%; margin-top: 4px; font-size: 16px; line-height: 20px; height: 42px; box-sizing: border-box; padding: 10px; border-radius: 9px;
   border: 1px solid var(--field); background: var(--bg); color: var(--text); -webkit-appearance: none; appearance: none; }
 .tool input::placeholder { color: var(--muted); opacity: 1; }
 .tool select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
@@ -527,7 +527,7 @@ function tools() {
     '<div class="seg" role="group" aria-label="Drip type"><button data-m="fluid" class="on" aria-pressed="true">IV fluid</button><button data-m="med" aria-pressed="false">Medication infusion</button></div>' +
     '<div class="mode" data-m="fluid">' +
       '<div class="row3">' + fld('fv', 'Volume (mL)') + fld('ft', 'Over') +
-      '<div class="fld"><label for="fu"><span aria-hidden="true">&nbsp;</span><span class="sr-only">Time unit</span></label><select id="fu">' + opts(['min', 'hr'], 'min') + '</select></div></div>' +
+      '<div class="fld"><label for="fu"><span aria-hidden="true">&nbsp;</span><span class="sr-only">Time unit</span></label><select id="fu" aria-label="Time unit">' + opts(['min', 'hr'], 'min') + '</select></div></div>' +
     '</div>' +
     '<div class="mode" data-m="med" hidden>' +
       '<div class="row2">' + fld('id', 'Dose') + sel('iu', 'Rate', ['mcg/kg/min', 'mcg/min', 'mg/min', 'mg/hr', 'mg/kg/hr', 'units/hr', 'units/min'], 'mcg/kg/min') + '</div>' +
