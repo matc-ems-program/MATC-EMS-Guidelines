@@ -19,12 +19,15 @@
   --bg: #f4f4f2; --card: #fff; --text: #14181c; --muted: #5d656d; --line: #dfe1e3;
   --p: #0f5d8f; --p-soft: #e3f0f9; --m: #8f4c00; --m-soft: #fff0dd; --warn: #7a6200; --warn-soft: #fdf6d2;
   --bad: #b3261e; --bad-soft: #fdecea; --info-soft: #e9f3fa; --mark: #ffe08a; --tab-on: #8f4c00; --field: #7d868e; --btn-text: #fff; --focus: #0f5d8f;
+  /* stronger shades (7:1+) used on tinted boxes and chips */
+  --p-strong: #0a4a73; --m-strong: #733d00; --muted-strong: #3f4850; --warn-strong: #5c4a00; --bad-strong: #8c1d17;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #08090a; --card: #15181b; --text: #eceeef; --muted: #9aa2a9; --line: #2a2f34;
     --p: #5cb2ea; --p-soft: #10263a; --m: #f89720; --m-soft: #33210a; --warn: #f3d34a; --warn-soft: #2a250c;
-    --bad: #ff8a80; --bad-soft: #3a1b1a; --info-soft: #0f2233; --mark: #6b5212; --tab-on: #f89720; --field: #6b747c; --btn-text: #08090a; --focus: #f89720; }
+    --bad: #ff8a80; --bad-soft: #3a1b1a; --info-soft: #0f2233; --mark: #6b5212; --tab-on: #f89720; --field: #6b747c; --btn-text: #08090a; --focus: #f89720;
+    --p-strong: #7cc4f2; --m-strong: #fbab4a; --muted-strong: #b4bcc3; --warn-strong: #f3d34a; --bad-strong: #ffa39b; }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { font-size: 16px; } html.fs1 { font-size: 18px; } html.fs2 { font-size: 20px; }
@@ -78,8 +81,8 @@ nav.tabs a.on { color: var(--tab-on); box-shadow: inset 0 3px 0 var(--tab-on); }
 .row .snip { color: var(--muted); font-size: .82rem; margin-top: 3px; }
 .row::after { content: "›"; color: var(--muted); font-size: 1.2rem; }
 .badge { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: .7rem; font-weight: 800; }
-.badge.p { background: var(--p-soft); color: var(--p); } .badge.a { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
-.badge.r { background: var(--bg); color: var(--text); border: 1px solid var(--line); } .badge.m { background: var(--m-soft); color: var(--m); }
+.badge.p { background: var(--p-soft); color: var(--p-strong); } .badge.a { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.badge.r { background: var(--bg); color: var(--text); border: 1px solid var(--line); } .badge.m { background: var(--m-soft); color: var(--m-strong); }
 .letter { padding: 6px 14px; font-size: .8rem; font-weight: 800; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
 mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .brand { text-align: center; padding: 10px 0 4px; }
@@ -93,8 +96,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .hero h2 { margin: 6px 0 4px; font-size: 1.45rem; line-height: 1.2; }
 .hero .top { display: flex; align-items: center; gap: 8px; }
 .chip { display: inline-block; font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; text-decoration: none;
-  background: var(--p-soft); color: var(--p); }
-.m .chip, .chip.m { background: var(--m-soft); color: var(--m); }
+  background: var(--p-soft); color: var(--p-strong); }
+.m .chip, .chip.m { background: var(--m-soft); color: var(--m-strong); }
 .star { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; font-size: .82rem; cursor: pointer; color: var(--muted); }
 .star.on { color: var(--m); border-color: var(--m); }
 .aka, .meta { color: var(--muted); font-size: .86rem; margin-top: 4px; }
@@ -125,7 +128,10 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .doc li > ol, .doc li > ul { margin: 4px 0 2px; }
 .doc p { margin: 6px 0; }
 .doc .s-patient-safety-considerations { background: var(--warn-soft); border-color: transparent; border-left: 4px solid var(--warn); }
-.doc .s-patient-safety-considerations h2 { color: var(--warn); }
+.doc .s-patient-safety-considerations h2 { color: var(--warn-strong); }
+/* inside tinted boxes, links and labels switch to the stronger shades */
+.doc .s-patient-safety-considerations, .doc .s-notes-educational-pearls, .card.contra, .card.warn {
+  --p: var(--p-strong); --m: var(--m-strong); --muted: var(--muted-strong); }
 .doc .s-notes-educational-pearls { background: var(--info-soft); border-color: transparent; border-left: 4px solid var(--p); }
 
 .doc .s-related-protocols ul { list-style: none; padding: 0; }
@@ -151,9 +157,9 @@ code { font-size: .88em; background: var(--bg); padding: 1px 4px; border-radius:
 .card h3 { display: flex; align-items: center; gap: 6px; }
 .card.dosing { border-left: 4px solid var(--m); }
 .card.contra { background: var(--bad-soft); border-color: transparent; border-left: 4px solid var(--bad); }
-.card.contra h3 { color: var(--bad); }
+.card.contra h3 { color: var(--bad-strong); }
 .card.warn { background: var(--warn-soft); border-color: transparent; border-left: 4px solid var(--warn); }
-.card.warn h3 { color: var(--warn); }
+.card.warn h3 { color: var(--warn-strong); }
 .card.warn h3::before { content: "\26A0\FE0E"; }
 .dose { border-top: 1px solid var(--line); padding: 9px 0; }
 .dose:first-of-type { border-top: 0; padding-top: 2px; }
