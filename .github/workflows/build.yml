@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Build app
         run: python3 build.py
+        env:
+          TZ: America/Chicago
       - name: Show build report
         run: cat docs/build-report.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
