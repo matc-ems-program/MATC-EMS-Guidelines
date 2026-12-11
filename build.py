@@ -459,7 +459,7 @@ def build():
         items.append(it)
     sections = sorted({d["section"] for d in docs if d["type"] == "p"},
                       key=lambda s: (SECTION_ORDER.index(s) if s in SECTION_ORDER else 999, s.lower()))
-    built = datetime.now().strftime("%Y-%m-%d %H:%M")
+    built = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
     data = {"items": items, "sections": sections, "built": built, "name": APP_NAME, "disclaimer": DISCLAIMER, "banner": BANNER}
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     version = hashlib.sha1((payload + TEMPLATE).encode()).hexdigest()[:10]
