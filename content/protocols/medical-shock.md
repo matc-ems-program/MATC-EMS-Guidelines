@@ -24,8 +24,14 @@ description: "Recognition, fluid resuscitation, vasopressor therapy (norepinephr
 
 ## Patient Management
 ### Assessment
-1. Determine shock etiology: **Hypovolemic** (vomiting/diarrhea/bleeding), **Septic** (fever/hypothermia, infection source, EtCO2 <= 25 mmHg), **Cardiogenic** (rales, JVD, STEMI/arrhythmia), or **Neurogenic** (warm skin, bradycardia with spinal injury).
-2. Obtain 12-lead ECG, blood glucose, temperature, and waveform EtCO2.
+1. Determine shock etiology:
+   * **Hypovolemic/Hemorrhagic:** (vomiting/diarrhea/bleeding)
+   * **Septic:** (fever/hypothermia, infection source, EtCO2 <= 25 mmHg), [Sepsis Screening](ref-sepsis-screening.md)
+   * **Cardiogenic:** (rales, JVD, STEMI/arrhythmia)
+   * **Neurogenic:** (warm skin, bradycardia with spinal injury).
+   * **Anaphylactic:** see [Anaphylaxis](medical-anaphylaxis-allergic-reaction.md)
+     
+3. Obtain 12-lead ECG, blood glucose, temperature, and waveform EtCO2.
 
 ### Treatment and Interventions
 1. **Hypovolemic / Septic Shock Fluids:**
@@ -63,3 +69,4 @@ description: "Recognition, fluid resuscitation, vasopressor therapy (norepinephr
 * [Chest Pain / Acute Coronary Syndrome (ACS) / STEMI](cv-chest-pain-acs-stemi.md)
 * [Anaphylaxis and Allergic Reaction](medical-anaphylaxis-allergic-reaction.md)
 * [General Trauma Management](trauma-general.md)
+* [Sepsis Screening](ref-sepsis-screening.md)
