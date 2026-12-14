@@ -28,10 +28,27 @@ description: "Management of imminent field delivery, abnormal delivery emergenci
 2. Inspect perineum for crowning, bulging, or abnormal presentation (cord, limb, breech); do NOT perform digital vaginal exam if placenta previa or vaginal bleeding is present.
 
 ### Treatment and Interventions
-1. **Imminent Delivery:** Support perineum, control head delivery, check for nuchal cord (slip over head or double-clamp/cut if tight), deliver anterior then posterior shoulder, and care for newborn per [Neonatal Resuscitation](peds-neonatal-resuscitation.md).
-2. **Prolapsed Cord:** Place mother in knee-chest or steep Trendelenburg position, insert sterile gloved fingers into vagina to lift presenting part off the cord, wrap exposed cord in warm saline-moistened gauze, and transport emergently.
-3. **Shoulder Dystocia:** Perform **McRoberts maneuver** (hyperflex maternal thighs onto abdomen) with firm **suprapubic pressure**.
-4. **Postpartum Hemorrhage (PPH):** Perform vigorous **fundal massage**, put infant to breast, infuse isotonic crystalloid, and administer **Oxytocin** (10 units IM or 10–40 units in 1,000 mL NS/LR IV) and **Tranexamic Acid (TXA) 1 g IV** over 10 min (within 3 hours of delivery).
+1. **Imminent Delivery:**
+   * Support perineum
+   * Control head delivery
+   * Check for nuchal cord (slip over head or double-clamp/cut if tight)
+   * Deliver anterior then posterior shoulder
+   * Care for newborn per [Neonatal Resuscitation](peds-neonatal-resuscitation.md).
+3. **Prolapsed Cord:**
+   * Place mother in knee-chest or steep Trendelenburg position
+   * Insert sterile gloved fingers into vagina to lift presenting part off the cord
+   * Wrap exposed cord in warm saline-moistened gauze
+   * **Transport emergently**
+5. **Shoulder Dystocia:**
+   * Perform **McRoberts maneuver** (hyperflex maternal thighs onto abdomen) with firm **suprapubic pressure**.
+7. **Postpartum Hemorrhage (PPH):**
+   * Perform vigorous **fundal massage**
+   * Put infant to breast
+   * Infuse isotonic crystalloid
+   * Administer:
+     * **Oxytocin** (10 units IM or 10–40 units in 1,000 mL NS/LR IV)
+     * ***AND***
+     * **Tranexamic Acid (TXA) 1 g IV** over 10 min (within 3 hours of delivery).
 
 ## Patient Safety Considerations
 * Never pull on the umbilical cord to deliver the placenta; allow spontaneous placental separation.
