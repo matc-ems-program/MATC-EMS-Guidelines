@@ -30,10 +30,18 @@ description: "Guides assessment, routine newborn care, and step-by-step resuscit
 
 ### Treatment and Interventions
 1. **Routine Care (Term, Good Tone, Crying):** Warm, dry, stimulate, place skin-to-skin with mother, and delay cord clamping for 60 seconds.
-2. **Immediate Resuscitation Needed:** Clamp and cut cord immediately; dry, warm under thermal barrier, position in sniffing position, and suction mouth then nose only if obstructed.
-3. **HR < 100 BPM or Apnea/Gasping:** Initiate **BVM PPV at 40–60 breaths/min** with room air (21% O2) for term/late-preterm infants; reassess HR every 30 seconds. Increase FiO2 if no improvement after 90 seconds.
-4. **HR < 60 BPM Despite 30 Sec Effective PPV:** Start chest compressions (two-thumb-encircling technique) coordinated with PPV at **3:1 ratio** (90 compressions : 30 breaths/min) with 100% O2; administer **Epinephrine (0.1 mg/mL) 0.01 mg/kg IV/IO** q 3–5 min.
-5. Check blood glucose and administer **20 mL/kg normal saline IV/IO** for shock/hypovolemia.
+2. **Immediate Resuscitation Needed:**
+   * Clamp and cut cord immediately; dry, warm under thermal barrier
+   * Position in sniffing position
+   * Suction mouth then nose only if obstructed.
+4. **HR < 100 BPM or Apnea/Gasping:**
+   * **BVM PPV at 40–60 breaths/min** with room air (21% O2) for term/late-preterm infants
+   * Reassess HR every 30 seconds
+   * Increase FiO2 if no improvement after 90 seconds.
+6. **HR < 60 BPM Despite 30 Sec Effective PPV:**
+   * Start chest compressions (two-thumb-encircling technique) coordinated with PPV at **3:1 ratio** (90 compressions : 30 breaths/min) with 100% O2
+   * **Epinephrine (0.1 mg/mL) 0.01 mg/kg IV/IO** q 3–5 min.
+8. Check blood glucose and administer **20 mL/kg normal saline IV/IO** for shock/hypovolemia.
 
 ## Patient Safety Considerations
 * Effective ventilation is the single most important intervention in neonatal resuscitation—watch for chest rise and rising heart rate.
