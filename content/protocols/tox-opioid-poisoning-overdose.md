@@ -28,9 +28,12 @@ description: "Ventilation-first resuscitation and titrated naloxone administrati
 2. Inspect skin for transdermal fentanyl patches and remove any found.
 
 ### Treatment and Interventions
-1. **1. Airway & BVM Ventilation First:** Open airway, suction if needed, and ventilate with **BVM + 100% O2** before administering naloxone.
-2. **2. Titrated Naloxone:** Administer **Naloxone 0.4–2 mg IV/IM** (or **up to 4 mg IN**; **Pediatric: 0.1 mg/kg IV/IM/IN**, max 2 mg IV/IM or 4 mg IN), titrating in 0.4 mg IV increments every 2–3 minutes until spontaneous respirations are adequate (RR >= 12/min, SpO2 >= 94%).
-3. Monitor continuously for recurrent sedation/respiratory depression (especially with long-acting opioids like methadone or high-potency synthetic opioids).
+1. **Airway & BVM Ventilation First:**
+   * Open airway
+   * Suction if needed
+   * Ventilate with **BVM + 100% O2** before administering Naloxone.
+3. **Titrated Naloxone:** Administer **Naloxone 0.4–2 mg IV/IM** (or **up to 4 mg IN**; **Pediatric: 0.1 mg/kg IV/IM/IN**, max 2 mg IV/IM or 4 mg IN), titrating in 0.4 mg IV increments every 2–3 minutes until spontaneous respirations are adequate (RR >= 12/min, SpO2 >= 94%).
+4. Monitor continuously for recurrent sedation/respiratory depression (especially with long-acting opioids like methadone or high-potency synthetic opioids).
 
 ## Patient Safety Considerations
 * Over-aggressive IV naloxone dosing precipitates severe acute withdrawal (vomiting, aspiration, agitation, pulmonary edema).
