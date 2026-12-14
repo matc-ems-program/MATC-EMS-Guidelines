@@ -30,11 +30,11 @@ description: "Evidence-based guideline for patients with a traumatic mechanism o
 
 ### Treatment and Interventions
 1. **Initiate Cervical Collar & SMR if ANY of the following are present:**
-2.   a. Midline neck or back pain or tenderness on palpation
-3.   b. Abnormal mental status (including extreme agitation) or intoxication
-4.   c. Focal motor or sensory neurologic deficit
-5.   d. Painful distracting injury or communication barrier preventing reliable exam
-6.   e. Torticollis in children
+     * Midline neck or back pain or tenderness on palpation
+     * Abnormal mental status (including extreme agitation) or intoxication
+     * Focal motor or sensory neurologic deficit
+     * Painful distracting injury or communication barrier preventing reliable exam
+     * Torticollis in children
 7. **Transport:** Allow ambulatory SMR patients to sit/lie directly on the padded EMS stretcher with a cervical collar; reserve long spine boards strictly for extrication/moving non-ambulatory patients and remove as soon as practical.
 
 ## Patient Safety Considerations
