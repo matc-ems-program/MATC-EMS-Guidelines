@@ -28,9 +28,22 @@ description: "Lung-protective transport ventilator management (6–8 mL/kg IBW t
 2. Monitor continuous waveform EtCO2, SpO2, peak inspiratory pressure (PIP), plateau pressure (< 30 cmH2O), and blood pressure.
 
 ### Treatment and Interventions
-1. **Initial Lung-Protective Settings:** Tidal volume **6–8 mL/kg IBW**, respiratory rate 12–16/min (adjust to EtCO2 35–45 mmHg; allow permissive hypercapnia with longer expiratory time in severe asthma/COPD), PEEP 5 cmH2O, and FiO2 titrated to SpO2 94–98%.
-2. **Acute Deterioration / High Pressure Alarm (DOPES):** Disconnect from ventilator, ventilate manually with BVM + 100% O2, and check **D**isplacement, **O**bstruction, **P**neumothorax, **E**quipment failure, and **S**tacked breaths (auto-PEEP).
-3. Maintain adequate post-intubation analgesia and sedation per [Airway Management](resp-airway-management.md).
+1. **Initial Lung-Protective Settings:**
+   * Tidal volume **6–8 mL/kg IBW**
+   * Respiratory rate 12–16/min (adjust to EtCO2 35–45 mmHg
+   * Allow permissive hypercapnia with longer expiratory time in severe asthma/COPD)
+   * PEEP 5 cmH2O
+   * FiO2 titrated to SpO2 94–98%.
+3. **Acute Deterioration / High Pressure Alarm (DOPES):**
+   * Disconnect from ventilator
+   * Ventilate manually with BVM + 100% O2
+   * Check **DOPES**:
+     * **D**isplacement
+     * **O**bstruction
+     * **P**neumothorax
+     * **E**quipment failure
+     * **S**tacked breaths (auto-PEEP).
+5. Maintain adequate post-intubation analgesia and sedation per [Airway Management](resp-airway-management.md).
 
 ## Patient Safety Considerations
 * Never set tidal volumes based on actual body weight in obese patients—always use height-based Ideal Body Weight (IBW).
