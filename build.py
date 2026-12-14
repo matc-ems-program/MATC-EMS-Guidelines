@@ -39,6 +39,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(HERE, "content")
 DIST = os.path.join(HERE, "docs")   # "docs" so GitHub Pages can serve it directly
 ASSETS = os.path.join(HERE, "assets")   # logo.png, favicon.png, icon-192/512.png, apple-touch-icon.png
+IMAGES = os.path.join(CONTENT, "images")   # pictures used on pages:  ![alt text](images/name.jpg "optional caption")
+IMAGE_MAX_PX = 1400        # longer side is shrunk to this (only when Pillow is installed)
+IMAGE_WARN_KB = 400        # build report warns about any picture bigger than this after shrinking
 
 report = []          # lines for build-report.txt
 skipped = []         # files ignored on purpose (names starting with _ , README.md)
@@ -100,8 +103,11 @@ class MD:
     """Small Markdown renderer covering what the protocol files use: headings, nested lists,
     paragraphs, tables, blockquotes, rules, bold/italic/code and links."""
 
-    def __init__(self, resolve_link):
+    IMG_RE = re.compile(r'!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+"([^"]*)")?\s*\)')
+
+    def __init__(self, resolve_link, resolve_image=None):
         self.resolve_link = resolve_link      # url, text -> html for an <a> (or a missing-link span)
+        self.resolve_image = resolve_image    # alt, src, caption, block -> html for a picture
 
     def inline(self, s):
         codes = []
@@ -110,6 +116,10 @@ class MD:
             return "\x00%d\x00" % (len(codes) - 1)
         s = re.sub(r"`([^`]+)`", keep_code, s)
         links = []
+        def keep_image(m):
+            links.append(self.image(m, block=False))
+            return "\x01%d\x01" % (len(links) - 1)
+        s = self.IMG_RE.sub(keep_image, s)
         def keep_link(m):
             links.append(self.resolve_link(m.group(2).strip(), self.inline(m.group(1))))
             return "\x01%d\x01" % (len(links) - 1)
@@ -130,7 +140,12 @@ class MD:
 
         def flush_para():
             if para:
-                out.append("<p>" + self.inline(" ".join(x.strip() for x in para)) + "</p>")
+                joined = " ".join(x.strip() for x in para)
+                m = self.IMG_RE.fullmatch(joined)
+                if m:   # a picture on a line of its own becomes a full-width figure
+                    out.append(self.image(m, block=True))
+                else:
+                    out.append("<p>" + self.inline(joined) + "</p>")
                 para.clear()
 
         def flush_list():
@@ -180,6 +195,12 @@ class MD:
             para.append(line); i += 1
         flush_para(); flush_list()
         return "\n".join(out)
+
+    def image(self, m, block):
+        alt, src, cap = m.group(1).strip(), m.group(2), (m.group(3) or "").strip()
+        if self.resolve_image:
+            return self.resolve_image(alt, src, cap and self.inline(cap), block)
+        return '<img src="%s" alt="%s">' % (html.escape(src), html.escape(alt))
 
     def render_list(self, items):
         root = {"indent": -1, "children": []}
@@ -266,6 +287,76 @@ def pretty_slug(slug):
     words = slug.split("-")
     if len(words) > 1 and words[0] in PREFIXES: words = words[1:]
     return " ".join(w.capitalize() for w in words)
+
+# ----------------------------------------------------------------------------- images
+IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
+               ".gif": "image/gif", ".svg": "image/svg+xml"}
+_image_cache = {}
+
+def image_data_uri(path):
+    """Read a picture, shrink it if Pillow is available, and return it as a data: URI so the
+    app keeps working offline as one file."""
+    if path in _image_cache: return _image_cache[path]
+    ext = os.path.splitext(path)[1].lower()
+    raw, mime = open(path, "rb").read(), IMAGE_TYPES[ext]
+    if ext in (".jpg", ".jpeg", ".png", ".webp"):
+        try:
+            from PIL import Image, ImageOps
+            import io
+            im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+            if max(im.size) > IMAGE_MAX_PX or len(raw) > IMAGE_WARN_KB * 1024:
+                im.thumbnail((IMAGE_MAX_PX, IMAGE_MAX_PX))
+                buf = io.BytesIO()
+                if ext == ".png" and im.mode in ("RGBA", "LA", "P"):
+                    im.save(buf, "PNG", optimize=True)
+                else:
+                    im.convert("RGB").save(buf, "JPEG", quality=82, optimize=True, progressive=True); mime = "image/jpeg"
+                if buf.tell() < len(raw): raw = buf.getvalue()
+                else: mime = IMAGE_TYPES[ext]
+        except ImportError:
+            pass
+        except Exception as e:
+            warn("IMAGE NOT SHRUNK %s (%s)" % (os.path.relpath(path, CONTENT), e))
+    if len(raw) > IMAGE_WARN_KB * 1024:
+        warn("LARGE IMAGE      %s is %d KB; resize it to about %d px wide to keep the app fast"
+             % (os.path.relpath(path, CONTENT), len(raw) // 1024, IMAGE_MAX_PX))
+    uri = "data:%s;base64,%s" % (mime, base64.b64encode(raw).decode())
+    _image_cache[path] = uri
+    return uri
+
+def find_image(src, page_file):
+    """images/x.jpg, ../images/x.jpg, /images/x.jpg or just x.jpg -> a file under content/."""
+    src = src.split("#")[0].split("?")[0].replace("\\", "/")
+    rel = re.sub(r"^(\./|\.\./|/)+", "", src)
+    for cand in (os.path.join(os.path.dirname(os.path.join(CONTENT, page_file)), src),
+                 os.path.join(CONTENT, rel), os.path.join(IMAGES, os.path.basename(rel))):
+        cand = os.path.normpath(cand)
+        if cand.startswith(CONTENT) and os.path.isfile(cand): return cand
+    return None
+
+def make_image_resolver(page_file):
+    def resolve_image(alt, src, cap, block):
+        if re.match(r"^[a-z]+:", src, re.I):
+            warn("IMAGE NOT LOCAL  %s uses %s. Put the file in content/images/ so it works offline" % (page_file, src))
+            return '<span class="missing">[image: %s]</span>' % html.escape(alt or src)
+        path = find_image(src, page_file)
+        if not path:
+            warn("MISSING IMAGE    %s -> %s (put it in content/images/)" % (page_file, src))
+            return '<span class="missing" title="Image not in this build">[image: %s]</span>' % html.escape(alt or src)
+        ext = os.path.splitext(path)[1].lower()
+        if ext not in IMAGE_TYPES:
+            warn("IMAGE TYPE       %s -> %s (use .jpg, .png, .webp, .gif or .svg)" % (page_file, src))
+            return '<span class="missing">[image: %s]</span>' % html.escape(alt or src)
+        if not alt:
+            warn("NO ALT TEXT      %s -> %s (describe the picture inside the [ ] for screen readers)" % (page_file, src))
+        a = html.escape(alt, quote=True)
+        img = '<img src="%s" alt="%s" loading="lazy" decoding="async">' % (image_data_uri(path), a)
+        btn = ('<button type="button" class="zoom" aria-label="Enlarge image%s">%s</button>'
+               % ((": " + a) if alt else "", img))
+        if block:
+            return '<figure class="fig">%s%s</figure>' % (btn, "<figcaption>%s</figcaption>" % cap if cap else "")
+        return '<span class="fig-inline">%s</span>' % btn
+    return resolve_image
 
 # ----------------------------------------------------------------------------- load
 def load():
@@ -362,7 +453,7 @@ def build():
                 link_titles.setdefault(slug, plain(text))
                 return ref_html(slug, text, d)
             return '<a href="%s">%s</a>' % (html.escape(url), text)
-        d["md"] = MD(resolve)
+        d["md"] = MD(resolve, make_image_resolver(d["file"]))
 
     med_names = sorted(((k, m) for m in meds for k in med_keys(m["title"])), key=lambda x: -len(x[0]))
     mentions = {}   # protocol slug -> set of med slugs mentioned in bold

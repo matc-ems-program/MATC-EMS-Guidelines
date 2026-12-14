@@ -1,4 +1,4 @@
-# MATC EMS Guideline Reference app
+# EMS Guideline Reference app
 
 A phone-friendly quick reference for protocols and medications, built from Markdown files.
 No database and no extra software: one Python script turns the `.md` files into a single HTML app.
@@ -6,13 +6,14 @@ No database and no extra software: one Python script turns the `.md` files into 
 ## Folder layout
 
 ```
-protocol-app/
+MATC-EMS-Guidelines/
   build.py              the build script (Python 3.8+, standard library only)
   app-template.html     the app's look and behaviour (edit to restyle)
   content/
     protocols/*.md      one file per protocol
     medications/*.md    one file per medication
     reference/*.md      one file per reference document
+    images/             pictures used on pages (.jpg, .png, .webp, .gif, .svg)
   docs/                 output: upload this folder to host the app
     index.html          the whole app in one file
     manifest.webmanifest, sw.js, icon-*.png   home-screen install + offline support
@@ -21,8 +22,8 @@ protocol-app/
 
 Sub-folders under `content/` are only for your convenience. A file is treated as a
 medication when its frontmatter has `medication:`, and as a protocol otherwise.
-
-<!--## Building
+<!--
+## Building
 
 ```
 python3 build.py
@@ -79,16 +80,32 @@ description: "One sentence."
 * Inside a dose, ` | ` splits lines, and a short `Adult:` / `Pediatric:` prefix is highlighted.
 * The stray `#### medication: ...` line and the `##### **Name**` heading at the top of the body are skipped.
 
-<!--## Settings
+## Pictures
+
+1. Put the picture in `content/images/`, for example `content/images/croup-steeple-sign.jpg`.
+2. In any protocol, medication or reference page, put this on a line of its own:
+
+   ```
+   ![Neck X-ray showing the steeple sign](images/croup-steeple-sign.jpg "Steeple sign: narrowing below the vocal cords")
+   ```
+
+   * The text in `[ ]` is the **alt text** that screen readers read. Describe what the picture shows.
+     It is required for WCAG, and the build report warns when it is empty.
+   * The text in quotes is an optional caption shown under the picture.
+   * On a line of its own, the picture fills the width of the section. Inside a bullet it shows smaller.
+3. In the app, tapping a picture opens it full screen. Tap it again for actual size (scroll to pan),
+   and use ✕, Esc or a tap outside it to close.
+
+Pictures are built into `index.html`, so they work offline. Every picture makes the app bigger, so
+resize photos to about 1400 px on the long side and keep them under 400 KB before you upload them.
+The build report lists any picture that is bigger, or missing. If Python's Pillow package is
+installed where the build runs, the build shrinks large photos on its own.
+
+## Settings
 
 The top of `build.py` holds the app name, disclaimer, colour, and the order of sections on the home screen.
 
-## Putting it on phones (GitHub Pages)
-
-1. Create a repository on GitHub and upload this whole `protocol-app` folder's contents (keep `docs/` at the top level).
-2. In the repository: Settings, then Pages. Under "Build and deployment" set **Source** to **GitHub Actions**.
-   (The included `.github/workflows/build.yml` rebuilds and publishes the app on every change.)
-3. After a minute GitHub shows the address, such as `https://<your-account>.github.io/<repo-name>/`. Share that link.-->
+## Putting it on phones
 
 On a phone, open the link once, then:
 
@@ -103,5 +120,5 @@ Edit a .md file in `content/` on GitHub (open the file, click the pencil, Commit
 GitHub rebuilds and republishes the app automatically in about a minute; the Actions tab shows progress and the
 build report (broken links etc.). There is no need to run `build.py` yourself or touch `docs/`.
 New files work the same way: add them to `content/protocols/` or `content/medications/`. Phones pick up the new version on their next launch with signal (the build number in the footer changes).
-
-<!--Opening `docs/index.html` directly on a computer also works, without the install and offline features.-->
+<!--
+Opening `docs/index.html` directly on a computer also works, without the install and offline features.-->

@@ -152,6 +152,24 @@ a.medlink { color: var(--m); text-decoration-thickness: 1px; text-underline-offs
 .s-related-protocols .missing::after, .reflist .missing::after { content: "not in this build"; margin-left: 6px; font-size: .72em; padding: 1px 6px; border-radius: 99px; background: var(--bg); display: inline-block; text-decoration: none; }
 .tbl { overflow-x: auto; margin: 8px 0 10px; border: 1px solid var(--field); border-radius: 10px; }
 .tbl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* pictures: ![alt](images/x.jpg "caption") in a page; tap to enlarge */
+.fig { margin: 10px 0 12px; }
+.fig figcaption { margin-top: 5px; font-size: .82rem; color: var(--muted); }
+button.zoom { display: block; padding: 0; margin: 0; border: 1px solid var(--field); border-radius: 10px; background: #fff; cursor: zoom-in; overflow: hidden; max-width: 100%; }
+button.zoom img { display: block; max-width: 100%; height: auto; max-height: 60vh; object-fit: contain; }
+button.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fig-inline { display: block; margin: 6px 0; }
+.fig-inline button.zoom img { max-height: 40vh; }
+dialog.lightbox { padding: 0; border: 0; background: rgba(0,0,0,.92); max-width: 100vw; max-height: 100dvh; width: 100vw; height: 100dvh; }
+dialog.lightbox::backdrop { background: rgba(0,0,0,.88); }
+.lightbox .lb-wrap { width: 100%; height: 100%; overflow: auto; display: grid; place-items: center; touch-action: pinch-zoom pan-x pan-y; }
+.lightbox img { max-width: 100%; max-height: 100%; background: #fff; }
+.lightbox img.full { max-width: none; max-height: none; }
+.lightbox .lb-close { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 10px; width: 44px; height: 44px; border-radius: 99px;
+  border: 2px solid #fff; background: #000; color: #fff; font-size: 1.3rem; cursor: pointer; }
+.lightbox .lb-close:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.lightbox .lb-cap { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #000; color: #fff; font-size: .9rem; }
+.lightbox .lb-cap:empty { display: none; }
 table { border-collapse: collapse; font-size: .9rem; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 8px 9px; text-align: left; vertical-align: top; }
 tr:last-child td, tr:last-child th { border-bottom: 0; }
@@ -242,6 +260,11 @@ footer.disc { color: var(--muted); font-size: .76rem; text-align: center; max-wi
 <main id="view" tabindex="-1"></main>
 <footer class="disc" id="foot"></footer>
 <div class="sr-only" id="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog class="lightbox" id="lb" aria-label="Enlarged image">
+  <div class="lb-wrap"><img id="lb-img" alt=""></div>
+  <p class="lb-cap" id="lb-cap"></p>
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close enlarged image">&#10005;</button>
+</dialog>
 <nav class="tabs" aria-label="Main sections">
   <a href="#/" data-tab="p"><span class="ic" aria-hidden="true">&#128203;</span>Guidelines</a>
   <a href="#/meds" data-tab="m"><span class="ic" aria-hidden="true">&#128138;</span>Medications</a>
@@ -702,6 +725,22 @@ window.addEventListener('hashchange', function () {
   route();
   focusPage();
 });
+/* tap a picture to see it full screen; tap it again for actual size; Esc, ✕ or tapping outside closes */
+(function () {
+  var lb = $('lb'), im = $('lb-img');
+  if (!lb || !lb.showModal) return;
+  $('view').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.zoom'); if (!b) return;
+    var src = b.querySelector('img'), fig = b.closest('figure'), cap = fig && fig.querySelector('figcaption');
+    im.src = src.src; im.alt = src.alt; im.classList.remove('full');
+    $('lb-cap').textContent = cap ? cap.textContent : '';
+    lb.showModal(); $('lb-close').focus();
+  });
+  im.addEventListener('click', function (e) { e.stopPropagation(); im.classList.toggle('full'); });
+  $('lb-close').onclick = function () { lb.close(); };
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-wrap')) lb.close(); });
+  lb.addEventListener('close', function () { im.removeAttribute('src'); });
+})();
 document.addEventListener('click', function (e) {          // links open at the top; Back restores position
   var a = e.target.closest && e.target.closest('a[href^="#/"]');
   if (a) delete scrollPos[a.getAttribute('href')];
