@@ -29,7 +29,7 @@ description: "Supportive airway clearance (nasal suctioning), targeted oxygenati
 
 ### Treatment and Interventions
 1. **Nasal Suctioning (Primary Intervention):** Gently suction anterior nares using bulb syringe or low-pressure suction catheter (consider 1–2 mL saline nasal drops first).
-2. **Oxygen:** Administer humidified supplemental oxygen (nasal cannula or blow-by) to maintain SpO2 >= 92–94%.
+2. **Oxygen:** Administer supplemental oxygen (nasal cannula or blow-by) to maintain SpO2 >= 92–94%.
 3. **Severe Distress / Impending Failure:**
    * Assist ventilations with BVM
    * Consider nebulized **Epinephrine** (5 mL of 1 mg/mL) per medical direction if severe distress persists.
@@ -37,6 +37,7 @@ description: "Supportive airway clearance (nasal suctioning), targeted oxygenati
 
 ## Patient Safety Considerations
 * Routine albuterol and systemic corticosteroids are **NOT** recommended for typical viral bronchiolitis.
+* Ipratropium and other anti-cholinergic agents should ***NOT*** be given be given to children with bronchiolitis in the prehospital setting.
 * Infants < 2 months of age with bronchiolitis are at high risk for sudden apnea.
 
 ## Notes & Educational Pearls
