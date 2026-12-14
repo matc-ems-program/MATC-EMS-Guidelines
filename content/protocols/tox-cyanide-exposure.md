@@ -29,9 +29,13 @@ description: "Immediate administration of Hydroxocobalamin (Cyanokit) or Sodium 
 
 ### Treatment and Interventions
 1. **100% Oxygen:** Administer high-flow 100% O2 via non-rebreather or BVM/ETI immediately.
-2. **First-Line Antidote (Hydroxocobalamin / Cyanokit):** Administer **5 g IV infusion over 15 minutes** (may repeat 5 g once for severe toxicity; **Pediatric: 70 mg/kg IV**, max 5 g).
-3. **Alternative Antidote (ONLY if Hydroxocobalamin unavailable AND no smoke/CO exposure):** **Sodium Nitrite** (300 mg IV over 2–4 min; Peds 6 mg/kg) followed by **Sodium Thiosulfate** (12.5 g IV; Peds 250 mg/kg).
-4. Support hypotension per [Shock](medical-shock.md) and seizures per [Seizures](medical-seizures.md).
+2. **First-Line Antidote (Hydroxocobalamin / Cyanokit)** Administer:
+   * **Adult** 5 g IV infusion over 15 minutes (may repeat 5 g once for severe toxicity)
+   * **Pediatric:** 70 mg/kg IV**, max 5 g
+4. **Alternative Antidote (ONLY if Hydroxocobalamin unavailable AND no smoke/CO exposure):**
+   * **Sodium Nitrite** (300 mg IV over 2–4 min; Peds 6 mg/kg)
+   * **Sodium Thiosulfate** (12.5 g IV; Peds 250 mg/kg).
+6. Support hypotension per [Shock](medical-shock.md) and seizures per [Seizures](medical-seizures.md).
 
 ## Patient Safety Considerations
 * NEVER administer Sodium Nitrite or Amyl Nitrite in smoke inhalation or suspected carbon monoxide poisoning—nitrites induce methemoglobinemia and worsen oxygen carrying capacity.
