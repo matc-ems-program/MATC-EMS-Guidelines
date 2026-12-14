@@ -30,10 +30,14 @@ description: "Post-resuscitation hemodynamic stabilization, targeted oxygenation
 3. Check point-of-care **blood glucose** and neurologic responsiveness (GCS).
 
 ### Treatment and Interventions
-1. **Ventilation & Oxygenation:** Titrate FiO2 to maintain **SpO2 94–98%**; ventilate at 10 breaths/min to target **EtCO2 35–45 mmHg**.
-2. **Hemodynamics:** Administer 1,000 mL isotonic crystalloid bolus if hypotensive (SBP < 90 mmHg or MAP < 65 mmHg) and initiate **Norepinephrine** (0.05–0.5 mcg/kg/min) or **Epinephrine** infusion.
-3. **Dysrhythmia Prophylaxis:** Consider maintenance antiarrhythmic infusion if ROSC followed recurrent VF/pVT.
-4. **Destination:** Transport directly to a PCI-capable receiving hospital (mandatory if STEMI is present on post-ROSC ECG).
+1. **Ventilation & Oxygenation:**
+   * Titrate FiO2 to maintain **SpO2 94–98%**
+   * Ventilate at 10 breaths/min to target **EtCO2 35–45 mmHg**.
+3. **Hemodynamics:**
+   * Administer 1,000mL isotonic crystalloid bolus if hypotensive (SBP < 90 mmHg or MAP < 65 mmHg)
+   * Initiate **Norepinephrine** (0.05–0.5 mcg/kg/min) or **Epinephrine** infusion.
+5. **Dysrhythmia Prophylaxis:** Consider maintenance anti-arrhythmic infusion if ROSC followed recurrent VF/pVT.
+6. **Destination:** Transport directly to a PCI-capable receiving hospital (mandatory if STEMI is present on post-ROSC ECG).
 
 ## Patient Safety Considerations
 * Post-ROSC patients are highly unstable—monitor pulse, ECG, EtCO2, and BP continuously during movement and transport.
