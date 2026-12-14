@@ -25,21 +25,36 @@ description: "Prioritized management of traumatic cardiac arrest focusing on imm
 ## Patient Management
 ### Assessment
 1. Determine blunt vs. penetrating mechanism, witnessed arrest status, and initial ECG rhythm.
-2. Assess for catastrophic external hemorrhage, airway obstruction, and tension pneumothorax.
+2. Assess for signs of life, including pulses, respiratory effort, and evaluation of other signs of life
+3. Assess for evidence of massive hemorrhage
+   * Including evidence of massive external hemorrhage
+   * Evidence of pelvic injury (such as instability)
+4. Assess Patients Airway
+5. Assess the patient’s respiratory effort, if present, or for evidence of tension pneumothorax
+6. Assess vital signs (pulse, blood pressure, respiratory rate, neurologic status assessment) 
 
 ### Treatment and Interventions
-1. **1. Control External Hemorrhage:** Apply tourniquets, wound packing, and pelvic binder immediately per [Extremity Trauma/External Hemorrhage](trauma-extremity-hemorrhage.md).
-2. **2. Airway & Oxygenation:** Establish patent airway and ventilate with 100% O2 per [Airway Management](resp-airway-management.md).
-3. **3. Bilateral Chest Decompression:** Perform bilateral needle thoracostomy for suspected tension pneumothorax (especially in penetrating chest/torso trauma).
-4. **4. Volume Resuscitation & CPR:** Infuse isotonic crystalloid (or blood products if available) wide open via large-bore IV/IO and perform chest compressions.
-5. Transport immediately to the nearest Trauma Center if arrest was witnessed or organized electrical activity is present.
+1. **Control External Hemorrhage:** Refer to - [Extremity Trauma/External Hemorrhage](trauma-extremity-hemorrhage.md)
+   * Apply tourniquets as appropriate
+   * Wound packing/Direct Pressure for junctional wounds or junctional tourniquets
+   * Pelvic binder on all patients with blunt/blast trauma suffering traumatic arrest
+3. **Airway & Oxygenation:**
+   * Establish patent airway
+   * Ventilate with 100% O2 per [Airway Management](resp-airway-management.md).
+5. **Bilateral Chest Decompression:**
+   * Perform bilateral needle thoracostomy for suspected tension pneumothorax (especially in penetrating chest/torso trauma).
+7. **Volume Resuscitation & CPR:**
+   * Infuse isotonic crystalloid (or blood products if available) wide open via large-bore IV/IO
+   * Adjunctive Hemorrhage control (**Transexmic Acid**) en route to hospital.
+9. Transport immediately to the nearest Trauma Center if arrest was witnessed or organized electrical activity is present.
 
 ## Patient Safety Considerations
-* Do not delay airway control, hemorrhage control, or bilateral needle decompression to administer epinephrine.
+* None
 
 ## Notes & Educational Pearls
 ### Key Considerations
 * If a primary medical cause (e.g., STEMI, hypoglycemia, seizure) precipitated a minor crash, treat per [Cardiac Arrest](resus-cardiac-arrest.md).
+* In an effort to reduce on-scene time, consider IV/IO access and initiation of resuscitation during transport
 
 ## Quality Improvement
 ### Key Documentation Elements
