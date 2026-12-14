@@ -25,10 +25,10 @@ description: "Incident Command establishment, START/JumpSTART primary triage tag
 ## Patient Management
 ### Assessment
 1. Perform rapid **START / JumpSTART Triage** (< 30 seconds per patient):
-2.   a. **Green (Minor):** Walking wounded.
-3.   b. **Black (Expectant/Deceased):** Apneic after airway repositioning (and after 5 rescue breaths in JumpSTART if pulse present).
-4.   c. **Red (Immediate):** Respirations > 30/min (or < 15 / > 45 in peds), absent radial pulse / cap refill > 2 sec, or unable to follow simple commands.
-5.   d. **Yellow (Delayed):** Non-ambulatory but normal respirations, perfusion, and mental status.
+   * **Green (Minor):** Walking wounded.
+   * **Yellow (Delayed):** Non-ambulatory but normal respirations, perfusion, and mental status.
+   * **Red (Immediate):** Respirations > 30/min (or < 15 / > 45 in peds), absent radial pulse / cap refill > 2 sec, or unable to follow simple commands.
+   * **Black (Expectant/Deceased):** Apneic after airway repositioning (and after 5 rescue breaths in JumpSTART if pulse present).
 
 ### Treatment and Interventions
 1. Perform ONLY immediate life-saving interventions during primary triage: open airway (jaw thrust/OPA), control massive hemorrhage (tourniquet/direct pressure), and decompress tension pneumothorax.
