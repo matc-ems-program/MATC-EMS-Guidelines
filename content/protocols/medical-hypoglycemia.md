@@ -28,9 +28,14 @@ description: "Rapid recognition and reversal of symptomatic hypoglycemia (< 60 m
 2. Assess airway patency and ability to swallow safely before considering oral glucose.
 
 ### Treatment and Interventions
-1. **Alert Patient with Intact Gag/Swallow:** Administer **Oral Glucose** 15–20 g PO (or carbohydrate snack/juice); recheck blood glucose in 10–15 minutes.
-2. **Unable to Take PO (IV/IO Access Available):** Administer **Dextrose** titrated to clinical recovery: Adult up to 25 g IV (250 mL D10% [preferred] or 50 mL D50%); Pediatric 0.5–1 g/kg IV (5–10 mL/kg D10%; 2 mL/kg D10% for newborns).
-3. **Unable to Take PO (No IV/IO Access):** Administer **Glucagon** 1 mg IM/IN (Peds < 20 kg or < 5 y: 0.5 mg IM/IN).
+1. **Alert Patient with Intact Gag/Swallow:**
+   * Administer **Oral Glucose** 15–20 g PO (or carbohydrate snack/juice); recheck blood glucose in 10–15 minutes.
+3. **Unable to Take PO (IV/IO Access Available):**
+   * Administer **Dextrose** titrated to clinical recovery:
+     * **Adult** up to 25 g IV (250 mL D10% [preferred] or 50 mL D50%)
+     * **Pediatric** 0.5–1 g/kg IV (5–10 mL/kg D10%; 2 mL/kg D10% for newborns).
+5. **Unable to Take PO (No IV/IO Access):**
+   * Administer **Glucagon** 1 mg IM/IN (Peds < 20 kg or < 5 y: 0.5 mg IM/IN).
 
 ## Patient Safety Considerations
 * Never administer oral glucose to a patient with depressed mental status or impaired gag reflex (aspiration hazard).
