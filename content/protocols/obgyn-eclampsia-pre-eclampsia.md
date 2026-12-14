@@ -27,10 +27,16 @@ description: "Seizure prevention and termination with Magnesium Sulfate and seve
 1. Obtain serial blood pressures, deep tendon reflexes (patellar), respiratory rate, SpO2, and neurologic/visual symptom assessment.
 
 ### Treatment and Interventions
-1. **Eclamptic Seizure:** Administer **Magnesium Sulfate 6 g IV over 5–10 min** (or **8 g IM**, 4 g in each buttock); if seizures persist after magnesium, administer midazolam or lorazepam per [Seizures](medical-seizures.md).
-2. **Severe Pre-Eclampsia Seizure Prophylaxis:** Administer **Magnesium Sulfate 4 g IV over 20–30 min**, followed by **2 g/hr IV** infusion.
-3. **Severe Hypertension (SBP >= 160 or DBP >= 110 mmHg):** Administer **Labetalol** (20 mg slow IV over 2 min; may repeat 40 mg IV after 10 min) OR **Hydralazine** (5–10 mg slow IV over 2 min; may repeat 10 mg after 20 min).
-4. Maintain left lateral tilt during transport.
+1. **Eclamptic Seizure:**
+   * Administer **Magnesium Sulfate 6 g IV over 5–10 min** (or **8 g IM**, 4 g in each buttock)
+   * If seizures persist after magnesium, administer midazolam or lorazepam per [Seizures](medical-seizures.md).
+3. **Severe Pre-Eclampsia Seizure Prophylaxis:**
+   * Administer **Magnesium Sulfate 4 g IV over 20–30 min**, followed by **2 g/hr IV** infusion.
+5. **Severe Hypertension (SBP >= 160 or DBP >= 110 mmHg)**
+   Administer (choose one):
+   * **Labetalol** (20 mg slow IV over 2 min; may repeat 40 mg IV after 10 min)
+   * **Hydralazine** (5–10 mg slow IV over 2 min; may repeat 10 mg after 20 min).
+7. Maintain left lateral tilt during transport.
 
 ## Patient Safety Considerations
 * Monitor closely for magnesium toxicity (loss of patellar reflexes, respiratory rate < 12/min, hypotension); antidote is **Calcium Gluconate 3 g IV** or **Calcium Chloride 1 g IV**.
