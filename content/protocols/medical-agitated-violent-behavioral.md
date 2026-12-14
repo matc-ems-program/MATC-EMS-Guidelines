@@ -40,30 +40,30 @@ description: "De-escalation, scene safety, physical restraint standards, and pha
        * **Adult:** 2 mg IV (2-5 min Onset); 5 mg IM (15-30 min Onset)
        * **Pediatric:** 0.05 mg/kg IV max 2 mg; 0.05 mg/kg IM max 2 mg
      * **Diazepam** 
-       * **Adult:** 5 mg IV; 10 mg IM
+       * **Adult:** 5 mg IV (2-5 min Onset); 10 mg IM (10-15 min Onset)
        * **Pediatric:** 0.05-0.1 mg/kg IV max 5 mg; 0.1-0.2 mg/kg IM max 10 mg
    * **Antipsychotics:**
-     * **Haloperidol** (5 mg IV / 5–10 mg IM)
-       * **Adult:** 5 mg IV; 5-10 mg IM
+     * **Haloperidol** 
+       * **Adult:** 5 mg IV (5-10 min Onset); 5-10 mg IM (10-20 min Onset)
        * **Pediatric:** Age 6-12 yrs: 1-3mg IM, max 0.15mg/kg
-     * **Droperidol** (2.5 mg IV / 5–10 mg IM)
-       * **Adult:** 2.5 mg IV; 5-10 mg IM
+     * **Droperidol** 
+       * **Adult:** 2.5 mg IV (10 min Onset); 5-10 mg IM (20 min Onset)
        * **Pediatric:** Not Recommended
-     * **Olanzapine** (10 mg IM/ODT)
-       * **Adult:** 10 mg IM; 10 mg ODT/PO/SL
+     * **Olanzapine** 
+       * **Adult:** 10 mg IM (15-30 min Onset); 10 mg ODT/PO/SL
        * **Pediatric:**
          * Age 6-11 yrs: 5 mg IM
          * Age 12-18 yrs: 10 mg IM
          * Age 6-18 yrs: 6mg ODT/PO/SL
      * **Ziprasidone** (10 mg IM)
-       * **Adult:** 10 mg IM
+       * **Adult:** 10 mg IM (10 min Onset)
        * **Pedaitric:**
          * Age 6-11 yrs: 5 mg IM
          * Age 12-18 yrs: 10 mg IM
    
    * **Dissociative Agents:** 
      * **Ketamine** (2 mg/kg IV or 4 mg/kg IM) for severe life-threatening agitation.
-       * **Adult:** 2 mg/kg IV; 4 mg/kg IM
+       * **Adult:** 2 mg/kg IV (1 min Onset); 4 mg/kg IM (3-5 min Onset)
        * **Pediatric:** 1 mg/kg IV; 3 mg/kg IM
       
    * Antihistamines
