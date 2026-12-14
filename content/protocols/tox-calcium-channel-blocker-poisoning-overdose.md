@@ -27,11 +27,19 @@ description: "High-dose IV calcium, atropine, glucagon, vasopressor infusions, a
 1. Obtain **12-lead ECG**, continuous cardiac monitoring, and **point-of-care blood glucose** (hyperglycemia is a classic marker of severe CCB toxicity due to pancreatic beta-cell calcium blockade).
 
 ### Treatment and Interventions
-1. **Fluids & Atropine:** Administer isotonic crystalloid bolus (20 mL/kg) and **Atropine** (1 mg IV q 3–5 min, max 3 mg; Peds 0.02 mg/kg).
-2. **High-Dose IV Calcium:** Administer **Calcium Gluconate 10% 2–6 g slow IVP over 10 min** (Peds: 60 mg/kg) OR **Calcium Chloride 10% 0.5–1 g slow IVP** (Peds: 20 mg/kg, max 1 g).
-3. **Vasopressors & TCP:** Initiate **Norepinephrine** or **Epinephrine** infusion early for refractory vasodilatory/cardiogenic shock; apply **transcutaneous pacing** per [Bradycardia](cv-bradycardia.md) if high-grade AV block.
-4. **Glucagon:** Consider **5 mg IVP** (Peds 0.5–1 mg IVP) as adjunct inotrope/chronotrope.
-5. **Activated Charcoal (1 g/kg PO):** Consider per medical direction ONLY if alert with intact airway within 1 hour of ingestion.
+1. **Fluids & Atropine:** Administer:
+   * Isotonic crystalloid bolus (20 mL/kg)
+   * **Atropine**
+     * **Adult:** 1 mg IV q 3–5 min, max 3 mg
+     * **Pediatric:**  0.02 mg/kg, max 1 mg
+3. **High-Dose IV Calcium:** Administer (choose one):
+   * **Calcium Gluconate 10% 2–6 g slow IVP over 10 min** (Peds: 60 mg/kg)
+   * **Calcium Chloride 10% 0.5–1 g slow IVP** (Peds: 20 mg/kg, max 1 g).
+5. **Vasopressors & TCP:**
+   * Initiate **Norepinephrine** or **Epinephrine** infusion early for refractory vasodilatory/cardiogenic shock
+   * Apply **transcutaneous pacing** per [Bradycardia](cv-bradycardia.md) if high-grade AV block.
+7. **Glucagon:** Consider **5 mg IVP** (Peds 0.5–1 mg IVP) as adjunct inotrope/chronotrope.
+8. **Activated Charcoal (1 g/kg PO):** Consider per medical direction ONLY if alert with intact airway within 1 hour of ingestion.
 
 ## Patient Safety Considerations
 * Calcium chloride is highly irritating to veins—infuse slowly through a secure, large-bore proximal IV.
