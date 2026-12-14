@@ -24,13 +24,18 @@ description: "Management of viral croup (barking cough, inspiratory stridor) usi
 
 ## Patient Management
 ### Assessment
-1. Distinguish **stridor only with agitation** (mild/moderate) from **stridor at rest with retractions** (moderate/severe).
-2. Do NOT inspect the posterior pharynx with a tongue depressor if epiglottitis or severe upper airway obstruction is suspected.
+1. Distinguish:
+   * Mild/Moderate -  **Stridor only with agitation** <!-- - (mild/moderate)-->
+   * Moderate/Severe - **Stridor at rest with retractions**<!-- - (moderate/severe). -->
+3. Do *NOT* inspect the posterior pharynx with a tongue depressor if epiglottitis or severe upper airway obstruction is suspected.
 
 ### Treatment and Interventions
-1. Allow child to remain upright in a position of comfort with caregiver; administer humidified oxygen/cool mist if hypoxic (SpO2 < 94%).
-2. **Corticosteroid (All Croup Severities):** Administer **Dexamethasone 0.6 mg/kg PO, IV, or IM** (max 16 mg).
-3. **Stridor at Rest / Significant Retractions:** Administer **Epinephrine (1 mg/mL) 5 mL nebulized**; transport all patients receiving nebulized epinephrine for ED observation.
+1. Allow child to remain upright in a position of comfort with caregiver; humidified oxygen/mist therapy is ***NOT*** indicated.
+2. **Corticosteroid (All Croup Severities):**
+   * **Dexamethasone** 0.6 mg/kg PO, IV, or IM (max 16 mg).
+4. **Stridor at Rest / Significant Retractions:**
+   * **Epinephrine** (1 mg/mL) 5mg/5mL nebulized
+   * Transport all patients receiving nebulized epinephrine for ED observation.
 
 ## Patient Safety Considerations
 * All patients treated with nebulized epinephrine must be transported due to potential rebound airway edema within 2–4 hours.
