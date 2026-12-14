@@ -28,8 +28,8 @@ description: "Time-Distance-Shielding provider protection, life-threat stabiliza
 2. Evaluate time to onset of nausea/vomiting (early emesis < 1–2 hrs indicates high absorbed radiation dose) and treat traumatic injuries.
 
 ### Treatment and Interventions
-1. **1. Life Threats First:** Treat airway, breathing, and hemorrhage immediately—an irradiated patient without external contamination poses NO radiation hazard to EMS.
-2. **2. Decontamination:** Remove outer clothing (removes ~90% of external radioactive dust) into sealed labeled bags, cover open wounds, and wash skin/hair gently with lukewarm water and mild soap.
+1. **Life Threats First:** Treat airway, breathing, and hemorrhage immediately—an irradiated patient without external contamination poses NO radiation hazard to EMS.
+2. **Decontamination:** Remove outer clothing (removes ~90% of external radioactive dust) into sealed labeled bags, cover open wounds, and wash skin/hair gently with lukewarm water and mild soap.
 3. Treat nausea/vomiting per [Nausea-Vomiting](medical-nausea-vomiting.md) and notify receiving hospital prior to arrival.
 
 ## Patient Safety Considerations
