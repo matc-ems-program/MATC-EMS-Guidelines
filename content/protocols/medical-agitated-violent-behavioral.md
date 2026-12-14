@@ -32,14 +32,24 @@ description: "De-escalation, scene safety, physical restraint standards, and pha
 1. **Verbal De-escalation:** Use calm tone, non-threatening posture, clear options, and minimal stimulation.
 2. **Physical Restraint (if necessary):** Use soft restraints in supine or lateral recumbent position with extremity perfusion checks every 15 minutes; NEVER restrain prone or hog-tie.
 3. **Pharmacologic Management** (choose one):
-   * **Midazolam** (5 mg IV/IM/IN)
-   * **Lorazepam** (2 mg IV / 4 mg IM)
-   * **Diazepam** (5 mg IV / 10 mg IM)
-   * **Haloperidol** (5 mg IV / 5–10 mg IM)
-   * **Droperidol** (2.5 mg IV / 5–10 mg IM)
-   * **Olanzapine** (10 mg IM/ODT)
-   * **Ziprasidone** (10 mg IM)
-   * **Ketamine** (2 mg/kg IV or 4 mg/kg IM) for severe life-threatening agitation.
+   * **Benzodiazipines:**
+     * **Midazolam**
+       * **Adult:** 5 mg IV (3-5 min Onset); 5 mg IM (10-15 min Onset); 5 mg IN (3-5 min Onset)
+       * **Pediatric:** 0.05-0.1 mg/kg IV, max 5 mg; 0.1-0.15 mg/kg IM max 5 mg; 0.3 mg/kg IN max 5 mg
+     * **Lorazepam** 
+       * **Adult:** 2 mg IV (2-5 min Onset); 5 mg IM (15-30 min Onset)
+       * **Pediatric:** 0.05 mg/kg IV max 2 mg; 0.05 mg/kg IM max 2 mg
+     * **Diazepam** 
+       * **Adult:** 5 mg IV (2-5 min Onset); 10 mg IM (10-15 min Onset)
+       * **Pediatric:** 0.05-0.1 mg/kg IV max 5 mg; 0.1-0.2 mg/kg IM max 10 mg
+  * **Antipsychotics:**
+     * **Haloperidol** (5 mg IV / 5–10 mg IM)
+     * **Droperidol** (2.5 mg IV / 5–10 mg IM)
+     * **Olanzapine** (10 mg IM/ODT)
+     * **Ziprasidone** (10 mg IM)
+   
+  * **Dissociative Agents:** 
+     * **Ketamine** (2 mg/kg IV or 4 mg/kg IM) for severe life-threatening agitation.
 
 ## Patient Safety Considerations
 * NEVER place a restrained patient in a prone position (high risk of positional asphyxia).
