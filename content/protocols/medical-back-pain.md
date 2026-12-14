@@ -26,9 +26,9 @@ description: "Guides assessment and analgesia for non-traumatic back pain while 
 ### Assessment
 1. Obtain vital signs including bilateral upper/lower extremity pulses, temperature, and focused lower extremity motor/sensory/saddle exam.
 2. **Screen for life-threatening etiologies:**
-3.   a. **Spinal cord compression** (epidural abscess, malignancy, hematoma on anticoagulants): bowel/bladder incontinence, new extremity weakness, saddle anesthesia.
-4.   b. **Aortic dissection / ruptured AAA:** unequal femoral/distal pulses, pulsatile abdominal mass, tearing chest/abdominal pain.
-5.   c. **Pyelonephritis:** fever, CVA tenderness, dysuria, hematuria, nausea/vomiting.
+   * **Spinal cord compression** (epidural abscess, malignancy, hematoma on anticoagulants): bowel/bladder incontinence, new extremity weakness, saddle anesthesia.
+   * **Aortic dissection / ruptured AAA:** unequal femoral/distal pulses, pulsatile abdominal mass, tearing chest/abdominal pain.
+   * **Pyelonephritis:** fever, CVA tenderness, dysuria, hematuria, nausea/vomiting.
 
 ### Treatment and Interventions
 1. Place patient in position of comfort and provide analgesia per [Pain Management](medical-pain-management.md).
