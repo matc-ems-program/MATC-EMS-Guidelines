@@ -24,11 +24,11 @@ description: "Evidence-based clinical criteria and online medical control author
 
 ## Patient Management
 ### Assessment
-1. **Verify all TOR prerequisites:**
-2.   a. Patient is >= 18 years old.
-3.   b. Arrest was non-traumatic (or meets traumatic arrest TOR criteria).
-4.   c. Full ACLS resuscitation performed on scene for >= 20–30 minutes (effective CPR, airway secured, vascular access, epinephrine administered, reversible H's & T's addressed).
-5.   d. Persistent asystole or slow PEA (< 40 bpm) with waveform EtCO2 < 10 mmHg and no ROSC or shockable rhythm.
+1. **Verify all Termination Of Resuscitation prerequisites:**
+   * Patient is >= 18 years old.
+   * Arrest was non-traumatic (or meets traumatic arrest TOR criteria).
+   * Full ACLS resuscitation performed on scene for >= 20–30 minutes (effective CPR, airway secured, vascular access, epinephrine administered, reversible H's & T's addressed).
+   * Persistent asystole or slow PEA (< 40 bpm) with waveform EtCO2 < 10 mmHg and no ROSC or shockable rhythm.
 
 ### Treatment and Interventions
 1. Contact online medical direction to review clinical course and obtain physician authorization for Termination of Resuscitation.
