@@ -27,10 +27,10 @@ description: "Hazmat PPE, dry powder brushing, copious water/saline skin and ocu
 1. Identify chemical agent (SDS/placard/container), concentration, duration of contact, and ocular involvement.
 
 ### Treatment and Interventions
-1. **1. Dry Brush & Strip:** Don chemical-resistant PPE; brush off dry powders (lime, sodium/potassium metals) BEFORE applying water; remove all contaminated clothing and jewelry.
-2. **2. Copious Irrigation:** Flush affected skin continuously with copious lukewarm water or normal saline for >= 20–30 minutes (longer for alkalis).
-3. **3. Ocular Exposure:** Remove contact lenses, instill topical anesthetic if authorized, and irrigate affected eye(s) continuously with >= 1–2 L normal saline (nasal cannula or Morgan lens) from medial to lateral canthus throughout transport.
-4. **4. Hydrofluoric Acid (HF) Burns:** Apply topical **2.5% Calcium Gluconate gel** to affected skin; for severe systemic HF toxicity/dysrhythmias, administer **Calcium Gluconate or Calcium Chloride IV** per medical direction.
+1. **Dry Brush & Strip:** Don chemical-resistant PPE; brush off dry powders (lime, sodium/potassium metals) BEFORE applying water; remove all contaminated clothing and jewelry.
+2. **Copious Irrigation:** Flush affected skin continuously with copious lukewarm water or normal saline for >= 20–30 minutes (longer for alkalis).
+3. **Ocular Exposure:** Remove contact lenses, instill topical anesthetic if authorized, and irrigate affected eye(s) continuously with >= 1–2 L normal saline (nasal cannula or Morgan lens) from medial to lateral canthus throughout transport.
+4. **Hydrofluoric Acid (HF) Burns:** Apply topical **2.5% Calcium Gluconate gel** to affected skin; for severe systemic HF toxicity/dysrhythmias, administer **Calcium Gluconate or Calcium Chloride IV** per medical direction.
 
 ## Patient Safety Considerations
 * NEVER attempt to neutralize an acid with a base or vice versa (exothermic reaction causes severe thermal burns).
