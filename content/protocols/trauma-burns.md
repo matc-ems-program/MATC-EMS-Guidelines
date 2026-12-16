@@ -26,13 +26,17 @@ description: "Stopping the burning process, early airway assessment for inhalati
 ## Patient Management
 ### Assessment
 1. Assess for **inhalation injury**: facial/singed nasal hairs, carbonaceous sputum, stridor, hoarseness, or enclosed-space fire exposure (consider CO/cyanide per [Carbon Monoxide/Smoke Inhalation](tox-carbon-monoxide-smoke-inhalation.md)).
-2. Estimate **TBSA** of partial-thickness (2nd-degree) and full-thickness (3rd-degree) burns only (exclude superficial/1st-degree erythema) using Rule of Nines or Palmar Method (patient's palm + fingers = ~1% TBSA).
+2. Estimate **TBSA** of partial-thickness (2nd-degree) and full-thickness (3rd-degree) burns only (exclude superficial/1st-degree erythema) using Rule of Nines or Palmar Method (patient's palm + fingers = ~1% TBSA). See [Burn TBSA & Fluids Chart](ref-burn-tbsa.md).
 
 ### Treatment and Interventions
 1. Remove smoldering clothing and jewelry; cover burns with clean, dry sterile dressings (cool small burns < 10% TBSA briefly with room-temperature water, then keep warm).
 2. Secure airway early if stridor, hoarseness, or progressive airway edema is present.
-3. **Fluid Resuscitation (TBSA >= 20%):** Initiate Lactated Ringer's (LR) or NS at initial prehospital consensus rates (Adult: 500 mL/hr; Child 6–13 y: 250 mL/hr; Child <= 5 y: 125 mL/hr) or Parkland calculation.
-4. Provide aggressive analgesia per [Pain Management](medical-pain-management.md) and transport major burns to a Burn Center.
+3. **Fluid Resuscitation (TBSA >= 20%):**
+   * Initiate Lactated Ringer's (LR) or NS at initial prehospital consensus rates
+     * **Adult**: 500 mL/hr; Child 6–13 y: 250 mL/hr
+     * **Pediatric** <= 5 y: 125 mL/hr) or Parkland calculation.
+     * See [Burn TBSA & Fluids Chart](ref-burn-tbsa.md) or use **Tools -> Burn Fluids**. 
+5. Provide aggressive analgesia per [Pain Management](medical-pain-management.md) and transport major burns to a Burn Center.
 
 ## Patient Safety Considerations
 * NEVER apply ice, cold water immersion, ointments, or wet dressings to large burns (causes severe hypothermia and vasoconstriction).
@@ -54,3 +58,4 @@ description: "Stopping the burning process, early airway assessment for inhalati
 * [Carbon Monoxide / Smoke Inhalation](tox-carbon-monoxide-smoke-inhalation.md)
 * [Topical Chemical Burn](tox-topical-chemical-burn.md)
 * [Electrical Injuries](env-electrical-injuries.md)
+* [Burn TBSA & Fluids Chart](ref-burn-tbsa.md)
