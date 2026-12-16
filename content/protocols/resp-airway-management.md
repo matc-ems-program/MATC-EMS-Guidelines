@@ -50,6 +50,8 @@ description: "Structured stepwise airway management guideline covering basic man
 
 5. **Surgical Airway:** Perform bougie-assisted surgical cricothyrotomy immediately in 'Cannot Intubate, Cannot Oxygenate' (CICO) emergencies.
 
+![RSI Checklist](images/RSI_Checklist_mobile.png "RSI Checklist")
+
 ## Patient Safety Considerations
 * Avoid hypoxia (SpO2 < 90%) and hypotension (SBP < 90 mmHg) during RSI.
 * Continuous waveform capnography (EtCO2) is mandatory for all ETI and SGA placements through ED handoff.
