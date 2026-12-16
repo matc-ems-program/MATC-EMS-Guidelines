@@ -239,6 +239,11 @@ header .ib:focus-visible { outline-color: var(--orange); }
 footer.disc { color: var(--muted); font-size: .76rem; text-align: center; max-width: 760px; margin: 18px auto 0; padding: 0 20px 24px; }
 .howto { font-size: .9rem; } .howto p { margin: 6px 0; }
 .btn { border: 0; background: var(--p); color: var(--btn-text); padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+/* first-visit install card (home page, browser only) */
+.instcard { border-left: 4px solid var(--p); padding: 4px 14px 12px; }
+.instcard p { margin: 6px 0; font-size: .92rem; }
+.instcard .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn2 { border: 1px solid var(--field); background: none; color: var(--text); padding: 9px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -402,7 +407,7 @@ var openSecs = store.get('open', null);
 function home() {
   setTitle(D.name);
   var html = '<h1 class="sr-only">Guidelines by section</h1>' + (LOGO ? '<div class="brand"><img src="' + LOGO + '" alt="Program logo"></div>' : '') +
-    '<div class="lead"' + (LOGO ? ' style="text-align:center"' : '') + '>' + protos.length + ' guidelines · ' + meds.length + ' medications · tap a section</div>';
+    '<div class="lead"' + (LOGO ? ' style="text-align:center"' : '') + '>' + protos.length + ' guidelines · ' + meds.length + ' medications · tap a section</div><div id="instslot"></div>';
   D.sections.forEach(function (sec) {
     var list = protos.filter(function (p) { return p.sec === sec; }).sort(byTitle);
     var open = openSecs ? openSecs.indexOf(sec) > -1 : false;
@@ -412,6 +417,7 @@ function home() {
         (p.al.length ? '<span class="sub">' + esc(p.al.slice(0, 4).join(' · ')) + '</span>' : '') + '</span></a>'; }).join('') + '</details>';
   });
   view.innerHTML = html;
+  fillInstall();
   view.querySelectorAll('details').forEach(function (d) {
     d.addEventListener('toggle', function () {
       openSecs = [].map.call(view.querySelectorAll('details[open]'), function (x) { return x.dataset.sec; });
@@ -812,7 +818,26 @@ $('fs').onclick = function () { fs = (fs + 1) % 3; store.set('fs', fs); applyFs(
 applyFs();
 
 var installEvt = null;
-window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+/* ---------- install card: shown on the home page in a phone browser until the app is installed or "Not now" is tapped ---------- */
+function isInstalled() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+var UA = navigator.userAgent || '';
+var IOS = /iPad|iPhone|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+var ANDROID = /Android/.test(UA);
+function fillInstall() {
+  var slot = $('instslot'); if (!slot) return;
+  if (isInstalled() || store.get('instNo', false) || (!IOS && !ANDROID && !installEvt)) { slot.innerHTML = ''; return; }
+  var how = installEvt ? '<p>Install it for one-tap access that works with no signal.</p>'
+    : IOS ? '<p>Tap the <b>Share</b> button (the square with an up arrow), then <b>Add to Home Screen</b>.</p><p>It then opens full screen and works with no signal.</p>'
+    : '<p>Tap the browser menu <b>⋮</b>, then <b>Install app</b> or <b>Add to Home screen</b>.</p><p>It then opens full screen and works with no signal.</p>';
+  slot.innerHTML = '<section class="card instcard" aria-labelledby="inst-h"><h2 id="inst-h">Add this app to your home screen</h2>' + how +
+    '<div class="btns">' + (installEvt ? '<button class="btn" id="instgo">Install app</button>' : '') +
+    '<button class="btn2" id="instno">Not now</button></div></section>';
+  $('instno').onclick = function () { store.set('instNo', true); slot.innerHTML = ''; var h = view.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } };
+  var go = $('instgo');
+  if (go) go.onclick = function () { var e = installEvt; installEvt = null; e.prompt(); (e.userChoice || Promise.resolve({})).then(function (r) { if (r && r.outcome === 'accepted') store.set('instNo', true); fillInstall(); }); };
+}
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; fillInstall(); });
+window.addEventListener('appinstalled', function () { installEvt = null; store.set('instNo', true); fillInstall(); });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
 }
