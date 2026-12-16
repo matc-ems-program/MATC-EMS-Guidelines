@@ -30,8 +30,10 @@ description: "Primary survey (XABCDE), massive hemorrhage control, permissive hy
 ### Treatment and Interventions
 1. **Hemorrhage Control:** Control external bleeding immediately per [Extremity Trauma/External Hemorrhage](trauma-extremity-hemorrhage.md); apply pelvic circumferential compression device for suspected unstable pelvic fracture.
 2. **Chest Injuries:** Apply vented chest seal to open/sucking chest wounds; perform needle thoracostomy for tension pneumothorax.
-3. **Fluid Resuscitation & TXA:** Infuse isotonic crystalloid in 250–500 mL boluses (Peds 20 mL/kg) targeting SBP 80–90 mmHg (or SBP >= 110 mmHg if concomitant TBI); administer **Tranexamic Acid (TXA) 1 g IV/IO** over 10 min within 3 hours of injury for hemorrhagic shock.
-4. **Prevent Hypothermia:** Cover patient with warmed blankets and maintain warm ambulance cabin.
+3. **Fluid Resuscitation & TXA:**
+   * Infuse isotonic crystalloid in 250–500 mL boluses (Peds 20 mL/kg) targeting SBP 80–90 mmHg (or SBP >= 110 mmHg if concomitant TBI)
+   * **Tranexamic Acid (TXA) 1 g IV/IO** over 10 min within 3 hours of injury for hemorrhagic shock.
+5. **Prevent Hypothermia:** Cover patient with warmed blankets and maintain warm ambulance cabin.
 
 ## Patient Safety Considerations
 * Avoid aggressive large-volume crystalloid resuscitation in uncontrolled non-compressible torso hemorrhage ('popping the clot' and dilutional coagulopathy).
