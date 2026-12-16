@@ -561,24 +561,31 @@ function tools() {
     '<div class="fld"><label class="lbl" for="df">Drip set</label><select id="df">' + opts(['10 gtt/mL', '15 gtt/mL', '20 gtt/mL', '60 gtt/mL'], '10 gtt/mL') + '</select></div>' +
     '<div class="out" id="do" role="status" aria-live="polite" aria-atomic="true"></div></div>';
 
+  var bf = '<div class="card tool" id="t-bf"><h2>Burn fluids (Parkland)</h2>' +
+    '<div class="row2">' + fld('bkg', 'Weight (kg)') + fld('btb', '% TBSA', ' placeholder="partial + full"') + '</div>' +
+    '<div class="row2">' + fld('bhr', 'Hours since burn', ' placeholder="0"') + fld('bgv', 'Fluid already given (mL)', ' placeholder="0"') + '</div>' +
+    '<div class="out" id="bo" role="status" aria-live="polite" aria-atomic="true"></div>' +
+    '<div class="hint">4 mL × kg × % TBSA of Lactated Ringer’s over 24 hours, half in the first 8 hours from the time of burn. Count partial- and full-thickness burns only. Formula fluids are for 20% TBSA or more per the Burns guideline.</div></div>';
+
   var refs = items.filter(function (i) { return i.t === 'r'; }).sort(function (a, b) { return (a.ord - b.ord) || byTitle(a, b); });
   var refHtml = refs.length ? '<div class="group"><h2 class="ghead">Quick reference</h2>' + refs.map(function (r) { return row(r, r.desc ? '<span class="snip">' + esc(r.desc) + '</span>' : ''); }).join('') + '</div>' : '';
-  view.innerHTML = '<h1 class="sr-only">Tools</h1>' + refHtml + '<nav class="jumps" aria-label="Jump to tool"><button data-j="t-wt">Weight</button><button data-j="t-ml">mL calculator</button><button data-j="t-dr">Drip rate</button></nav>' +
-    w + ml + dr + '<div class="card hint">Check every result against the order and the drug label before giving anything.</div>';
+  view.innerHTML = '<h1 class="sr-only">Tools</h1>' + refHtml + '<nav class="jumps" aria-label="Jump to tool"><button data-j="t-wt">Weight</button><button data-j="t-ml">mL calculator</button><button data-j="t-dr">Drip rate</button><button data-j="t-bf">Burn fluids</button></nav>' +
+    w + ml + dr + bf + '<div class="card hint">Check every result against the order and the drug label before giving anything.</div>';
   view.querySelectorAll('.jumps button').forEach(function (b) { b.onclick = function () { jumpTo($(b.dataset.j)); }; });
 
   // weight: two-way, shared with the other tools
   function setKg(v, src) {
     calc.kg = v;
-    ['mkg', 'ikg'].forEach(function (id) { if (src !== id) $(id).value = v; });
+    ['mkg', 'ikg', 'bkg'].forEach(function (id) { if (src !== id) $(id).value = v; });
     if (src !== 'kg') { $('kg').value = v; val('kg'); }
     if (src !== 'lb') { $('lb').value = v === '' ? '' : fmt(parseFloat(v) * 2.20462, 1); val('lb'); }
-    runMl(); runDrip();
+    runMl(); runDrip(); runBurn();
   }
   $('lb').oninput = function () { var lb = val('lb'); setKg(isFinite(lb) && lb !== '' ? String(+(lb / 2.20462).toFixed(1)) : '', 'lb'); };
   $('kg').oninput = function () { var k = val('kg'); setKg(isFinite(k) && k !== '' ? $('kg').value : '', 'kg'); };
   $('mkg').oninput = function () { setKg($('mkg').value, 'mkg'); };
   $('ikg').oninput = function () { setKg($('ikg').value, 'ikg'); };
+  $('bkg').oninput = function () { setKg($('bkg').value, 'bkg'); };
   if (calc.kg !== '') setKg(calc.kg);
 
   // mL calculator
@@ -654,7 +661,48 @@ function tools() {
       '<ol class="work">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
   }
   ['fv', 'ft', 'fu', 'df', 'id', 'iu', 'ba', 'bu', 'bv'].forEach(function (id) { $(id).addEventListener('input', runDrip); $(id).addEventListener('change', runDrip); });
-  runMl(); runDrip();
+
+  // burn fluids (Parkland): 4 mL/kg/% TBSA over 24 h, half in the first 8 h from the time of burn
+  var PARKLAND = 4;
+  function zero(id) {   // optional box: empty means 0; 0 is allowed
+    var el = $(id), raw = String(el.value).trim(), v = raw === '' ? 0 : Number(raw.replace(',', '.'));
+    var bad = !(isFinite(v) && v >= 0);
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    $(id + '-err').textContent = bad ? 'Enter 0 or a positive number.' : '';
+    return bad ? NaN : v;
+  }
+  function runBurn() {
+    var o = $('bo'); if (!o) return;
+    var kg = val('bkg'), tb = val('btb'), hr = zero('bhr'), gv = zero('bgv');
+    if (isFinite(tb) && tb > 100) { $('btb').setAttribute('aria-invalid', 'true'); $('btb-err').textContent = 'TBSA can’t be more than 100%.'; tb = NaN; }
+    if (!isFinite(hr) || !isFinite(gv)) { o.innerHTML = '<span class="bad">Check the field marked in red.</span>'; return; }
+    if (!need(o, [kg, tb], 'Enter the weight and the % TBSA.')) return;
+    var total = PARKLAND * kg * tb, half = total / 2, df = parseFloat($('df').value);
+    var steps = [PARKLAND + ' mL × ' + fmt(kg, 1) + ' kg × ' + fmt(tb, 1) + '% = ' + fmt(total, 0) + ' mL over 24 hr',
+                 'First 8 hr: ' + fmt(half, 0) + ' mL · next 16 hr: ' + fmt(half, 0) + ' mL (' + fmt(half / 16, 0) + ' mL/hr)'];
+    var rate, note = '';
+    if (hr < 8) {
+      var left = half - gv;
+      if (left <= 0) { rate = half / 16; note = 'The first-8-hour volume has already been given. Continue at the next-16-hour rate.'; }
+      else {
+        rate = left / (8 - hr);
+        steps.push('(' + fmt(half, 0) + ' − ' + fmt(gv, 0) + ' mL given) ÷ ' + fmt(8 - hr, 1) + ' hr left = ' + fmt(rate, 0) + ' mL/hr');
+        note = 'For the rest of the first 8 hours, then ' + fmt(half / 16, 0) + ' mL/hr.';
+      }
+    } else if (hr < 24) {
+      var left2 = total - gv;
+      rate = left2 > 0 ? left2 / (24 - hr) : 0;
+      steps.push('(' + fmt(total, 0) + ' − ' + fmt(gv, 0) + ' mL given) ÷ ' + fmt(24 - hr, 1) + ' hr left = ' + fmt(rate, 0) + ' mL/hr');
+      note = 'Past the first 8 hours: spreading what is left over the rest of the 24 hours.';
+    } else { o.innerHTML = '<span class="muted">More than 24 hours since the burn. The formula no longer applies.</span>'; return; }
+    o.innerHTML = '<div class="big">' + fmt(rate, 0) + ' <small>mL/hr</small></div>' +
+      '<div class="muted">' + fmt(rate * df / 60, 0) + ' gtt/min on a ' + df + ' gtt/mL set · 24-hr total ' + fmt(total, 0) + ' mL</div>' +
+      (tb < 20 ? '<div class="bad" style="margin-top:6px">Under 20% TBSA: formula fluids usually aren’t needed. Follow the Burns guideline.</div>' : '') +
+      (note ? '<div class="muted" style="margin-top:4px">' + note + '</div>' : '') +
+      '<ol class="work">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  }
+  ['btb', 'bhr', 'bgv', 'df'].forEach(function (id) { $(id).addEventListener('input', runBurn); $(id).addEventListener('change', runBurn); });
+  runMl(); runDrip(); runBurn();
 }
 var ABOUT = items.filter(function (i) { return i.t === 'a'; })[0];
 $('foot').innerHTML = disclaimer();
