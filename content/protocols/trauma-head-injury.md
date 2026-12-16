@@ -28,10 +28,16 @@ description: "Prevention of secondary brain injury (hypoxia, hypotension, hyperc
 2. Assess for signs of cerebral herniation: asymmetric/blown pupil(s), decorticate/decerebrate posturing, or Cushing's triad (hypertension, bradycardia, irregular respirations).
 
 ### Treatment and Interventions
-1. **Oxygenation & Airway:** Administer high-flow O2 to keep **SpO2 >= 94%**; perform advanced airway management per [Airway Management](resp-airway-management.md) if GCS <= 8 or unable to protect airway.
-2. **Ventilation:** Ventilate at 10–12 breaths/min (adult) targeting **EtCO2 35–40 mmHg**; reserve brief mild hyperventilation (EtCO2 30–35 mmHg) ONLY for active signs of cerebral herniation.
-3. **Blood Pressure:** Administer isotonic crystalloid boluses to maintain **SBP >= 110 mmHg** (adults) or age-appropriate pediatric SBP >= 70 + (2 x age in years).
-4. Elevate head of bed 30 degrees once spinal motion restriction is secured; treat seizures per [Seizures](medical-seizures.md).
+1. **Oxygenation & Airway:**
+   * Administer high-flow O2 to keep **SpO2 >= 94%**
+   * Perform advanced airway management per [Airway Management](resp-airway-management.md) if GCS <= 8 or unable to protect airway.
+3. **Ventilation:**
+   * Ventilate at 10–12 breaths/min (adult) targeting **EtCO2 35–40 mmHg**
+   * Reserve brief mild hyperventilation (EtCO2 30–35 mmHg) ONLY for active signs of cerebral herniation.
+5. **Blood Pressure:**
+   * Administer isotonic crystalloid boluses to maintain **SBP >= 110 mmHg** (adults) or age-appropriate pediatric SBP >= 70 + (2 x age in years).
+   * See also [Vital Signs by Age](ref-vital-signs.md)
+7. Elevate head of bed 30 degrees once spinal motion restriction is secured; treat seizures per [Seizures](medical-seizures.md).
 
 ## Patient Safety Considerations
 * A single episode of hypoxia (SpO2 < 90%) or hypotension doubles mortality in severe traumatic brain injury.
