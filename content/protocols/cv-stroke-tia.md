@@ -26,8 +26,28 @@ description: "Prehospital stroke screening, Last Known Well (LKW) determination,
 ## Patient Management
 ### Assessment
 1. Determine exact **Last Known Well (LKW)** time and obtain witness/family phone number for hospital stroke team.
-2. Perform validated stroke screen (e.g., Cincinnati/BE-FAST) and LVO screen (e.g., VAN/RACE/LAMS).
+2. Perform validated stroke screen (e.g., Cincinnati/BE-FAST) and LVO screen (e.g., SNO/VAN/RACE/LAMS).
 3. Check point-of-care **blood glucose** immediately and obtain 12-lead ECG.
+
+### Stroke Screen (BE-FAST)
+| Letter | Sign | How to check |
+| :--- | :--- | :--- |
+| B – Balance | Sudden loss of balance or coordination | Watch gait; finger-to-nose |
+| E – Eyes | Sudden vision loss or double vision | Ask about vision in each eye |
+| F – Face | Facial droop on one side | Ask the patient to smile |
+| A – Arms | One arm drifts down or can't lift | Both arms out, palms up, eyes closed, 10 seconds |
+| S – Speech | Slurred speech or wrong words | Repeat a simple sentence |
+| T – Time | Last Known Well | Record the time; transport and notify early |
+
+Any one abnormal finding is a positive stroke screen.
+
+### LVO Screen (SNO)
+| Letter | Sign | How to check |
+| :--- | :--- | :--- |
+| S – Speaking difficulty | Can't speak, or can't understand or follow commands | Name an object; follow a two-step command |
+| N – Neglect | Ignores one side of the body or space | Touch both arms at once; does the patient feel both? |
+| O – Ocular deviation | Eyes stay turned to one side | Look for a forced gaze; ask the patient to follow your finger |
+
 
 ### Treatment and Interventions
 1. Maintain airway patency and elevate head of bed 30 degrees if airway is secure and patient is normotensive.
