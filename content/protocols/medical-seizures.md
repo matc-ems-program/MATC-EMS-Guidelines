@@ -43,7 +43,7 @@ description: "Airway protection, blood glucose testing, and first-line benzodiaz
    * Administer Postictal (choose one):
      * **Acetaminophen** 15 mg/kg PO, max 650 mg, if able to swallow
      * **Ibuprofen** 10mg/kg PO, max dose 600mg, if able to swallow
-     <!--* **Ketorolac** (1 mg/kg IV, max 15 mg) post-ictally for febrile seizures.-->
+     * **Ketorolac** (0.5 mg/kg IV, max 15 mg) post-ictally for febrile seizures
    * Remove excessive layers of clothing (as needed)
    * Apply cool compresses to the body (as needed)
 
