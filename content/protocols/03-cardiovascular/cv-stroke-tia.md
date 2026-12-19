@@ -24,7 +24,7 @@ description: "BE-FAST stroke screen and SNO LVO screen, exact last known well, g
     * Severe headache, neck pain/stiffness, difficulty seeing
 
 ### Exclusion Criteria
-* Glucose < 70 mg/dL: treat per [Hypoglycemia](medical-hypoglycemia.md). <!-- PREVIOUS (app/protocol): Glucose < 60 mg/dL -->
+* Glucose < 60 mg/dL: treat per [Hypoglycemia](medical-hypoglycemia.md). <!-- PREVIOUS (app/protocol): Glucose < 60 mg/dL -->
 * Trauma with GCS ≤ 13: treat per [Head Injury](trauma-head-injury.md) and [General Trauma](trauma-general.md).
 
 ## Patient Management
