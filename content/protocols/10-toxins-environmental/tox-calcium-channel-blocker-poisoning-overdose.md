@@ -41,7 +41,7 @@ description: "Bradycardia, heart block, hypotension, and hyperglycemia: charcoal
     * **Calcium chloride:** adult 0.5–1 g slow IV (50 mg/min); pediatric 20 mg/kg (0.2 mL/kg) slow IV over 10 min, max 1 g.
 4. NS or LR 20 mL/kg, up to 2 L.
 5. Still hypotensive after fluids: vasopressors per [Shock](medical-shock.md).
-6. **Atropine, calcium, and pressors failed: glucagon.**
+6. **Atropine, calcium, and pressors failed:** **Glucagon.**
     1. Adult: 5 mg IV, then 1 mg IV every 5 min (may need 5–15 mg).
     2. Pediatric 25–40 kg: 1 mg IV every 5 min as needed.
     3. Pediatric < 25 kg: 0.5 mg IV every 5 min as needed.
