@@ -32,10 +32,10 @@ description: "Pregnancy over 20 weeks (or up to 6 weeks postpartum) with hyperte
 3. Abdomen (distension, tenderness, uterine rigidity), visible bleeding, mental status, focal deficits, fundal height.
 
 ### Treatment and Interventions
-1. **Severe hypertension** (SBP > 160 or DBP > 110 for > 15 min with pre-eclampsia symptoms). Goal about **140/90**; lower MAP 20–25% initially (protects against stroke while keeping uterine perfusion). Choose one:
-    1. **Labetalol 20 mg IV over 2 min**; may repeat every 10 min × 2. Only if HR > 60.
-    2. **Hydralazine 5 mg IV**; may give 10 mg after 20 min.
-    3. **Nifedipine 10 mg PO** (immediate release); may give 10–20 mg every 20 min × 2.
+1. **Severe hypertension** (SBP > 160 or DBP > 110 for > 15 min with pre-eclampsia symptoms). Goal about **140/90**; lower MAP 20–25% initially to protect against stroke while keeping uterine perfusion. Antihypertensive (choose one):
+    * **Labetalol 20 mg IV over 2 min**; may repeat every 10 min × 2. Only if HR > 60.
+    * **Hydralazine 5 mg IV**; may give 10 mg after 20 min.
+    * **Nifedipine 10 mg PO** (immediate release); may give 10–20 mg every 20 min × 2.
 2. **Magnesium sulfate** (> 20 weeks or postpartum):
     1. **Prophylaxis** (severe features): **4 g IV over 20–30 min**, then 2 g/hr if available. <!-- REVIEW: the severe-hypertension section of the guideline says magnesium 4 g IV over 5-10 min, while the prophylaxis section says 4 g over 20-30 min. Used 20-30 min; confirm. -->
     2. **Seizure:** **6 g IV over 5–10 min, or 8 g IM** (4 g in each buttock).

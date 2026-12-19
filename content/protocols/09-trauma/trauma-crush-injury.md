@@ -38,10 +38,10 @@ description: "Start treatment on discovery: 1 L NS before release (no LR), sodiu
 6. **After extrication:**
     1. NS 500–1,000 mL/hr adult; 10 mL/kg/hr pediatric.
     2. **ECG signs of hyperkalemia:** fluids plus calcium (choose one):
-        1. Calcium chloride 1 g IV/IO over 5 min (pediatric 20 mg/kg, max 1 g)
-        2. Calcium gluconate 3 g IV/IO over 5 min (pediatric 60–100 mg/kg = 0.6–1 mL/kg of 10%, max 3 g, over 5 min) <!-- PREVIOUS (app/protocol): 2. Calcium gluconate 3 g IV/IO over 5 min (pediatric 50 mg/kg = 0.5 mL/kg of 10%, max 2 g) -->
-    3. Sodium bicarbonate 1 mEq/kg IV over 5 min (max 50 mEq) if not already given.
-    4. Albuterol 5 mg neb; repeat if no response.
+        * **Calcium chloride** 1 g IV/IO over 5 min (pediatric 20 mg/kg, max 1 g)
+        * **Calcium gluconate** 3 g IV/IO over 5 min (pediatric 60–100 mg/kg = 0.6–1 mL/kg of 10%, max 3 g, over 5 min) <!-- PREVIOUS (app/protocol): 2. Calcium gluconate 3 g IV/IO over 5 min (pediatric 50 mg/kg = 0.5 mL/kg of 10%, max 2 g) -->
+    3. **Sodium bicarbonate** 1 mEq/kg IV over 5 min (max 50 mEq) if not already given.
+    4. **Albuterol** 5 mg neb; repeat if no response.
 
 <!-- REVIEW: Calcium chloride "1 g over 5 minutes" conflicts with "do not exceed 1 mL per minute" (1 g of 10% = 10 mL = 10 min). Same conflict as Hyperglycemia. Used 1 g over 5 min. -->
 

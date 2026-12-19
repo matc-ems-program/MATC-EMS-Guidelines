@@ -45,15 +45,15 @@ description: "Cool first for heat stroke: ice-water immersion (or tarp, iced tow
     2. Otherwise: tarp-assisted cooling with oscillation, rotating ice-water-soaked towels or sheets, or continuous misting with fanning. Truncal ice packs are less effective.
     3. **Don't cover with wet cloths or clothing**; they trap heat.
 6. **Stop cooling at 102.2°F (39°C)**, or when mental status improves if no continuous temperature.
-7. **Shivering that prevents cooling** (choose one):
-    1. Adult:
-        1. Midazolam 2.5 mg IV/IN (repeat once in 5 min) or 5 mg IM (repeat once in 10 min)
-        2. Lorazepam 1 mg IV (repeat once in 5 min) or 2 mg IM (repeat once in 10 min)
-        3. Diazepam 2 mg IV, repeat once in 5 min
-    2. Pediatric:
-        1. Midazolam 0.05 mg/kg IV (max 2 mg), repeat once in 10 min; or 0.2 mg/kg IN/IM (max 10 mg; use 5 mg/mL)
-        2. Lorazepam 0.1 mg/kg IV/IM (max 1 mg)
-        3. Diazepam 0.1 mg/kg IV (max 2.5 mg), repeat once (max total 5 mg); or 0.5 mg/kg PR (max 10 mg), repeat once (max 20 mg)
+7. **Shivering that prevents cooling:**
+    1. Adult (choose one):
+        * **Midazolam** 2.5 mg IV/IN (repeat once in 5 min) or 5 mg IM (repeat once in 10 min)
+        * **Lorazepam** 1 mg IV (repeat once in 5 min) or 2 mg IM (repeat once in 10 min)
+        * **Diazepam** 2 mg IV, repeat once in 5 min
+    2. Pediatric (choose one):
+        * **Midazolam** 0.05 mg/kg IV (max 2 mg), repeat once in 10 min; or 0.2 mg/kg IN/IM (max 10 mg; use 5 mg/mL)
+        * **Lorazepam** 0.1 mg/kg IV/IM (max 1 mg)
+        * **Diazepam** 0.1 mg/kg IV (max 2.5 mg), repeat once (max total 5 mg); or 0.5 mg/kg PR (max 10 mg), repeat once (max 20 mg)
 8. **Heat stroke: IV cool fluids 20 mL/kg boluses**, then 10 mL/kg/hr once vitals are stable.
 9. Watch for dysrhythmias and collapse; seizures per [Seizures](medical-seizures.md).
 10. **Transport all life-threatening heat illness.**

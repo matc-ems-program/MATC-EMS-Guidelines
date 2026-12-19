@@ -44,14 +44,14 @@ description: "Stop ascent and descend (500–1,000 feet often helps), O2 to SpO2
     3. Cardiac monitor.
 6. **Adjuncts** if descent isn't possible or with medical direction (portable hyperbaric chambers work but never replace descent):
     1. **AMS:**
-        1. Ibuprofen or acetaminophen for pain; ondansetron 4 mg IV/PO/SL every 6 hours for vomiting.
-        2. Acetazolamide up to 250 mg PO twice daily (pediatric 2.5 mg/kg, max 125 mg, twice daily). Speeds acclimatization.
-        3. Severe AMS: dexamethasone 4 mg IM/IV/PO every 6 hours (pediatric 0.15 mg/kg, max 4 mg) plus descent; it doesn't aid acclimatization.
+        1. **Ibuprofen** or acetaminophen for pain; ondansetron 4 mg IV/PO/SL every 6 hours for vomiting.
+        2. **Acetazolamide** up to 250 mg PO twice daily (pediatric 2.5 mg/kg, max 125 mg, twice daily). Speeds acclimatization.
+        3. Severe AMS: **dexamethasone** 4 mg IM/IV/PO every 6 hours (pediatric 0.15 mg/kg, max 4 mg) plus descent; it doesn't aid acclimatization.
     2. **HACE:** dexamethasone 8 mg IM/IV/PO once, then 4 mg every 6 hours (pediatric 0.15 mg/kg every 6 hours); consider acetazolamide.
-    3. **HAPE** (choose one; never combine vasodilators):
-        1. Nifedipine ER 30 mg PO twice daily (pediatric 0.5 mg/kg ER, max 20 mg, every 8 hours)
-        2. If no nifedipine: tadalafil 10 mg PO twice daily
-        3. If no nifedipine: sildenafil 50 mg PO three times daily
+    3. **HAPE**, never combine vasodilators (choose one):
+        * **Nifedipine** ER 30 mg PO twice daily (pediatric 0.5 mg/kg ER, max 20 mg, every 8 hours)
+        * If no nifedipine: **tadalafil** 10 mg PO twice daily
+        * If no nifedipine: **sildenafil** 50 mg PO three times daily
 
 ## Patient Safety Considerations
 * High altitude is dangerous for rescuers too. Balance patient needs against crew safety and **watch rescuers for altitude illness.**

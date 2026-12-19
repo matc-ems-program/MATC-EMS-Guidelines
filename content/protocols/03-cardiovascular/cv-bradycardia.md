@@ -35,9 +35,9 @@ description: "Symptomatic bradycardia: oxygenation, glucose, and reversible caus
     1. Oxygen to SpO2 94–98%; IV access.
     2. **Atropine** 1 mg IV every 3–5 min (max 3 mg).
     3. **Vasopressors** (in order of preference), titrate to MAP > 65 mmHg:
-        1. Epinephrine drip 0.02–0.2 mcg/kg/min
+        1. **Epinephrine** drip 0.02–0.2 mcg/kg/min
         2. Push-dose epinephrine 10–20 mcg (1–2 mL of 10 mcg/mL) every 2 min
-        3. Norepinephrine 0.02–0.4 mcg/kg/min
+        3. **Norepinephrine** 0.02–0.4 mcg/kg/min
     4. **Transcutaneous pacing**, with sedation or pain control.
 2. **Pediatric** (treat only if symptomatic: pale/cyanotic, diaphoretic, AMS, hypoxic):
     1. Infants and newborns: **start compressions for HR < 60 with poor perfusion**. Ventilate with minimal interruptions, 15:2 (30:2 with one rescuer).

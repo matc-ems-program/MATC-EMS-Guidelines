@@ -42,8 +42,8 @@ description: "Comfort-focused care for hospice and end-of-life patients: involve
 4. **Secretions/aspiration:** suction.
 5. **Anxiety or delirium:** quiet environment, reassurance, touch, orientation; then consider:
     1. Benzodiazepine (diazepam, lorazepam, midazolam), OR
-    2. Haloperidol 5 mg PO/IM/IV (pediatric 0.5–1 mg), OR
-    3. Ziprasidone 20 mg IM (pediatric ≥ 5 years: 0.2 mg/kg IM)
+    2. **Haloperidol** 5 mg PO/IM/IV (pediatric 0.5–1 mg), OR
+    3. **Ziprasidone** 20 mg IM (pediatric ≥ 5 years: 0.2 mg/kg IM)
 6. **Dehydration:** PO fluids if able to swallow; ice chips or swabs; consider normal saline 10–20 mL/kg IV.
 7. **Non-transport:** coordinate with the hospice clinician and the guardian, POA, or proxy.
 

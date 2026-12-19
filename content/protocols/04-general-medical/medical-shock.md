@@ -35,7 +35,7 @@ description: "Recognize medical shock and its type, give rapid isotonic boluses 
 
 ### Treatment and Interventions
 1. O2 to 94–98%, cardiac monitor, SpO2, **EtCO2** (< 25 mmHg suggests poor perfusion), 12-lead.
-2. Glucose; correct if < 70 mg/dL. Lactate if available (> 2 mmol/L abnormal).
+2. Glucose; correct if < 60 mg/dL. Lactate if available (> 2 mmol/L abnormal).
 3. IV access; **IO if not obtained in 2 attempts or 90 seconds**.
 4. **Fluids:** pressure-infused boluses, each over < 15 min:
     1. **Adult:** goal **MAP 65** [MAP = (2 × diastolic + systolic) / 3]. Up to **30 mL/kg** in boluses (e.g., 500 mL) unless MAP goal reached or pulmonary edema develops.
@@ -43,15 +43,15 @@ description: "Recognize medical shock and its type, give rapid isotonic boluses 
     3. Hemorrhagic shock: PRBCs or whole blood if available.
 5. **Adrenal insufficiency, chronic steroids, or fluid-refractory shock needing pressors:**
     1. **Hydrocortisone 2 mg/kg IV/IM (max 100 mg), preferred**, OR
-    2. Methylprednisolone 2 mg/kg IV (max 125 mg), OR
-    3. Dexamethasone 0.6 mg/kg IV/IM (max 16 mg).
+    2. **Methylprednisolone** 2 mg/kg IV (max 125 mg), OR
+    3. **Dexamethasone** 0.6 mg/kg IV/IM (max 16 mg).
 6. **Vasopressors** for fluid-refractory shock, titrated to targets:
     1. **Norepinephrine 0.05–0.5 mcg/kg/min** (preferred for septic and neurogenic shock).
     2. **Epinephrine 0.02–0.2 mcg/kg/min** <!-- PREVIOUS (app/protocol): Epinephrine 0.05–0.3 mcg/kg/min -->, or push-dose epinephrine (10 mcg/mL): **0.001 mg/kg (1 mcg/kg = 0.1 mL/kg), max 10 mcg** per dose, every 3–5 min. <!-- COMMENTED OUT (Batch A, removed from 2026 WI scope): 3. Dopamine 2–20 mcg/kg/min only if norepinephrine or epinephrine is unavailable. -->
 7. Anaphylactic shock: per [Anaphylaxis](medical-anaphylaxis-allergic-reaction.md).
 8. **Notify the hospital early.**
 9. Septic shock: consider empiric antibiotics if transport is prolonged, cultures can be drawn first, and/or antibiotic choice is coordinated with hospitals.
-10. Fever: acetaminophen 15 mg/kg (max 1,000 mg) or ibuprofen 10 mg/kg (max 600 mg). **No NSAIDs under 6 months.** <!-- PREVIOUS (app/protocol): 10. Fever: acetaminophen 15 mg/kg (max 1,000 mg) or ibuprofen 10 mg/kg (max 800 mg). **No NSAIDs under 6 months.** -->
+10. Fever: **acetaminophen** 15 mg/kg (max 1,000 mg) or ibuprofen 10 mg/kg (max 600 mg). **No NSAIDs under 6 months.** <!-- PREVIOUS (app/protocol): 10. Fever: acetaminophen 15 mg/kg (max 1,000 mg) or ibuprofen 10 mg/kg (max 800 mg). **No NSAIDs under 6 months.** -->
 
 ## Patient Safety Considerations
 * **Cardiogenic shock:** if the patient worsens after fluids, or rales or hepatomegaly develop, **stop fluids**.

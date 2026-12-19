@@ -35,15 +35,15 @@ description: "Airway and oxygenation, IM/IN midazolam first when there is no IV,
 3. **Benzodiazepine** (IN/IM preferred over starting an IV; an IV isn't required to treat seizures):
     1. **No IV/IO: midazolam 0.2 mg/kg IM (preferred) or IN, max 10 mg.**
     2. IV/IO in place (choose one):
-        1. Diazepam 0.2 mg/kg slow IV/IO, max 10 mg per dose (max rate 5 mg/min; max total 30 mg) <!-- PREVIOUS (app/protocol): 1. Diazepam 0.2 mg/kg, max 10 mg -->
-        2. Lorazepam 0.1 mg/kg, max 4 mg
-        3. Midazolam 0.1 mg/kg, max 4 mg
-    3. No other route: diazepam rectal gel, age 2–5: 0.5 mg/kg; age 6–11: 0.3 mg/kg; age 12 and older: 0.2 mg/kg (max 20 mg). <!-- PREVIOUS (app/protocol): 3. No other route: diazepam 0.2 mg/kg PR, max 20 mg. -->
-4. **Glucose** if still seizing; < 70 mg/dL per [Hypoglycemia](medical-hypoglycemia.md).
+        * **Diazepam** 0.2 mg/kg slow IV/IO, max 10 mg per dose (max rate 5 mg/min; max total 30 mg) <!-- PREVIOUS (app/protocol): 1. Diazepam 0.2 mg/kg, max 10 mg -->
+        * **Lorazepam** 0.1 mg/kg, max 4 mg
+        * **Midazolam** 0.1 mg/kg, max 4 mg
+    3. No other route: **diazepam** rectal gel, age 2–5: 0.5 mg/kg; age 6–11: 0.3 mg/kg; age 12 and older: 0.2 mg/kg (max 20 mg). <!-- PREVIOUS (app/protocol): 3. No other route: diazepam 0.2 mg/kg PR, max 20 mg. -->
+4. **Glucose** if still seizing; < 60 mg/dL per [Hypoglycemia](medical-hypoglycemia.md).
 5. **Third trimester or postpartum:** magnesium per [Eclampsia](obgyn-eclampsia-pre-eclampsia.md).
 6. **Febrile seizure** (after it stops; these treat fever, not the seizure):
-    1. Acetaminophen 15 mg/kg (max 650 mg) PO, or PR/IV/IO if unable to swallow, and/or
-    2. Ketorolac 0.5 mg/kg IV (max 15 mg), **ages 2–16 only**, or ibuprofen 10 mg/kg PO (max 600 mg), **age 6 months and older**. Note: the AAP advises ketorolac is not indicated for febrile seizures or under age 2.
+    1. **Acetaminophen** 15 mg/kg (max 650 mg) PO, or PR/IV/IO if unable to swallow, and/or
+    2. **Ketorolac** 0.5 mg/kg IV (max 15 mg), **ages 2–16 only**, or ibuprofen 10 mg/kg PO (max 600 mg), **age 6 months and older**. Note: the AAP advises ketorolac is not indicated for febrile seizures or under age 2.
     3. Remove extra clothing; cool compresses.
 7. First-time seizure: consider a **12-lead** after it stops to look for a cardiac cause.
 

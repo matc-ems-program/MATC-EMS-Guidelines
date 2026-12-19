@@ -18,7 +18,16 @@ LIST FORMATTING (these notes are hidden in the app)
 * Never type the letters (a. b. c.) or roman numerals yourself: the app will not see them as a list
   and the nesting is lost.
 * Bullets can be nested the same way (indent 4 spaces, type *).
-* End a step with "(choose one):" and the bullets under it display with OR between them.
+* CHOICES: end the step with "(choose one):" as its last words, then type each option on the next
+  lines as a * bullet indented 4 spaces (NOT 1. 2. 3.). The app puts OR between the bullets.
+  Numbered options, or any words after "(choose one):", turn the OR dividers off.
+  If the options are split by age, put "(choose one):" on each age line, not the parent:
+      1. Adult (choose one):
+          * Drug A
+          * Drug B
+      2. Pediatric (choose one):
+          * Drug A
+          * Drug B
 -->
 
 # <Protocol Name>

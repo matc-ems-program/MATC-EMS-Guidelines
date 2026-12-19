@@ -38,10 +38,10 @@ description: "Treat on history and signs (no rapid test): 100% O2, pre-treatment
 1. **100% O2** by NRB, CPAP, or BVM.
 2. If feasible, draw a pre-treatment blood sample for lactate and cyanide.
 3. **Antidote (choose one):**
-    1. **Hydroxocobalamin** (preferred): reconstitute each 5 g vial in 200 mL LR, NS, or D5W (25 mg/mL); run at 10–15 mL/min.
+    * **Hydroxocobalamin** (preferred): reconstitute each 5 g vial in 200 mL LR, NS, or D5W (25 mg/mL); run at 10–15 mL/min.
         1. Adult: 5 g over 15 min. A second 5 g with medical consultation.
         2. Pediatric: 70 mg/kg (max single dose 5 g).
-    2. **Sodium thiosulfate** (25%): adult 12.5 g IV (50 mL); pediatric 0.5 g/kg IV (2 mL/kg).
+    * **Sodium thiosulfate** (25%): adult 12.5 g IV (50 mL); pediatric 0.5 g/kg IV (2 mL/kg).
 4. Seizures per [Seizures](medical-seizures.md).
 
 ## Patient Safety Considerations

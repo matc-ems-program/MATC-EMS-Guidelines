@@ -39,8 +39,8 @@ description: "Sympathomimetic toxicity: monitor, 12-lead, glucose and temperatur
 5. **Agitation: benzodiazepines preferred**; consider **ketamine for delirium with agitated behavior.** Use the least restraint needed. See [Agitated or Violent Patient](medical-agitated-violent-behavioral.md).
     1. With haloperidol or droperidol, monitor the QT (monitor or 12-lead).
 6. **Antiemetic** (consider prophylactically):
-    1. Adult: ondansetron 4–8 mg slow IV over 2–5 min, 4–8 mg IM, or 8 mg ODT.
-    2. Pediatric: ondansetron 0.15 mg/kg slow IV over 2–5 min.
+    1. Adult: **ondansetron** 4–8 mg slow IV over 2–5 min, 4–8 mg IM, or 8 mg ODT.
+    2. Pediatric: **ondansetron** 0.15 mg/kg slow IV over 2–5 min.
     3. No promethazine with haloperidol or droperidol.
 7. **Cocaine with wide QRS:** sodium bicarbonate as for TCA overdose ([Poisoning Universal](tox-poisoning-overdose-universal.md)).
 8. Vasopressor if needed: epinephrine or norepinephrine over dopamine.

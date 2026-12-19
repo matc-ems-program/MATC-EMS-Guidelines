@@ -40,11 +40,11 @@ description: "Age 2 and older: oxygen to 94–98%, early NIV, albuterol/ipratrop
     1. **Albuterol 5 mg neb** (or 6 puffs MDI), repeat without limit for ongoing distress. 2.5 mg is enough for mild wheezing without distress.
     2. **Ipratropium 0.5 mg neb** with albuterol, up to 3 doses.
     3. Steroid, not critical (choose one):
-        1. Dexamethasone 0.6 mg/kg PO (max 16 mg), preferred
-        2. Prednisone/prednisolone 1 mg/kg PO (max 60 mg)
+        * **Dexamethasone** 0.6 mg/kg PO (max 16 mg), preferred
+        * **Prednisone**/prednisolone 1 mg/kg PO (max 60 mg)
     4. Steroid, critically ill (choose one):
-        1. Dexamethasone 0.6 mg/kg IV/IM (max 16 mg)
-        2. Methylprednisolone 2 mg/kg IV/IM (max 125 mg)
+        * **Dexamethasone** 0.6 mg/kg IV/IM (max 16 mg)
+        * **Methylprednisolone** 2 mg/kg IV/IM (max 125 mg)
     5. Severe bronchospasm or impending failure: **magnesium sulfate 40 mg/kg IV over 10–15 min** (max 2 g; consider 1 g in geriatrics).
     6. Impending failure not improving: **epinephrine 0.01 mg/kg IM** (1 mg/mL), max 0.3 mg.
 5. **Pulmonary edema from heart failure or fluid overload (adults):** oxygenation/CPAP first or at the same time.
