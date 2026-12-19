@@ -35,21 +35,22 @@ description: "IM epinephrine first for anaphylaxis (repeat every 5-15 min), nebu
 4. History: onset, sting/bite, food, new soap/clothing, prior reactions, medications.
 
 ### Treatment and Interventions
-1. **Anaphylaxis: epinephrine 1 mg/mL IM, anterolateral thigh** (vial or auto-injector):
+1. **Anaphylaxis: Epinephrine 1 mg/mL IM, anterolateral thigh** (vial or auto-injector):
     1. **≥ 25 kg: 0.3 mg**
     2. **< 25 kg: 0.15 mg**
     3. Repeat every **5–15 min** if anaphylaxis or hypoperfusion persists.
-2. **Wheezing:** albuterol 2.5–5 mg neb and/or epinephrine 1 mg/mL, 5 mL neb.
-3. **Stridor:** epinephrine 1 mg/mL, 5 mL neb.
-4. **Hypoperfusion:** isotonic fluid **20 mL/kg** IV/IO over 15 min; repeat as needed.
-5. **Cardiovascular collapse** despite repeated IM epi and at least 60 mL/kg fluid: consider **epinephrine drip 0.02–0.2 mcg/kg/min, titrated up to 0.5 mcg/kg/min**. <!-- PREVIOUS (app/protocol): epinephrine drip 0.5 mcg/kg/min. Old REVIEW note: guideline gives a single rate (0.5 mcg/kg/min); old file used a titration range of 0.05-0.5 mcg/kg/min. -->
-6. Consider a steroid: **methylprednisolone** 80–125 mg IV/IM, or dexamethasone 8–16 mg IV/IM/PO (pediatric 0.6 mg/kg, max 16 mg). <!-- PREVIOUS (app/protocol): 6. Consider a steroid: methylprednisolone 80–125 mg IV/IM, or dexamethasone 8–16 mg IV/IM/PO (pediatric 0.5 mg/kg, max 16 mg). -->
-7. **Hives/itching:** diphenhydramine 1 mg/kg (max 50 mg) IM/IV/PO (IV if severe). May add famotidine 0.5 mg/kg IV (max 20 mg), or [cimetidine](med-cimetidine.md) 300 mg (pediatric 5–10 mg/kg, max 300 mg). <!-- PREVIOUS (app/protocol): famotidine only. Old REVIEW note: guideline names cimetidine as an alternative H2 blocker but gives no dose; omitted. -->
-8. Transport promptly. Consider a cardiac monitor for known heart disease or multiple epi doses.
+2. **Wheezing:** Albuterol 2.5–5 mg neb and/or epinephrine 1 mg/mL, 5 mL neb.
+3. **Stridor:** Epinephrine 1 mg/mL, 5 mL neb.
+4. **Hypoperfusion:** Isotonic fluid **20 mL/kg** IV/IO over 15 min; repeat as needed.
+5. **Cardiovascular collapse** despite repeated IM Epinephrine and at least 60 mL/kg fluid:
+   * Consider **Epinephrine drip** 0.02–0.2 mcg/kg/min, titrated up to 0.5 mcg/kg/min. <!-- PREVIOUS (app/protocol): epinephrine drip 0.5 mcg/kg/min. Old REVIEW note: guideline gives a single rate (0.5 mcg/kg/min); old file used a titration range of 0.05-0.5 mcg/kg/min. -->
+7. Consider a steroid: **Methylprednisolone** 80–125 mg IV/IM, or **Dexamethasone** 8–16 mg IV/IM/PO (pediatric 0.6 mg/kg, max 16 mg). <!-- PREVIOUS (app/protocol): 6. Consider a steroid: methylprednisolone 80–125 mg IV/IM, or dexamethasone 8–16 mg IV/IM/PO (pediatric 0.5 mg/kg, max 16 mg). -->
+8. **Hives/itching:** **Diphenhydramine** 1 mg/kg (max 50 mg) IM/IV/PO (IV if severe). May add **Famotidine** 0.5 mg/kg IV (max 20 mg), or **Cimetidine** 300 mg (pediatric 5–10 mg/kg, max 300 mg). <!-- PREVIOUS (app/protocol): famotidine only. Old REVIEW note: guideline names cimetidine as an alternative H2 blocker but gives no dose; omitted. -->
+9. Transport promptly. Consider a cardiac monitor for known heart disease or multiple epi doses.
 
 ## Patient Safety Considerations
 * **Do not delay epinephrine.** Antihistamines and steroids do not treat airway swelling or shock.
-* Match epinephrine **concentration to route** (1 mg/mL for IM).
+* Match Epinephrine **concentration to route** (1 mg/mL for IM).
 * Use weight-based dosing.
 
 ## Notes & Educational Pearls
