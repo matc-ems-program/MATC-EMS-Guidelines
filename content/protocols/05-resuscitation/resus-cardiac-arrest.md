@@ -50,11 +50,25 @@ description: "High-quality, minimally interrupted compressions and prompt defibr
     2. **Lidocaine 1 mg/kg** IV.
     3. **Torsades:** magnesium sulfate 1–2 g diluted in 10 mL IV over 5–20 min (pediatric 25–50 mg/kg over 10–20 min, max 2 g). Not for routine cardiac arrest. <!-- PREVIOUS (app/protocol): 3. **Torsades:** magnesium sulfate 2 g IV over 1–2 min (pediatric 25–50 mg/kg). Not routine otherwise. -->
 8. **Reversible causes:**
-    1. **Hyperkalemia/dialysis:** calcium gluconate 10% 1 g IV over 2–10 min (pediatric 100 mg/kg = 1 mL/kg over 5 min), may repeat, OR calcium chloride 10% 1 g over 2–5 min (pediatric 20 mg/kg = 0.2 mL/kg) <!-- PREVIOUS (app/protocol): gluconate 1 g over 2 min; chloride 1 g over 2 min -->; plus sodium bicarbonate 1 mEq/kg.
-    2. **TCA overdose:** sodium bicarbonate 1 mEq/kg.
-    3. **Hypovolemia:** normal saline 2 L (pediatric 20 mL/kg, up to 3 times).
-    4. **Intubated patient:** check for tension pneumothorax (needle decompress) and a misplaced tube (replace).
-    5. **Hypothermia:** actively rewarm.
+    1. **Hyperkalemia/dialysis:** 
+       1. Calcium (choose one):
+           * **Calcium gluconate** 10% 1 g IV over 2–10 min (pediatric 100 mg/kg = 1 mL/kg over 5 min), may repeat
+           * **Calcium chloride** 10% 1 g over 2–5 min (pediatric 20 mg/kg = 0.2 mL/kg) <!-- PREVIOUS (app/protocol): gluconate 1 g over 2 min; chloride 1 g over 2 min -->
+       2. **Sodium bicarbonate** 1 mEq/kg.
+    3. **TCA overdose:** **Sodium bicarbonate** 1 mEq/kg.
+    4. **Hypovolemia:** Normal saline 2 L (pediatric 20 mL/kg, up to 3 times).
+    5. **Intubated patient:** check for tension pneumothorax (needle decompress) and a misplaced tube (replace).
+    6. **Hypothermia:** actively rewarm.
+    7. Consider H's & T's:
+
+| H's | T's|
+| :--- | :--- |
+| Hypovolemia | Tension Pneumothorax |
+| Hypoxia | Tamponade |
+| Hydrogen Ion (Acidosis) | Toxins |
+| Hypo-/Hyperkalemia | Thrombosis |
+| Hypothermia | |
+
 9. **Pregnancy:** manual left uterine displacement (or 30° left tilt if that fails); compress slightly higher on the sternum; defibrillate normally. Maternal survival is the best chance for the fetus.
 10. ROSC: [Post-ROSC Care](resus-post-rosc.md). Ineffective: consider [Termination](resus-termination.md).
 
