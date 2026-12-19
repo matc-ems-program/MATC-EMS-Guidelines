@@ -37,15 +37,16 @@ description: "Comfort-focused care for hospice and end-of-life patients: involve
     1. Oxygen and a bedside/handheld fan.
     2. CPAP/BiPAP if consistent with care goals.
     3. **Morphine 1–5 mg IV/IM/SQ**, repeat as needed (drug of choice). If unrelieved, follow hospice orders or contact medical direction.
-    4. Anxiety: **lorazepam 1 mg SL** (pediatric 0.1 mg/kg); if unavailable, diazepam or midazolam.
+    <!-- 4. Anxiety: **Lorazepam 1 mg SL** (pediatric 0.1 mg/kg); if unavailable, diazepam or midazolam. -->
 3. **Nausea:** per [Nausea-Vomiting](medical-nausea-vomiting.md).
 4. **Secretions/aspiration:** suction.
-5. **Anxiety or delirium:** quiet environment, reassurance, touch, orientation; then consider:
+5. **Anxiety or delirium:** quiet environment, reassurance, touch, orientation.
+   <!-- ; then consider:
     1. Benzodiazepine (diazepam, lorazepam, midazolam), OR
     2. **Haloperidol** 5 mg PO/IM/IV (pediatric 0.5–1 mg), OR
-    3. **Ziprasidone** 20 mg IM (pediatric ≥ 5 years: 0.2 mg/kg IM)
-6. **Dehydration:** PO fluids if able to swallow; ice chips or swabs; consider normal saline 10–20 mL/kg IV.
-7. **Non-transport:** coordinate with the hospice clinician and the guardian, POA, or proxy.
+    3. **Ziprasidone** 20 mg IM (pediatric ≥ 5 years: 0.2 mg/kg IM) -->
+7. **Dehydration:** PO fluids if able to swallow; ice chips or swabs; consider normal saline 10–20 mL/kg IV.
+8. **Non-transport:** coordinate with the hospice clinician and the guardian, POA, or proxy.
 
 ## Patient Safety Considerations
 * Assess carefully for complaints **unrelated** to the hospice illness.
