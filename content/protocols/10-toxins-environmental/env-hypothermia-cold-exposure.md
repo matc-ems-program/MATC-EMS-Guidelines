@@ -30,7 +30,7 @@ description: "Stop heat loss, handle gently, rewarm with barrier-protected heat,
 ### Assessment
 1. Primary survey; check pulse for **up to 60 seconds**.
 2. **No pulse: check do-not-resuscitate criteria first.** Do not start CPR if any apply:
-    * Obvious fatal injury (decapitation)
+    * Obvious fatal injury (decapitation, hemi-corporectomy, etc.)
     * Frozen (ice in airway)
     * Chest too rigid to compress
     * Rescuer danger/exhaustion
