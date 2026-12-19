@@ -22,7 +22,7 @@ description: "Criteria for stopping futile resuscitation in the field for adult 
 * A DNR or POLST/MOLST found after resuscitation started.
 
 ### Exclusion Criteria
-* Consider continuing for conditions with better outcomes after prolonged resuscitation, such as **hypothermia** (medical direction may still order termination).
+* Consider continuing for conditions with better outcomes after prolonged resuscitation, such as [**Hypothermia**](env-hypothermia-cold-exposure.md) (medical direction may still order termination).
 
 ## Patient Management
 ### Assessment
