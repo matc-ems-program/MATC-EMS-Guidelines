@@ -19,7 +19,7 @@ description: "Normal heart rate, respiratory rate and systolic blood pressure fo
 | Preschool (3–5 yr) | 80–120 | 20–28 | 89–112 | 58-69 |
 | School age (6–11 yr) | 75–118 | 18–25 | 97–115 | 66-79 |
 | Adolescent (12–15 yr) | 60–100 | 12–20 | 110–131 | 73-84 |
-| Adult | 60–100 | 12–20 | 90–140 | < 65 |
+| Adult | 60–100 | 12–20 | 90–140 | 70-100 |
 
 HR in beats/min, RR in breaths/min, SBP in mmHg.
 
