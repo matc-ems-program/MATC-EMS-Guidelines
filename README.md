@@ -10,7 +10,9 @@ MATC-EMS-Guidelines/
   build.py              the build script (Python 3.8+, standard library only)
   app-template.html     the app's look and behaviour (edit to restyle)
   content/
-    protocols/*.md      one file per protocol
+    protocols/          one file per protocol, in chapter folders
+      02-universal-care/ … 10-toxins-environmental/
+      _PROTOCOL_INDEX.md, _TEMPLATE_PROTOCOL_SLUG.md   (skipped by the build)
     medications/*.md    one file per medication
     reference/*.md      one file per reference document
     images/             pictures used on pages (.jpg, .png, .webp, .gif, .svg)
@@ -20,7 +22,8 @@ MATC-EMS-Guidelines/
     build-report.txt    broken links and missing fields from the last build
 ```
 
-Sub-folders under `content/` are only for your convenience. A file is treated as a
+Sub-folders under `content/` are only for your convenience: links work by slug, whatever the folder.
+Files whose names start with `_` (index, template, notes) are skipped by the build. A file is treated as a
 medication when its frontmatter has `medication:`, and as a protocol otherwise.
 <!--
 ## Building
@@ -53,7 +56,18 @@ description: "One sentence, shown in search."
 * Each `## Heading` becomes a card with a jump button. "Patient Safety Considerations" is tinted amber and
   "Notes & Educational Pearls" blue (match those headings exactly to keep the colours).
 * A **bolded** medication name, such as `**Dexamethasone 0.6 mg/kg PO**`, becomes a link to that
-  medication, and the protocol gets that medication in its "Meds" bar.
+  medication, and the protocol gets that medication in its "Meds" bar. The bold must **start** with the
+  medication name: `**No IV access:** **Glucagon IM/IN**` links; `**No IV access: glucagon**` does not.
+* **Lists:** type `1.` `2.` `3.` (or `*`) and indent sub-steps 4 spaces; the app letters them a. b. c. and
+  i. ii. iii. on its own. Never type the letters yourself.
+* **Choose one:** end a step with `(choose one):` and type the options under it as `*` bullets (not numbers).
+  The app puts OR between them. If the options are split by age, put `(choose one):` on each age line.
+* **Tables** can't sit inside a list. Put a table after the last sub-step, at the left margin, with a blank
+  line above and below; the numbering after it continues correctly.
+* **Hidden notes:** `<!-- like this -->` never shows in the app. Keep the two plain hyphens on both ends,
+  and don't indent a comment line 4+ spaces (GitHub then shows it as code). Comments in the frontmatter
+  are not hidden.
+* See `content/protocols/_TEMPLATE_PROTOCOL_SLUG.md` for a worked example of every pattern.
 
 **Medications**
 
