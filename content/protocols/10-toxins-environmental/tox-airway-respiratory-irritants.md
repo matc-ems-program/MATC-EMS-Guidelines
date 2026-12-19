@@ -49,10 +49,12 @@ See also [Riot Control Agents](tox-riot-control-agents.md) and [AChEI Exposure](
 2. **Humidified O2** to SpO2 94–98%; support ventilation as needed.
 3. **Airway burns, stridor, or edema: intubate early. Avoid SGAs.** Cricothyrotomy may rarely be needed. See [Airway Management](resp-airway-management.md).
 4. Severe distress or impending failure: CPAP, BiPAP, or HFNC. BVM for hypoventilation, failure, or arrest.
-5. **Bronchospasm:** albuterol 5 mg neb (or 6 puffs MDI), repeat without limit; 2.5 mg for mild wheezing. **Ipratropium 0.5 mg** neb with albuterol, up to 3 doses.
-6. IV; draw pre-treatment samples (glucose, lactate, cyanide). Fluid 20 mL/kg for hypoperfusion.
-7. **Significant pain:** morphine 0.1 mg/kg IV/IO or fentanyl 1 mcg/kg IV/IO.
-8. Severe irritation (especially hydrogen sulfide) with altered mental status not improving after removal: consider a tertiary care hospital; hyperbaric-capable if CO is involved.
+5. **Bronchospasm:**
+   * **Ipratropium 0.5 mg** neb with **Albuterol 2.5 mg** (DuoNeb), up to 3 doses.
+   * **Albuterol** 5 mg neb (or 6 puffs MDI), repeat without limit; 2.5 mg for mild wheezing.   
+7. IV; draw pre-treatment samples (glucose, lactate, cyanide). Fluid 20 mL/kg for hypoperfusion.
+8. **Significant pain:** morphine 0.1 mg/kg IV/IO or fentanyl 1 mcg/kg IV/IO.
+9. Severe irritation (especially hydrogen sulfide) with altered mental status not improving after removal: consider a tertiary care hospital; hyperbaric-capable if CO is involved.
 
 ## Patient Safety Considerations
 * Patients exposed to high-solubility agents usually self-extricate because of the warning properties.
