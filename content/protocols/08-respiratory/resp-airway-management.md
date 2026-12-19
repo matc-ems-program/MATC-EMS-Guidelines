@@ -43,7 +43,7 @@ description: "Least-invasive airway first: positioning, suction, OPA/NPA, two-pe
 6. **Endotracheal intubation:** adult female 7.5, male 8.0; cuffed tubes in pediatrics. Use bougie and/or video laryngoscopy.
 7. **RSI** (two experienced providers):
     1. Pre-oxygenate ≥ 2 minutes; resuscitate hypotension and hypoxia first.
-    2. Pretreatment: **fentanyl** 1 mcg/kg 2–3 minutes before induction. Pediatrics: consider atropine.
+    2. Pretreatment: **Fentanyl** 1 mcg/kg 2–3 minutes before induction. Pediatrics: consider atropine.
     3. Induction agent (choose one):
         * **Etomidate** 0.3 mg/kg IV/IO (max 20 mg) <!-- PREVIOUS (app/protocol): 1. Etomidate 0.2–0.3 mg/kg IV/IO -->
         * **Ketamine** 1–2 mg/kg IV/IO
@@ -56,7 +56,7 @@ description: "Least-invasive airway first: positioning, suction, OPA/NPA, two-pe
 8. **Post-intubation:**
     1. Confirm with **waveform capnography**; inflate cuff to 20 cmH2O; secure tube and document depth.
     2. Sedation (choose one):
-        * **Fentanyl** 1–2 mcg/kg plus midazolam 0.02 mg/kg IV/IO
+        * **Fentanyl** 1–2 mcg/kg plus **Midazolam** 0.02 mg/kg IV/IO
         * **Ketamine** 0.5–1 mg/kg IV/IO
     3. **Rocuronium** 1 mg/kg only if paralysis is still needed after sedation.
     4. Gastric decompression.
