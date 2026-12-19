@@ -58,7 +58,7 @@ Any one abnormal finding is a positive stroke screen.
 ### Treatment and Interventions
 1. Determine last known well time.
 2. Oxygen to SpO2 94–98%.
-3. Blood glucose; treat only if < 70 mg/dL. <!-- PREVIOUS (app/protocol): treat only if < 60 mg/dL (AHA stroke threshold) -->
+3. Blood glucose; treat only if < 60 mg/dL. <!-- PREVIOUS (app/protocol): treat only if < 60 mg/dL (AHA stroke threshold) -->
 4. Seizure: treat per [Seizures](medical-seizures.md).
 5. Cardiac monitor; 12-lead EKG if possible.
 6. **Early hospital notification** per the local stroke plan, including any suspected LVO.
