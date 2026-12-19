@@ -18,7 +18,17 @@ description: "DUMBELS toxidrome: PPE and decontamination, immediate and repeated
 
 ## Patient Presentation
 ### Inclusion Criteria
-* Any age with the **DUMBELS** toxidrome: **D**iarrhea, **U**rination, **M**iosis/muscle weakness, **B**ronchospasm/bronchorrhea/bradycardia (the killer Bs), **E**mesis, **L**acrimation, **S**alivation/sweating.
+* Any age with either cholinergic (DUMBELS / SLUDGEM) toxidrome:
+
+|  | DUMBELS |  | SLUDGEM |
+| :---: | :--- | :---: | :--- |
+| D | Diarrhea | **S** | Salivation |
+| U | Urination | **L** | Lacrimation |
+| M | Miosis / muscle weakness | **U** | Urination |
+| B | Bronchospasm, bronchorrhea, bradycardia (the killer Bs) | **D** | Defecation |
+| E | Emesis | **G** | GI upset (cramping) |
+| L | Lacrimation | **E** | Emesis |
+| S | Salivation / sweating | **M** | Miosis / muscle twitching |
 
 ### Exclusion Criteria
 * None noted.
