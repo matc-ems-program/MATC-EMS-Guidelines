@@ -34,11 +34,11 @@ description: "Find the cause and check glucose, then antiemetics (isopropyl alco
 
 | Medication | Adult | Pediatric |
 | :--- | :--- | :--- |
-| Ondansetron (no prolonged QT) | 4 mg IV/PO/SL, or 4–8 mg ODT | 6 mo–14 yr: 0.15 mg/kg IV/PO (max 4 mg); ODT 2 mg (1–5 yr), 4 mg (≥ 6 yr) |
-| Metoclopramide | 10 mg IV/IM | Not routinely recommended prehospital | <!-- PREVIOUS (app/protocol): | Metoclopramide | 10 mg IV/IM | > 2 yr and > 12 kg: 0.1 mg/kg IV/IM (max 10 mg); may repeat once in 20–30 min | -->
-| Prochlorperazine | 5 mg IV/IM | > 2 yr and > 12 kg: 0.1 mg/kg slow IV or deep IM (max 10 mg) |
-| Droperidol (no prolonged QT) | 1.25 mg IV/IM | Not listed |
-| Diphenhydramine | 12.5–25 mg IV/IM/PO | > 2 yr and > 12 kg: 0.1 mg/kg IV (max 25 mg) |
+| **Ondansetron** (no prolonged QT) | 4 mg IV/PO/SL, or 4–8 mg ODT | 6 mo–14 yr: 0.15 mg/kg IV/PO (max 4 mg); ODT 2 mg (1–5 yr), 4 mg (≥ 6 yr) |
+| **Metoclopramide** | 10 mg IV/IM | Not routinely recommended prehospital | <!-- PREVIOUS (app/protocol): | Metoclopramide | 10 mg IV/IM | > 2 yr and > 12 kg: 0.1 mg/kg IV/IM (max 10 mg); may repeat once in 20–30 min | -->
+| **Prochlorperazine** | 5 mg IV/IM | > 2 yr and > 12 kg: 0.1 mg/kg slow IV or deep IM (max 10 mg) |
+| **Droperidol** (no prolonged QT) | 1.25 mg IV/IM | Not listed |
+| **Diphenhydramine** | 12.5–25 mg IV/IM/PO | > 2 yr and > 12 kg: 0.1 mg/kg IV (max 25 mg) |
 
 3. **First-trimester pregnancy:** metoclopramide 5–10 mg IV with diphenhydramine 25 mg IV is recommended over ondansetron.
 
