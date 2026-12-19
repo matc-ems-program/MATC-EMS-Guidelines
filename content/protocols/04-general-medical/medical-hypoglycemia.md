@@ -34,10 +34,10 @@ description: "Glucose under 70 mg/dL with symptoms: oral glucose if airway intac
 1. AMS or stroke: also treat per [Altered Mental Status](medical-altered-mental-status.md) or [Stroke/TIA](cv-stroke-tia.md).
 2. **Glucose < 70 mg/dL:** <!-- PREVIOUS (app/protocol): Glucose ≤ 60 mg/dL -->
     1. **Awake with intact airway: oral glucose** (tabs, gel, icing). Adult 15–24 g (1 tube); pediatric 0.5–1 g/kg or 15 g. May repeat in 10–15 min if still < 70 mg/dL. <!-- PREVIOUS (app/protocol): 1. **Awake with intact airway: oral glucose** (tabs, gel, icing). Adult 25 g; pediatric 0.5–1 g/kg. -->
-    2. **Unconscious or can't protect airway: IV dextrose** in small increments until mental status improves or the max is reached (**D10 preferred**):
+    2. **Unconscious or can't protect airway: IV** **Dextrose** in small increments until mental status improves or the max is reached (**D10 preferred**):
         1. Adult max 25 g: 250 mL D10, 100 mL D25, or 50 mL D50.
         2. Pediatric max 0.5–1 g/kg: 5–10 mL/kg D10 (newborn 2 mL/kg), or 2–4 mL/kg D25 if > 8 years.
-    3. **No IV access: glucagon IM/IN.**
+    3. **No IV access:** **Glucagon IM/IN**
         1. Adult: 1 mg IM/IN (or 3 mg prefilled dry powder IN, or prefilled IM autoinjector).
         2. Pediatric ≥ 20 kg or ≥ 5 years: 1 mg IM/IN (or 4 mg prefilled IN if > 4 years, or autoinjector).
         3. Pediatric < 20 kg or < 5 years: 0.5 mg IM/IN.
