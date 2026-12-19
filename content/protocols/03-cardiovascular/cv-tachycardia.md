@@ -39,24 +39,24 @@ description: "Synchronized cardioversion for unstable tachycardia; for stable pa
         3. **Diltiazem** 0.25 mg/kg slow IV over 2 min; after 15 min may give 0.35 mg/kg. Age > 65: max 10 mg first dose, 20 mg second.
         4. **Metoprolol** 5 mg IV over 1–2 min, every 5 min, max 3 doses (only if SBP > 120).
         5. **Verapamil** 2.5–5 mg IV over 2 min; may repeat 5–10 mg after 15–30 min.
-    2. **Irregular narrow (A-Fib, flutter, MAT):** diltiazem or metoprolol as above.
+    2. **Irregular narrow (A-Fib, flutter, MAT):** Diltiazem or Metoprolol as above.
     3. **Regular wide:**
         1. **Amiodarone** 150 mg IV over 10 min; may repeat once.
         2. **Procainamide** 20–50 mg/min until suppressed, hypotension, QRS widens > 50%, or 17 mg/kg given; maintenance 1–4 mg/min. Avoid with long QT or CHF.
         3. **Lidocaine** 1–1.5 mg/kg IV; repeat every 5 min to 3 mg/kg.
         4. **Adenosine** 6 mg, then 12 mg, if regular monomorphic.
     4. **Irregular wide (pre-excited A-Fib, A-Fib with aberrancy, polymorphic VT):**
-        1. **Procainamide** as above (give before amiodarone in WPW).
-        2. Torsades: **magnesium** 1–2 g IV over 10 min.
+        1. **Procainamide** as above (give before Amiodarone in WPW).
+        2. Torsades: **Magnesium** 1–2 g IV over 10 min.
         3. **Amiodarone** 150 mg IV over 10 min; may repeat once.
 3. **Pediatric:**
-    1. **Stable SVT:** vagal maneuvers; **adenosine** 0.1 mg/kg (max 6 mg), then 0.2 mg/kg (max 12 mg).
-    2. **Unstable SVT:** synchronized cardioversion 0.5–1 J/kg, then 2 J/kg.
-    3. **Stable regular wide:** adenosine 0.1 mg/kg (max 6 mg) if SVT with aberrancy; otherwise **amiodarone** 5 mg/kg (max 150 mg) over 10 min.
-    4. **Unstable regular wide:** synchronized cardioversion 0.5–1 J/kg.
+    1. **Stable SVT:** Vagal maneuvers; **Adenosine** 0.1 mg/kg (max 6 mg), then 0.2 mg/kg (max 12 mg).
+    2. **Unstable SVT:** Synchronized cardioversion 0.5–1 J/kg, then 2 J/kg.
+    3. **Stable regular wide:** **Adenosine** 0.1 mg/kg (max 6 mg) if SVT with aberrancy; otherwise **Amiodarone** 5 mg/kg (max 150 mg) over 10 min.
+    4. **Unstable regular wide:** Synchronized cardioversion 0.5–1 J/kg.
 
 ## Patient Safety Considerations
-* **Irregular wide = assume pre-excited A-Fib (WPW).** No adenosine, calcium channel blockers, digoxin, or beta-blockers: they can cause VF. Use procainamide or amiodarone.
+* **Irregular wide = assume pre-excited A-Fib (WPW).** No adenosine, calcium channel blockers, digoxin, or beta-blockers: they can cause VF. Use Procainamide or Amiodarone.
 * Beta-blocker plus calcium channel blocker increases the risk of hypotension and bradycardia.
 * Sedate and give analgesia for cardioversion.
 
@@ -64,7 +64,7 @@ description: "Synchronized cardioversion for unstable tachycardia; for stable pa
 ### Key Considerations
 * A-Fib rarely needs field cardioversion; unknown onset raises stroke risk.
 * Metoprolol can worsen CHF, COPD, or asthma and cause hypotension and bradycardia.
-* Amiodarone or procainamide can rate-control patients who can't tolerate diltiazem or metoprolol (e.g., CHF), but use caution without anticoagulation since amiodarone can convert the rhythm.
+* Amiodarone or Procainamide can rate-control patients who can't tolerate Diltiazem or Metoprolol (e.g., CHF), but use caution without anticoagulation since Amiodarone can convert the rhythm.
 * Biphasic cardioversion of A-Fib: escalate 70, 120, 150, 170 J (monophasic 100, 200, 300, 360 J) or start at the highest energy.
 * Pediatrics: adenosine is preferred for SVT. Verapamil may be used in older children but not routinely in infants.
 
