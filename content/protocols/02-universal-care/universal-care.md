@@ -44,9 +44,10 @@ description: "Scene safety, PPE, primary survey (ABCDE), vital signs, OPQRST/SAM
 ### Treatment and Interventions
 1. Oxygen to SpO2 **94–98%**, using a delivery method that also treats hypoventilation (e.g., NIPPV).
 2. Monitoring as indicated: SpO2, cardiac, capnography, CO assessment.
-3. Vascular access if indicated or at risk of deterioration. Conscious IO patient: consider **lidocaine 0.5 mg/kg slow IO, max 40 mg**, for infusion pain. <!-- REVIEW: guideline lists lidocaine concentration as "0.1 mg/mL", which is not a standard lidocaine concentration; omitted pending confirmation. -->
-4. Monitor pain and agitation-sedation scales when appropriate.
-5. Reassess.
+3. Vascular access if indicated or at risk of deterioration.
+   * **Conscious IO patient:** Consider **Lidocaine 0.5 mg/kg slow IO, max 40 mg**, for infusion pain. <!-- REVIEW: guideline lists lidocaine concentration as "0.1 mg/mL", which is not a standard lidocaine concentration; omitted pending confirmation. -->
+5. Monitor pain and agitation-sedation scales when appropriate.
+6. Reassess.
 
 ### Transfer of Care
 1. Provide the completed record at transfer; if not possible, a verbal report plus abbreviated written report (does not replace the full record).
