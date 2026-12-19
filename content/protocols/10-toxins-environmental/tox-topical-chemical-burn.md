@@ -49,7 +49,7 @@ description: "PPE, brush off dry chemicals, flush wet chemicals with copious wat
         4. 10 mL calcium chloride 10% (if no gluconate)
     4. Apply generously; leave at least 20 minutes, reassess, repeat as needed. Fingers: fill a glove with gel and put the hand in it.
     5. Add IV analgesics to the gel.
-    6. **Ingestion or large skin exposure: consider calcium gluconate 1–2 g IV (10%)** for hypocalcemia (spasms, seizures, hypotension, ventricular dysrhythmias, long QT).
+    6. **Ingestion or large skin exposure:** consider **Calcium gluconate 1–2 g IV (10%)** for hypocalcemia (spasms, seizures, hypotension, ventricular dysrhythmias, long QT).
 
 ## Patient Safety Considerations
 * Decontaminate to protect the patient, yourself, and others.

@@ -33,7 +33,7 @@ description: "Airway and BVM before naloxone; titrate naloxone 0.4–2 mg IV/IM 
 
 ### Treatment and Interventions
 1. **Airway, O2, and BVM ventilation come first**, before naloxone.
-2. **Respiratory depression: naloxone**, titrated until breathing is adequate:
+2. **Respiratory depression:** **Naloxone**, titrated until breathing is adequate:
     1. Adult: 0.4–2 mg IV/IM; up to 4 mg IN; 5 mg ETT.
     2. Pediatric: 0.1 mg/kg IV/IM/IN/ETT; max 2 mg IV/IM/ETT, 4 mg IN.
     3. IV is most predictable and easiest to titrate. IN avoids needlesticks; split the dose between nostrils, max 1 mL per nostril.

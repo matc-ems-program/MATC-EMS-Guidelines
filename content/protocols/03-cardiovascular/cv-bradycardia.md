@@ -42,7 +42,7 @@ description: "Symptomatic bradycardia: oxygenation, glucose, and reversible caus
 2. **Pediatric** (treat only if symptomatic: pale/cyanotic, diaphoretic, AMS, hypoxic):
     1. Infants and newborns: **start compressions for HR < 60 with poor perfusion**. Ventilate with minimal interruptions, 15:2 (30:2 with one rescuer).
     2. Oxygen to SpO2 94–98%; IV access; blood glucose.
-    3. **Push-dose epinephrine** 0.001 mg/kg (1 mcg/kg = 0.1 mL/kg of 10 mcg/mL), max 10 mcg per dose, every 3–5 min.
+    3. **Epinephrine, push-dose** 0.001 mg/kg (1 mcg/kg = 0.1 mL/kg of 10 mcg/mL), max 10 mcg per dose, every 3–5 min.
     4. **Atropine** 0.02 mg/kg IV (min 0.1 mg; max single 0.5 mg child, 1 mg adolescent; may repeat once; max total 1 mg child, 3 mg adolescent) for increased vagal tone or cholinergic toxicity. <!-- PREVIOUS (app/protocol): 4. **Atropine** 0.02 mg/kg IV (min 0.1 mg, max initial 0.5 mg, max total 3 mg) for increased vagal tone or cholinergic toxicity. -->
     5. Transcutaneous pacing, with sedation or pain control.
 

@@ -33,7 +33,7 @@ description: "Bradycardia, heart block, hypotension, and hyperglycemia: charcoal
 
 ### Treatment and Interventions
 1. **Activated charcoal 1 g/kg PO** (without sorbitol) only within 1 hour and only if the airway is protected or mental status isn't at risk.
-2. **Symptomatic bradycardia: atropine.**
+2. **Symptomatic bradycardia:** **Atropine**.
     1. Adult: 1 mg IV every 3–5 min, max 3 mg. <!-- PREVIOUS (app/protocol): 1. Adult: 1 mg IV every 5 min, max 3 mg. -->
     2. Pediatric: 0.02 mg/kg (max 0.5 mg) every 3–5 min, max total 1 mg. <!-- PREVIOUS (app/protocol): 2. Pediatric: 0.02 mg/kg (max 0.5 mg) every 5 min, max total 1 mg. -->
 3. **Calcium** (choose one):

@@ -33,7 +33,7 @@ description: "For suspected croup: oxygen, nebulized epinephrine or racemic epin
 2. Oxygen to SpO2 94–98% (nasal cannula, then mask, then NRB). Suction secretions if heavy.
 3. **Stridor at rest with distress:** inhaled medication for every such child:
     1. **Epinephrine 5 mg (5 mL of 1 mg/mL) nebulized**, OR
-    2. **Racemic epinephrine 0.5 mL of 2.25%** in 2.5 mL NS.
+    2. **Epinephrine, racemic** 0.5 mL of 2.25% in 2.5 mL NS.
     3. May repeat every 20 min as needed; no limit on repeat doses for ongoing distress.
 4. **Dexamethasone 0.6 mg/kg PO, IV, or IM (max 16 mg)** for all suspected croup.
 5. **Severe distress:** CPAP. Consider heliox if not responding to more than 2 epinephrine doses.

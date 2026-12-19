@@ -33,7 +33,7 @@ description: "Airway and oxygenation, IM/IN midazolam first when there is no IV,
 1. **Airway:** chin lift, jaw thrust, positioning, suction; then OPA (if no gag) or NPA. BVM if oxygenation or ventilation is inadequate.
 2. SpO2 and/or capnography; O2 to 94–98%.
 3. **Benzodiazepine** (IN/IM preferred over starting an IV; an IV isn't required to treat seizures):
-    1. **No IV/IO: midazolam 0.2 mg/kg IM (preferred) or IN, max 10 mg.**
+    1. **No IV/IO:** **Midazolam 0.2 mg/kg IM (preferred) or IN, max 10 mg.**
     2. IV/IO in place (choose one):
         * **Diazepam** 0.2 mg/kg slow IV/IO, max 10 mg per dose (max rate 5 mg/min; max total 30 mg) <!-- PREVIOUS (app/protocol): 1. Diazepam 0.2 mg/kg, max 10 mg -->
         * **Lorazepam** 0.1 mg/kg, max 4 mg

@@ -32,7 +32,7 @@ description: "For children under 2 with viral bronchiolitis: suction, oxygen to 
 1. SpO2 and EtCO2 monitoring.
 2. **Suction** nose and/or mouth (bulb or catheter), especially with heavy secretions.
 3. **Oxygen to SpO2 94–98%** (nasal cannula, then mask, then NRB).
-4. **Severe distress not improved by suction and oxygen: nebulized epinephrine 5 mg (5 mL of 1 mg/mL).** Reassess immediately; if no improvement, escalate airway management per [Airway Management](resp-airway-management.md).
+4. **Severe distress not improved by suction and oxygen:** **Epinephrine 5 mg nebulized (5 mL of 1 mg/mL).** Reassess immediately; if no improvement, escalate airway management per [Airway Management](resp-airway-management.md).
 5. Airway escalation: least invasive first. **SGA or intubation only if BVM fails.**
 6. IV only for dehydration or IV medications.
 7. EKG only if no improvement after treating the distress.

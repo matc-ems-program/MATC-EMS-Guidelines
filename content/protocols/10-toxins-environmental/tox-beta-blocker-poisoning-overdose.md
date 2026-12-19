@@ -34,17 +34,17 @@ description: "Bradycardia, hypotension, and hypoglycemia (especially in children
 
 ### Treatment and Interventions
 1. **Activated charcoal 1 g/kg PO** (without sorbitol) only within 1 hour of ingestion and only if the airway is protected or mental status isn't at risk.
-2. **Symptomatic bradycardia: atropine.**
+2. **Symptomatic bradycardia:** **Atropine**.
     1. Adult: 1 mg IV every 3–5 min, max 3 mg. <!-- PREVIOUS (app/protocol): 1. Adult: 1 mg IV every 5 min, max 3 mg. -->
     2. Pediatric: 0.02 mg/kg (max 0.5 mg) every 3–5 min, max total 1 mg. <!-- PREVIOUS (app/protocol): 2. Pediatric: 0.02 mg/kg (max 0.5 mg) every 5 min, max total 1 mg. -->
 3. Hypotension with bradycardia: fluid 20 mL/kg.
-4. **Hypotension or bradycardia: glucagon.**
+4. **Hypotension or bradycardia:** **Glucagon**.
     1. Adult: 5 mg IV; may repeat in 5–10 min (total 10 mg).
     2. Pediatric 25–40 kg: 1 mg IV every 5 min as needed.
     3. Pediatric < 25 kg: 0.5 mg IV every 5 min as needed.
 5. Still hypotensive after 1–2 L: vasopressors per [Shock](medical-shock.md).
 6. Refractory: transcutaneous pacing.
-7. **QRS ≥ 100 ms: sodium bicarbonate 1–2 mEq/kg IV**, repeat to narrow QRS.
+7. **QRS ≥ 100 ms:** **Sodium bicarbonate 1–2 mEq/kg IV**, repeat to narrow QRS.
 8. Seizures per [Seizures](medical-seizures.md).
 
 ## Patient Safety Considerations

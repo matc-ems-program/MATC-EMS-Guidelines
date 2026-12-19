@@ -56,7 +56,7 @@ description: "Scene safety and decontamination, toxidrome recognition, monitor/g
     5. **Dystonia/extrapyramidal symptoms, mild allergic reaction:** [diphenhydramine](med-diphenhydramine.md) 25–50 mg IV/IM adult; 1–1.25 mg/kg IV/IO/IM pediatric (max 25 mg).
     6. **MAOI** (symptomatic): midazolam for temperature control.
     7. **SSRI:** early airway; ACLS for dysrhythmias; aggressive cooling; fluids then pressors; midazolam for agitation; seizures per [Seizures](medical-seizures.md).
-    8. **TCA / sodium channel blocker:** early airway; **QRS ≥ 100 ms: sodium bicarbonate 1–2 mEq/kg IV**, repeat to narrow QRS and raise BP; fluids then pressors; midazolam for agitation; seizures per [Seizures](medical-seizures.md).
+    8. **TCA / sodium channel blocker:** early airway; **QRS ≥ 100 ms:** **Sodium bicarbonate 1–2 mEq/kg IV**, repeat to narrow QRS and raise BP; fluids then pressors; midazolam for agitation; seizures per [Seizures](medical-seizures.md).
     9. **Unknown oral ingestion:** no oral agents if mental status may decline quickly or for petroleum products.
 5. **Midazolam (agitation/temperature control):** 0.1 mg/kg slow IV in 2 mg increments over 1–2 min each.
     1. Adult: max single dose 5 mg; halve for age 69 or older.
