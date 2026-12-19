@@ -41,13 +41,14 @@ description: "Recognize medical shock and its type, give rapid isotonic boluses 
     1. **Adult:** goal **MAP 65** [MAP = (2 × diastolic + systolic) / 3]. Up to **30 mL/kg** in boluses (e.g., 500 mL) unless MAP goal reached or pulmonary edema develops.
     2. **Pediatric:** goal SBP ≥ 5th percentile, strong distal pulses, warm skin, cap refill < 2 sec, improving mental status. **20 mL/kg** boluses (10 mL/kg for cardiogenic) up to 60 mL/kg or 1 L.
     3. Hemorrhagic shock: PRBCs or whole blood if available.
-5. **Adrenal insufficiency, chronic steroids, or fluid-refractory shock needing pressors:**
-    1. **Hydrocortisone 2 mg/kg IV/IM (max 100 mg), preferred**, OR
-    2. **Methylprednisolone** 2 mg/kg IV (max 125 mg), OR
-    3. **Dexamethasone** 0.6 mg/kg IV/IM (max 16 mg).
-6. **Vasopressors** for fluid-refractory shock, titrated to targets:
+5. **Adrenal insufficiency, chronic steroids, or fluid-refractory shock needing pressors: (choose one)**
+    1. **Hydrocortisone 2 mg/kg IV/IM (max 100 mg), preferred**
+    2. **Methylprednisolone** 2 mg/kg IV (max 125 mg)
+    3. **Dexamethasone** 0.6 mg/kg IV/IM (max 16 mg)
+6. **Vasopressors** for fluid-refractory shock, titrated to targets: (choose one)
     1. **Norepinephrine 0.05–0.5 mcg/kg/min** (preferred for septic and neurogenic shock).
-    2. **Epinephrine 0.02–0.2 mcg/kg/min** <!-- PREVIOUS (app/protocol): Epinephrine 0.05–0.3 mcg/kg/min -->, or push-dose epinephrine (10 mcg/mL): **0.001 mg/kg (1 mcg/kg = 0.1 mL/kg), max 10 mcg** per dose, every 3–5 min. <!-- COMMENTED OUT (Batch A, removed from 2026 WI scope): 3. Dopamine 2–20 mcg/kg/min only if norepinephrine or epinephrine is unavailable. -->
+    2. **Epinephrine 0.02–0.2 mcg/kg/min** <!-- PREVIOUS (app/protocol): Epinephrine 0.05–0.3 mcg/kg/min -->
+    3. Push-Dose **Epinephrine** (10 mcg/mL): **0.001 mg/kg (1 mcg/kg = 0.1 mL/kg), max 10 mcg** per dose, every 3–5 min. <!-- COMMENTED OUT (Batch A, removed from 2026 WI scope): 3. Dopamine 2–20 mcg/kg/min only if norepinephrine or epinephrine is unavailable. -->
 7. Anaphylactic shock: per [Anaphylaxis](medical-anaphylaxis-allergic-reaction.md).
 8. **Notify the hospital early.**
 9. Septic shock: consider empiric antibiotics if transport is prolonged, cultures can be drawn first, and/or antibiotic choice is coordinated with hospitals.
