@@ -14,6 +14,7 @@ description: Antifibrinolytic lysine analog administered within 3 hours of injur
 * **Class:** Antifibrinolytic agent
 * **Indications:** Trauma-associated hemorrhagic shock or severe postpartum hemorrhage within 3 hours of injury/onset
 * **Dosing:**
-* **Adult:** 1 g IV/IO in 100 mL NS over 10 minutes (within 3 hours of injury/bleeding onset)
+* **Adult:** 1 g IV/IO in 100 mL NS over 10 minutes (within 3 hours of injury/bleeding onset), followed by a second 1 g infusion over 8 hours
+* **Pediatric:** 15 mg/kg IV/IO (max 1 g) over 10 minutes <!-- PREVIOUS (app/protocol): * **Adult:** 1 g IV/IO in 100 mL NS over 10 minutes (within 3 hours of injury/bleeding onset) -->
 * **Contraindications:** > 3 hours post-injury/onset, active intravascular clotting, subarachnoid hemorrhage, hypersensitivity
 * **Protocols:** See: trauma-general, See: trauma-extremity-hemorrhage, See: obgyn-childbirth

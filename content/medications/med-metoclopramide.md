@@ -15,6 +15,6 @@ description: Prokinetic dopamine-2 receptor antagonist used for the treatment of
 * **Indications:** Nausea and vomiting
 * **Dosing:**
 * **Adult:** 10 mg IV/IM
-* **Pediatric:** 0.1–0.2 mg/kg IV/IM (max 10 mg)
+* **Pediatric:** Not routinely recommended prehospital <!-- PREVIOUS (app/protocol): * **Pediatric:** 0.1–0.2 mg/kg IV/IM (max 10 mg) -->
 * **Contraindications:** GI obstruction/perforation/hemorrhage, pheochromocytoma, seizure disorder, concurrent neuroleptics (extrapyramidal risk)
 * **Protocols:** See: medical-nausea-vomiting
