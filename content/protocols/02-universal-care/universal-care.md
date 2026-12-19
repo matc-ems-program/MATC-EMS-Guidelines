@@ -30,7 +30,7 @@ description: "Scene safety, PPE, primary survey (ABCDE), vital signs, OPQRST/SAM
     1. **Airway:** head tilt/chin lift, jaw thrust, suction, adjuncts (OPA, NPA, SGA, ETT) per [Airway Management](resp-airway-management.md). Laryngectomy/trach: clear the stoma, keep prescribed O2 flowing, reposition head/neck.
     2. **Breathing:** rate, breath sounds, work of breathing, SpO2; O2 to **94–98%**. Apnea: go to Airway Management.
     3. **Circulation:** control major bleeding; check pulse (none: go to the Resuscitation section); carotid/radial quality, skin, cap refill.
-    4. **Disability:** AVPU, gross motor/sensory. **Glucose** for AMS or suspected stroke; < 70 mg/dL per [Hypoglycemia](medical-hypoglycemia.md). Stroke per [Stroke/TIA](cv-stroke-tia.md).
+    4. **Disability:** AVPU, gross motor/sensory. **Glucose** for AMS or suspected stroke; < 60 mg/dL per [Hypoglycemia](medical-hypoglycemia.md). Stroke per [Stroke/TIA](cv-stroke-tia.md).
     5. **Expose** as needed; respect modesty and keep warm.
 5. Decide urgency of transport.
 6. **Secondary survey** (never delays transport of critical patients): head, neck (JVD, trachea, spine), chest, abdomen/back/pelvis, extremities, neuro, medical devices (pacemaker, LVAD, insulin pump, fistula).
