@@ -29,9 +29,17 @@ description: "Stop heat loss, handle gently, rewarm with barrier-protected heat,
 ## Patient Management
 ### Assessment
 1. Primary survey; check pulse for **up to 60 seconds**.
-2. History: duration of exposure, ambient temp, associated injury/illness, pre-EMS treatment.
-3. Core temp if reliable (esophageal if airway secured > rectal in a warm ambulance > epitympanic). Weigh against clinical findings.
-4. Blood glucose if mental status is altered.
+2. **No pulse: check do-not-resuscitate criteria first.** Do not start CPR if any apply:
+    * Obvious fatal injury (decapitation)
+    * Frozen (ice in airway)
+    * Chest too rigid to compress
+    * Rescuer danger/exhaustion
+    * Avalanche burial ≥ 35 min with airway packed with snow/ice
+    * Arrest clearly preceded the cold exposure with prolonged downtime
+3. **None apply: not dead until warm.** Start CPR (see Notes) and treat as severe.
+4. History: duration of exposure, ambient temp, associated injury/illness, pre-EMS treatment.
+5. Core temp if reliable (esophageal if airway secured > rectal in a warm ambulance > epitympanic). Weigh against clinical findings.
+6. Blood glucose if mental status is altered.
 
 ### Treatment and Interventions
 1. **All patients:** remove from cold, cut off wet clothing, dry, insulate from ground, wrap with vapor barrier, warm the ambulance to **≥ 24°C (75°F)**.
@@ -59,7 +67,7 @@ description: "Stop heat loss, handle gently, rewarm with barrier-protected heat,
 ## Notes & Educational Pearls
 ### Key Considerations
 * **Not dead until warm.** Fixed pupils, apparent rigor, and lividity may not rule out resuscitation.
-* **Do not resuscitate:** obvious fatal injury, frozen (ice in airway), chest too rigid to compress, rescuer danger/exhaustion, avalanche burial ≥ 35 min with airway packed with snow/ice, or arrest clearly preceded the cold exposure with prolonged downtime.
+* **Do not resuscitate:** see Assessment step 2, and [Determination of Death](resus-determination-of-death.md).
 * **CPR:** standard compression rate. Advanced airway: ventilate at **half** the normal rate (target normal EtCO2).
 * **Defibrillation:** shock VF/VT once. If unsuccessful and core temp < 30°C (86°F), hold further shocks until rewarmed (per program guideline sources; AHA allows continued shocks alongside rewarming). Above 30°C, follow standard ACLS.
 * **Medications:** withhold until > 30°C (86°F); double dosing intervals from 30–35°C, then normal intervals.
