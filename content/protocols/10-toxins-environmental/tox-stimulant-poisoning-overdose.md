@@ -36,8 +36,17 @@ description: "Sympathomimetic toxicity: monitor, 12-lead, glucose and temperatur
 2. **Hyperthermia:** start external cooling (ice packs to axillae and groin).
 3. **Chest pain:** treat as ACS per [Chest Pain / ACS / STEMI](cv-chest-pain-acs-stemi.md). Nitroglycerin SL every 3–5 min while SBP > 100 until pain resolves; benzodiazepines help (vasospasm is common).
 4. Shortness of breath: consider atypical ACS; O2 to SpO2 94–98%.
-5. **Agitation: benzodiazepines preferred**; consider **ketamine for delirium with agitated behavior.** Use the least restraint needed. See [Agitated or Violent Patient](medical-agitated-violent-behavioral.md).
-    1. With haloperidol or droperidol, monitor the QT (monitor or 12-lead).
+5. **Agitation:** benzodiazepine preferred. Use the least restraint needed. See [Agitated or Violent Patient](medical-agitated-violent-behavioral.md).
+    1. Adult (choose one):
+        * **Diazepam** 5 mg IV or 10 mg IM
+        * **Lorazepam** 2 mg IV or 4 mg IM
+        * **Midazolam** 5 mg IV, IM, or IN
+    2. Pediatric (choose one):
+        * **Diazepam** 0.05–0.1 mg/kg IV (max 5 mg) or 0.1–0.2 mg/kg IM (max 10 mg)
+        * **Lorazepam** 0.05 mg/kg IV/IM (max 2 mg)
+        * **Midazolam** 0.05–0.1 mg/kg IV, 0.1–0.15 mg/kg IM, or 0.3 mg/kg IN (max 5 mg)
+    3. **Delirium with agitated behavior:** **Ketamine** 2 mg/kg IV or 4 mg/kg IM (pediatric 1 mg/kg IV or 3 mg/kg IM).
+    4. With haloperidol or droperidol, monitor the QT (monitor or 12-lead).
 6. **Antiemetic** (consider prophylactically):
     1. Adult: **ondansetron** 4–8 mg slow IV over 2–5 min, 4–8 mg IM, or 8 mg ODT.
     2. Pediatric: **ondansetron** 0.15 mg/kg slow IV over 2–5 min.
