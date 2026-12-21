@@ -235,6 +235,14 @@ header .ib:focus-visible { outline-color: var(--orange); }
 .zb { border: 2px solid rgba(0,0,0,.25); border-radius: 10px; padding: 8px 4px; cursor: pointer; font-weight: 800; font-size: .9rem; line-height: 1.15; background: var(--zc); color: var(--zt); }
 .zb small { display: block; font-weight: 600; font-size: .74rem; opacity: .9; }
 .zb.on { outline: 3px solid var(--text); outline-offset: 2px; }
+.npbar { margin: 4px 0 10px; }
+.npbar .btn { width: 100%; }
+.npst { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--field); font-size: .9rem; font-weight: 600; }
+.npst[hidden] { display: none; }
+.npst button, .clr { border: 1px solid var(--field); background: var(--card); color: var(--text); border-radius: 99px; padding: 5px 12px; font-weight: 700; font-size: .8rem; cursor: pointer; }
+.thead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.thead > h2 { margin: 10px auto 6px 0; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
+.clr { flex: none; background: var(--bg); }
 .btn2 { display: block; width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--field); background: var(--bg); color: var(--text); font-weight: 700; font-size: .9rem; cursor: pointer; }
 .zgrid[hidden] { display: none; }
 .pzu { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-size: .86rem; }
@@ -691,7 +699,10 @@ function tools() {
 
   var refs = items.filter(function (i) { return i.t === 'r'; }).sort(function (a, b) { return (a.ord - b.ord) || byTitle(a, b); });
   var refHtml = refs.length ? '<div class="group"><h2 class="ghead">Quick reference</h2>' + refs.map(function (r) { return row(r, r.desc ? '<span class="snip">' + esc(r.desc) + '</span>' : ''); }).join('') + '</div>' : '';
-  view.innerHTML = '<h1 class="sr-only">Tools</h1>' + refHtml + '<nav class="jumps" aria-label="Jump to tool"><button data-j="t-wt">Weight</button><button data-j="t-pz">Peds zones</button><button data-j="t-ml">mL calculator</button><button data-j="t-dr">Drip rate</button><button data-j="t-bf">Burn fluids</button><button data-j="t-map">MAP</button></nav>' +
+  view.innerHTML = '<h1 class="sr-only">Tools</h1>' +
+    '<div class="npbar"><button class="btn" id="np" type="button">New patient: clear all tools</button>' +
+    '<div class="npst" id="npst" hidden><span>All tools cleared.</span><button id="npundo" type="button">Undo</button></div></div>' + refHtml +
+    '<nav class="jumps" aria-label="Jump to tool"><button data-j="t-wt">Weight</button><button data-j="t-pz">Peds zones</button><button data-j="t-ml">mL calculator</button><button data-j="t-dr">Drip rate</button><button data-j="t-bf">Burn fluids</button><button data-j="t-map">MAP</button></nav>' +
     w + pz + ml + dr + bf + mp + '<div class="card hint">Check every result against the order and the drug label before giving anything.</div>';
   view.querySelectorAll('.jumps button').forEach(function (b) { b.onclick = function () { jumpTo($(b.dataset.j)); }; });
 
@@ -898,7 +909,50 @@ function tools() {
   }
   $('pzt').onclick = function () { showZones(!calc.pzOpen); };
   if (calc.pzOpen) showZones(true);
-  runMl(); runDrip(); runBurn(); runMap(); runPeds();
+
+  /* clearing: a Clear button on each tool, and New patient for everything (with undo) */
+  var WEIGHT_IDS = ['kg', 'lb', 'mkg', 'ikg', 'bkg'];
+  function runAll() { runMl(); runDrip(); runBurn(); runMap(); runPeds(); }
+  function fieldsIn(root) { return [].filter.call(root.querySelectorAll('input, select'), function (el) { return WEIGHT_IDS.indexOf(el.id) < 0; }); }
+  function resetEl(el) {
+    if (el.type === 'checkbox') el.checked = el.defaultChecked;
+    else if (el.tagName === 'SELECT') { var i = [].findIndex.call(el.options, function (o) { return o.defaultSelected; }); el.selectedIndex = i < 0 ? 0 : i; }
+    else el.value = el.defaultValue;
+    el.setAttribute('aria-invalid', 'false');
+    var e = $(el.id + '-err'); if (e) e.textContent = '';
+  }
+  function setMode(m) { var b = view.querySelector('#t-dr .seg button[data-m="' + m + '"]'); if (b && mode !== m) b.click(); }
+  view.querySelectorAll('.card.tool').forEach(function (card) {
+    var h = card.querySelector('h2'), wrap = document.createElement('div'), b = document.createElement('button');
+    var weightCard = card.id === 't-wt' || card.id === 't-pz';
+    wrap.className = 'thead'; h.parentNode.insertBefore(wrap, h); wrap.appendChild(h);
+    b.className = 'clr'; b.type = 'button'; b.textContent = weightCard ? 'Clear weight' : 'Clear';
+    b.setAttribute('aria-label', weightCard ? 'Clear the patient weight in every tool' : 'Clear ' + h.textContent);
+    wrap.appendChild(b);
+    b.onclick = function () {
+      hideNp();
+      if (weightCard) { pzPrev = null; setKg(''); }
+      else { fieldsIn(card).forEach(resetEl); if (card.id === 't-dr') setMode('fluid'); runAll(); }
+    };
+  });
+  var npSnap = null;
+  function hideNp() { $('npst').hidden = true; npSnap = null; }
+  $('np').onclick = function () {
+    var all = fieldsIn(view);
+    npSnap = { kg: calc.kg, mode: mode, zones: !!calc.pzOpen, groups: pzOpen.slice(),
+      vals: all.map(function (el) { return [el, el.type === 'checkbox' ? el.checked : el.value]; }) };
+    all.forEach(resetEl); setMode('fluid'); showZones(false); pzOpen = ['Resuscitation']; pzPrev = null; setKg('');
+    $('npst').hidden = false; $('npundo').focus();
+    announce('All tools cleared for a new patient');
+  };
+  $('npundo').onclick = function () {
+    var s = npSnap; if (!s) return;
+    s.vals.forEach(function (p) { if (p[0].type === 'checkbox') p[0].checked = p[1]; else p[0].value = p[1]; });
+    setMode(s.mode); showZones(s.zones); pzOpen = s.groups; hideNp(); setKg(s.kg);
+    announce('Previous patient restored');
+  };
+  view.querySelectorAll('.card.tool').forEach(function (c) { c.addEventListener('input', function () { if (npSnap) hideNp(); }); });   // the undo offer ends once anything new is typed
+  runAll();
 }
 var ABOUT = items.filter(function (i) { return i.t === 'a'; })[0];
 $('foot').innerHTML = disclaimer();
