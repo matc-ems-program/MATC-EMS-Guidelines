@@ -230,6 +230,24 @@ header .ib:focus-visible { outline-color: var(--orange); }
 .tool .ferr { color: var(--bad); font-size: .8rem; font-weight: 600; margin-top: 3px; }
 .tool .ferr:empty { display: none; }
 .tool input[aria-invalid=true] { border: 2px solid var(--bad); }
+/* pediatric colour zones */
+.zgrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 10px; }
+.zb { border: 2px solid rgba(0,0,0,.25); border-radius: 10px; padding: 8px 4px; cursor: pointer; font-weight: 800; font-size: .9rem; line-height: 1.15; background: var(--zc); color: var(--zt); }
+.zb small { display: block; font-weight: 600; font-size: .74rem; opacity: .9; }
+.zb.on { outline: 3px solid var(--text); outline-offset: 2px; }
+.zhead { background: var(--zc); color: var(--zt); border: 1px solid rgba(0,0,0,.2); border-radius: 8px; padding: 8px 10px; font-size: .95rem; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: .9rem; }
+.kv dt { color: var(--muted); font-weight: 700; }
+.kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+.pzg { margin-top: 12px; border-top: 1px solid var(--line); }
+.pzg > summary { cursor: pointer; padding: 10px 0 4px; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.pzd { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.pzg > summary + .pzd { border-top: 0; }
+.pzn { font-weight: 700; font-size: .92rem; }
+.pzn .muted { font-weight: 500; font-size: .78rem; }
+.pzv { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.pzv .cap { font-size: .68rem; font-weight: 800; color: var(--bad); text-transform: uppercase; }
+.pzb { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); }
 .muted { color: var(--muted); font-size: .86rem; }
 .hint { color: var(--muted); font-size: .8rem; margin-top: 8px; }
 .card.hint { padding: 10px 14px; }
@@ -504,7 +522,88 @@ function saved() {
   view.innerHTML = h;
   var b = $('inst'); if (b) b.onclick = function () { installEvt.prompt(); installEvt = null; };
 }
-/* ---------- tools: weight, mL calculator, drip rate ---------- */
+/* pediatric colour zones. Weight bands and colours follow standard length-based tapes; equipment sizes follow
+   common PALS / length-based tape charts (verify against your own tape and service's equipment). */
+var EQ = ['ETT (cuffed)', 'ETT (uncuffed)', 'ETT depth at lip', 'Blade', 'i-gel', 'OPA', 'Suction', 'IV catheter', 'BVM'];
+var ZONES = [
+  { n: 'Gray', c: '#8a8f94', tc: '#fff', min: 3, max: 6, r: '3–5', w: 4, age: 'Newborn', v: ['100–205', '30–53', '67–84', 60],
+    eq: ['3.0', '3.0–3.5', '9–9.5 cm', 'Miller 0–1', '1', '40–50 mm', '6–8 Fr', '22–24 g', 'Infant'] },
+  { n: 'Pink', c: '#f29ac1', tc: '#3a0d22', min: 6, max: 8, r: '6–7', w: 6.5, age: '3–6 mo', v: ['100–180', '30–53', '72–104', 70],
+    eq: ['3.0', '3.5', '10–10.5 cm', 'Miller 1', '1.5', '50 mm', '8 Fr', '22–24 g', 'Infant'] },
+  { n: 'Red', c: '#d0312d', tc: '#fff', min: 8, max: 10, r: '8–9', w: 8.5, age: '7–10 mo', v: ['100–180', '30–53', '72–104', 70],
+    eq: ['3.0', '3.5', '10.5–11 cm', 'Miller 1', '1.5', '50 mm', '8 Fr', '22–24 g', 'Infant'] },
+  { n: 'Purple', c: '#7a3e9d', tc: '#fff', min: 10, max: 12, r: '10–11', w: 10.5, age: '11–18 mo', v: ['98–140', '22–37', '86–106', 72],
+    eq: ['3.5', '4.0', '11–12 cm', 'Miller 1', '1.5–2', '60 mm', '10 Fr', '20–24 g', 'Child'] },
+  { n: 'Yellow', c: '#f2cf1d', tc: '#2b2400', min: 12, max: 15, r: '12–14', w: 13, age: '19–35 mo', v: ['98–140', '22–37', '86–106', 74],
+    eq: ['4.0', '4.5', '12.5–13.5 cm', 'Miller 2', '2', '60 mm', '10 Fr', '18–22 g', 'Child'] },
+  { n: 'White', c: '#ffffff', tc: '#111', min: 15, max: 19, r: '15–18', w: 16.5, age: '3–4 yr', v: ['80–120', '20–28', '89–112', 76],
+    eq: ['4.5', '5.0', '14–15 cm', 'Miller 2', '2', '60 mm', '10 Fr', '18–22 g', 'Child'] },
+  { n: 'Blue', c: '#1f6fd1', tc: '#fff', min: 19, max: 24, r: '19–23', w: 21, age: '5–6 yr', v: ['75–118', '18–25', '97–115', 80],
+    eq: ['5.0', '5.5', '15.5–16.5 cm', 'Miller or Mac 2', '2', '70 mm', '10 Fr', '18–20 g', 'Child'] },
+  { n: 'Orange', c: '#f07c12', tc: '#2b1300', min: 24, max: 30, r: '24–29', w: 26.5, age: '7–9 yr', v: ['75–118', '18–25', '97–115', 84],
+    eq: ['5.5', '6.0', '17–18 cm', 'Miller or Mac 2', '2.5', '80 mm', '10 Fr', '18–20 g', 'Child'] },
+  { n: 'Green', c: '#2e8b3d', tc: '#fff', min: 30, max: 36.01, r: '30–36', w: 33, age: '10–12 yr', v: ['75–118', '18–25', '97–115', 90],
+    eq: ['6.0', '6.5', '18.5–19.5 cm', 'Miller or Mac 2–3', '2.5–3', '80 mm', '10–12 Fr', '16–20 g', 'Child / small adult'] }
+];
+function sig(v) { return v >= 100 ? Math.round(v) : v >= 10 ? +v.toFixed(1) : +v.toPrecision(2); }   // 2 significant figures under 10
+var pzOpen = ['Resuscitation'];
+function zoneFor(kg) { return ZONES.filter(function (z) { return kg >= z.min && kg < z.max; })[0]; }
+/* k: [low, high] per kg; u: unit; max/min: dose caps; ml: concentration per mL for a volume; b: basis shown under the dose; f: fixed weight-band dose */
+function J(lo, hi, mx) { return function (kg) { return Math.round(Math.min(lo * kg, mx)) + (hi ? '–' + Math.round(Math.min(hi * kg, mx)) : '') + ' J'; }; }
+var PDOSE = [
+  ['Resuscitation', [
+    { n: 'Defibrillation', f: function (kg) { return '1st ' + J(2, 0, 360)(kg) + ' · 2nd ' + J(4, 0, 360)(kg) + ' · later ' + J(4, 10, 360)(kg); }, b: '2 J/kg, then 4 J/kg; later shocks 4 J/kg or more, max 10 J/kg or the adult dose. Use the nearest setting.' },
+    { n: 'Synchronized cardioversion', f: function (kg) { return '1st ' + J(0.5, 1, 360)(kg) + ' · then ' + J(2, 0, 360)(kg); }, b: '0.5–1 J/kg, then 2 J/kg (unstable SVT)' },
+    { n: 'Epinephrine 0.1 mg/mL', s: 'med-epinephrine', r: 'IV/IO', k: [0.01, 0.01], u: 'mg', max: 1, ml: 0.1, b: '0.01 mg/kg, max 1 mg, q 3–5 min' },
+    { n: 'Epinephrine push-dose 10 mcg/mL', s: 'med-epinephrine', r: 'IV/IO', k: [1, 1], u: 'mcg', max: 10, ml: 10, b: '0.001 mg/kg (1 mcg/kg = 0.1 mL/kg), max 10 mcg, q 3–5 min' },
+    { n: 'Amiodarone 1st', s: 'med-amiodarone', r: 'IV/IO arrest', k: [5, 5], u: 'mg', max: 300, b: '5 mg/kg bolus, max 300 mg' },
+    { n: 'Amiodarone repeat', s: 'med-amiodarone', r: 'IV/IO arrest', k: [5, 5], u: 'mg', max: 150, b: '5 mg/kg, max 150 mg; up to 3 doses in all' },
+    { n: 'Lidocaine', s: 'med-lidocaine', r: 'IV/IO arrest', k: [1, 1], u: 'mg', b: '1 mg/kg (alternative to amiodarone)' },
+    { n: 'Adenosine 1st', s: 'med-adenosine', r: 'rapid IV', k: [0.1, 0.1], u: 'mg', max: 6, b: '0.1 mg/kg, max 6 mg' },
+    { n: 'Adenosine 2nd', s: 'med-adenosine', r: 'rapid IV', k: [0.2, 0.2], u: 'mg', max: 12, b: '0.2 mg/kg, max 12 mg' },
+    { n: 'Atropine', s: 'med-atropine', r: 'IV', k: [0.02, 0.02], u: 'mg', min: 0.1, max: 0.5, b: '0.02 mg/kg, min 0.1 mg, max single 0.5 mg; may repeat once' },
+    { n: 'Sodium bicarbonate', s: 'med-sodium-bicarbonate', r: 'IV/IO', k: [1, 1], u: 'mEq', b: '1 mEq/kg. Not routine in arrest: hyperkalemia or sodium-channel blocker overdose' },
+    { n: 'Calcium chloride 10%', s: 'med-calcium-chloride-gluconate', r: 'IV', k: [20, 20], u: 'mg', max: 1000, b: '20 mg/kg, max 1 g. Not routine in arrest: hyperkalemia, hypocalcemia, CCB overdose' },
+    { n: 'Calcium gluconate 10%', s: 'med-calcium-chloride-gluconate', r: 'IV', k: [100, 100], u: 'mg', max: 3000, b: '100 mg/kg over 5 min (hyperkalemia arrest), max 3 g (MATC textbook); 60 mg/kg in CCB overdose' },
+    { n: 'Magnesium sulfate', s: 'med-magnesium-sulfate', r: 'IV over 10–20 min', k: [25, 50], u: 'mg', max: 2000, b: '25–50 mg/kg, max 2 g (torsades; not for routine arrest)' },
+    { n: 'Fluid bolus', r: 'IV/IO', k: [10, 20], u: 'mL', b: '10 or 20 mL/kg isotonic aliquots, reassess after each; 10 mL/kg if cardiogenic' }
+  ]],
+  ['Airway / RSI', [
+    { n: 'Ketamine', s: 'med-ketamine', r: 'IV induction', k: [1, 2], u: 'mg', b: '1–2 mg/kg' },
+    { n: 'Etomidate', s: 'med-etomidate', r: 'IV', k: [0.3, 0.3], u: 'mg', max: 20, b: '0.3 mg/kg, max 20 mg' },
+    { n: 'Midazolam', s: 'med-midazolam', r: 'IV induction', k: [0.05, 0.1], u: 'mg', b: '0.05–0.1 mg/kg' },
+    { n: 'Rocuronium', s: 'med-rocuronium', r: 'IV', k: [1, 1], u: 'mg', b: '1 mg/kg' },
+    { n: 'Succinylcholine', s: 'med-succinylcholine', r: 'IV', k: [1, 2], u: 'mg', max: 150, b: '1–2 mg/kg, max 150 mg' },
+    { n: 'Fentanyl (post-intubation)', s: 'med-fentanyl', r: 'IV', k: [1, 2], u: 'mcg', b: '1–2 mcg/kg' }
+  ]],
+  ['Seizure', [
+    { n: 'Midazolam', s: 'med-midazolam', r: 'IM/IN', k: [0.2, 0.2], u: 'mg', max: 10, b: '0.2 mg/kg, max 10 mg' },
+    { n: 'Midazolam', s: 'med-midazolam', r: 'IV/IO', k: [0.1, 0.1], u: 'mg', max: 4, b: '0.1 mg/kg, max 4 mg' },
+    { n: 'Lorazepam', s: 'med-lorazepam', r: 'IV/IO', k: [0.1, 0.1], u: 'mg', max: 4, b: '0.1 mg/kg, max 4 mg' },
+    { n: 'Diazepam', s: 'med-diazepam', r: 'IV/IO', k: [0.2, 0.2], u: 'mg', max: 10, b: '0.2 mg/kg slow IV, max 10 mg (5 mg/min)' }
+  ]],
+  ['Glucose & overdose', [
+    { n: 'Dextrose 10%', s: 'med-dextrose', r: 'IV', f: function (kg) { return kg < 6 ? sig(2 * kg) + ' mL (newborn 2 mL/kg)' : sig(5 * kg) + '–' + sig(10 * kg) + ' mL = ' + sig(0.5 * kg) + '–' + sig(kg) + ' g'; }, b: '0.5–1 g/kg = 5–10 mL/kg D10; newborns 2 mL/kg' },
+    { n: 'Glucagon', s: 'med-glucagon', r: 'IM/IN', f: function (kg) { return kg >= 20 ? '1 mg' : '0.5 mg'; }, b: '0.5 mg under 20 kg (or under 5 yr); 1 mg at 20 kg or more' },
+    { n: 'Naloxone', s: 'med-naloxone', r: 'IV/IM/IN', k: [0.1, 0.1], u: 'mg', max: 2, b: '0.1 mg/kg, max 2 mg IV/IM (4 mg IN)' }
+  ]],
+  ['Allergy & respiratory', [
+    { n: 'Epinephrine 1 mg/mL', s: 'med-epinephrine', r: 'IM', f: function (kg) { return kg >= 25 ? '0.3 mg' : '0.15 mg'; }, b: '0.15 mg under 25 kg; 0.3 mg at 25 kg or more' },
+    { n: 'Diphenhydramine', s: 'med-diphenhydramine', r: 'IV/IM/PO', k: [1, 1], u: 'mg', max: 50, b: '1 mg/kg, max 50 mg' },
+    { n: 'Dexamethasone', s: 'med-dexamethasone', r: 'PO/IV/IM', k: [0.6, 0.6], u: 'mg', max: 16, b: '0.6 mg/kg, max 16 mg' },
+    { n: 'Methylprednisolone', s: 'med-methylprednisolone', r: 'IV/IM', k: [2, 2], u: 'mg', max: 125, b: '2 mg/kg, max 125 mg' },
+    { n: 'Magnesium sulfate', s: 'med-magnesium-sulfate', r: 'IV over 10–15 min', k: [40, 40], u: 'mg', max: 2000, b: '40 mg/kg, max 2 g (bronchospasm)' }
+  ]],
+  ['Pain, fever & nausea', [
+    { n: 'Fentanyl', s: 'med-fentanyl', r: 'IN/IM/IV/IO', k: [1, 1], u: 'mcg', max: 100, b: '1 mcg/kg, max initial 100 mcg' },
+    { n: 'Morphine', s: 'med-morphine-sulfate', r: 'IM/IV/IO', k: [0.1, 0.1], u: 'mg', max: 10, b: '0.1 mg/kg, max initial 10 mg' },
+    { n: 'Ketamine (pain)', s: 'med-ketamine', r: 'IM/IV/IO', k: [0.25, 0.25], u: 'mg', max: 25, b: '0.25 mg/kg, max initial 25 mg' },
+    { n: 'Acetaminophen', s: 'med-acetaminophen', r: 'PO/IV', k: [15, 15], u: 'mg', max: 1000, b: '15 mg/kg, max 1 g' },
+    { n: 'Ibuprofen', s: 'med-ibuprofen', r: 'PO, 6 mo or older', k: [10, 10], u: 'mg', max: 600, b: '10 mg/kg, max 600 mg' },
+    { n: 'Ondansetron', s: 'med-ondansetron', r: 'IV/PO, 6 mo or older', k: [0.15, 0.15], u: 'mg', max: 4, b: '0.15 mg/kg, max 4 mg' }
+  ]]
+];
+/* ---------- tools: weight, peds colour zones, mL calculator, drip rate, burn fluids, MAP ---------- */
 var calc = { kg: '' };   // patient weight is kept for this session only, never saved
 var MASS = { mcg: 0.001, mg: 1, g: 1000 };
 function fmt(v, d) {
@@ -544,6 +643,13 @@ function tools() {
     '<div class="pair">' + fld('lb', 'Pounds', ' placeholder="lb"') + '<span class="eq" aria-hidden="true">=</span>' + fld('kg', 'Kilograms', ' placeholder="kg"') + '</div>' +
     '<div class="hint">Type in either box. 1 kg = 2.2046 lb. The kg weight fills in the calculators below.</div></div>';
 
+  var pz = '<div class="card tool" id="t-pz"><h2>Pediatric color zones</h2>' +
+    '<div class="hint" style="margin-top:0">Colors line up with standard length-based tapes. Tap a zone to use its weight, or enter a weight above.</div>' +
+    '<div class="zgrid" role="group" aria-label="Color zone">' + ZONES.map(function (z) {
+      return '<button class="zb" data-z="' + z.n + '" aria-pressed="false" style="--zc:' + z.c + ';--zt:' + z.tc + '">' + z.n + '<small>' + z.r + ' kg</small></button>'; }).join('') + '</div>' +
+    '<div class="out" id="pzo" role="status" aria-live="polite"></div>' +
+    '<div class="hint">Doses follow 2025 PALS first, then the updated MATC medication pages for drugs PALS doesn’t dose, and are capped at each listed maximum. Equipment sizes follow PALS and length-based tape charts. Measure with the tape itself; this does not replace it.</div></div>';
+
   var ml = '<div class="card tool" id="t-ml"><h2>Medication volume (mL)</h2>' +
     '<div class="row2">' + fld('md', 'Dose ordered') + sel('mu', 'Unit', ['mcg', 'mg', 'g', 'units', 'mEq'], 'mg') + '</div>' +
     '<label class="chk"><input id="mpk" type="checkbox"> Dose is per kg</label>' +
@@ -573,10 +679,15 @@ function tools() {
     '<div class="out" id="bo" role="status" aria-live="polite" aria-atomic="true"></div>' +
     '<div class="hint">4 mL × kg × % TBSA of Lactated Ringer’s over 24 hours, half in the first 8 hours from the time of burn. Count partial- and full-thickness burns only. Formula fluids are for 20% TBSA or more per the Burns guideline.</div></div>';
 
+  var mp = '<div class="card tool" id="t-map"><h2>Mean arterial pressure (MAP)</h2>' +
+    '<div class="pair">' + fld('msb', 'Systolic (mmHg)', ' placeholder="SBP"') + '<span class="eq" aria-hidden="true">/</span>' + fld('mdb', 'Diastolic (mmHg)', ' placeholder="DBP"') + '</div>' +
+    '<div class="out" id="mapo" role="status" aria-live="polite" aria-atomic="true"></div>' +
+    '<div class="hint">MAP = DBP + ⅓ × (SBP − DBP). Guideline targets: MAP 65 mmHg or more in shock and after ROSC; MAP above 120 is a pulmonary edema criterion for nitroglycerin. Children after ROSC: keep SBP and MAP above the 10th percentile for age (PALS 2025).</div></div>';
+
   var refs = items.filter(function (i) { return i.t === 'r'; }).sort(function (a, b) { return (a.ord - b.ord) || byTitle(a, b); });
   var refHtml = refs.length ? '<div class="group"><h2 class="ghead">Quick reference</h2>' + refs.map(function (r) { return row(r, r.desc ? '<span class="snip">' + esc(r.desc) + '</span>' : ''); }).join('') + '</div>' : '';
-  view.innerHTML = '<h1 class="sr-only">Tools</h1>' + refHtml + '<nav class="jumps" aria-label="Jump to tool"><button data-j="t-wt">Weight</button><button data-j="t-ml">mL calculator</button><button data-j="t-dr">Drip rate</button><button data-j="t-bf">Burn fluids</button></nav>' +
-    w + ml + dr + bf + '<div class="card hint">Check every result against the order and the drug label before giving anything.</div>';
+  view.innerHTML = '<h1 class="sr-only">Tools</h1>' + refHtml + '<nav class="jumps" aria-label="Jump to tool"><button data-j="t-wt">Weight</button><button data-j="t-pz">Peds zones</button><button data-j="t-ml">mL calculator</button><button data-j="t-dr">Drip rate</button><button data-j="t-bf">Burn fluids</button><button data-j="t-map">MAP</button></nav>' +
+    w + pz + ml + dr + bf + mp + '<div class="card hint">Check every result against the order and the drug label before giving anything.</div>';
   view.querySelectorAll('.jumps button').forEach(function (b) { b.onclick = function () { jumpTo($(b.dataset.j)); }; });
 
   // weight: two-way, shared with the other tools
@@ -585,7 +696,7 @@ function tools() {
     ['mkg', 'ikg', 'bkg'].forEach(function (id) { if (src !== id) $(id).value = v; });
     if (src !== 'kg') { $('kg').value = v; val('kg'); }
     if (src !== 'lb') { $('lb').value = v === '' ? '' : fmt(parseFloat(v) * 2.20462, 1); val('lb'); }
-    runMl(); runDrip(); runBurn();
+    runMl(); runDrip(); runBurn(); runPeds();
   }
   $('lb').oninput = function () { var lb = val('lb'); setKg(isFinite(lb) && lb !== '' ? String(+(lb / 2.20462).toFixed(1)) : '', 'lb'); };
   $('kg').oninput = function () { var k = val('kg'); setKg(isFinite(k) && k !== '' ? $('kg').value : '', 'kg'); };
@@ -708,7 +819,66 @@ function tools() {
       '<ol class="work">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
   }
   ['btb', 'bhr', 'bgv', 'df'].forEach(function (id) { $(id).addEventListener('input', runBurn); $(id).addEventListener('change', runBurn); });
-  runMl(); runDrip(); runBurn();
+
+  // mean arterial pressure: DBP + (SBP − DBP) / 3
+  function runMap() {
+    var o = $('mapo'); if (!o) return;
+    var sb = val('msb'), db = val('mdb');
+    if (!need(o, [sb, db], 'Enter the systolic and diastolic pressure.')) return;
+    if (db >= sb) { $('mdb').setAttribute('aria-invalid', 'true'); $('mdb-err').textContent = 'Diastolic must be lower than systolic.'; o.innerHTML = '<span class="bad">Check the field marked in red.</span>'; return; }
+    if (sb > 300 || db > 250) { o.innerHTML = '<span class="bad">That pressure is outside the possible range. Recheck the reading.</span>'; return; }
+    var pp = sb - db, map = db + pp / 3, flag = '';
+    if (map < 65) flag = '<div class="bad" style="margin-top:6px">Below 65 mmHg: hypoperfusion threshold. See the Shock and Post-ROSC guidelines.</div>';
+    else if (map > 120) flag = '<div class="bad" style="margin-top:6px">Above 120 mmHg: meets the pulmonary edema criterion for high-dose nitroglycerin. See Nitroglycerin.</div>';
+    o.innerHTML = '<div class="big">' + fmt(map, 0) + ' <small>mmHg</small></div>' +
+      '<div class="muted">BP ' + fmt(sb, 0) + '/' + fmt(db, 0) + ' · pulse pressure ' + fmt(pp, 0) + ' mmHg</div>' + flag +
+      '<ol class="work"><li>' + esc(fmt(db, 0) + ' + (' + fmt(sb, 0) + ' − ' + fmt(db, 0) + ') ÷ 3 = ' + fmt(map, 1) + ' mmHg') + '</li></ol>';
+  }
+  ['msb', 'mdb'].forEach(function (id) { $(id).addEventListener('input', runMap); });
+  // pediatric color zones: zone colours of standard length-based tapes; doses from the MATC medication pages
+  function runPeds() {
+    var o = $('pzo'); if (!o) return;
+    var kg = calc.kg === '' ? NaN : parseFloat(calc.kg), z = zoneFor(kg);
+    view.querySelectorAll('#t-pz .zb').forEach(function (b) { var on = !!z && b.dataset.z === z.n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    if (!isFinite(kg)) { o.innerHTML = '<span class="muted">Tap the color where the child’s heel lands on the tape, or enter a weight above.</span>'; return; }
+    var h = '';
+    if (z) {
+      h += '<div class="zhead" style="--zc:' + z.c + ';--zt:' + z.tc + '"><b>' + z.n + '</b> · ' + z.r + ' kg · ' + z.age + '</div>';
+      h += '<div class="muted" style="margin-top:6px">Doses for <b>' + fmt(kg, 1) + ' kg</b>' + (Math.abs(kg - z.w) < 0.01 ? ' (zone weight)' : '') + '</div>';
+      h += '<h3 class="sub2">Normal vitals</h3><dl class="kv">' +
+        '<dt>HR</dt><dd>' + z.v[0] + '</dd><dt>RR</dt><dd>' + z.v[1] + '</dd><dt>SBP</dt><dd>' + z.v[2] + '</dd><dt>Hypotension</dt><dd>SBP &lt; ' + z.v[3] + '</dd></dl>';
+      h += '<h3 class="sub2">Equipment</h3><dl class="kv">' + z.eq.map(function (e, i) { return '<dt>' + EQ[i] + '</dt><dd>' + e + '</dd>'; }).join('') + '</dl>';
+    } else {
+      h += '<div class="bad">' + (kg < 3 ? 'Under 3 kg: below the tape. Use neonatal resuscitation dosing.' : 'Over 36 kg: longer than the tape. Use adult equipment.') + '</div>' +
+        '<div class="muted" style="margin-top:6px">Doses below are for <b>' + fmt(kg, 1) + ' kg</b>, capped at each adult maximum.</div>';
+    }
+    h += PDOSE.map(function (g) {
+      return '<details class="pzg" data-g="' + g[0] + '"' + (pzOpen.indexOf(g[0]) >= 0 ? ' open' : '') + '><summary>' + g[0] + '</summary>' + g[1].map(function (d) { return doseRow(d, kg); }).join('') + '</details>';
+    }).join('');
+    o.innerHTML = h;
+    o.querySelectorAll('details').forEach(function (d) {   // remember which dose groups are open while the weight changes
+      d.ontoggle = function () { pzOpen = [].map.call(o.querySelectorAll('details[open]'), function (x) { return x.dataset.g; }); };
+    });
+  }
+  function doseRow(d, kg) {
+    var txt, capped = false, it = d.s ? bySlug['m/' + d.s] : null;
+    if (d.f) txt = d.f(kg);
+    else {
+      var lo = d.k[0] * kg, hi = d.k[1] * kg;
+      if (d.min) { lo = Math.max(lo, d.min); hi = Math.max(hi, d.min); }
+      if (d.max) { if (hi > d.max) capped = true; lo = Math.min(lo, d.max); hi = Math.min(hi, d.max); }
+      txt = sig(lo) + (hi > lo ? '–' + sig(hi) : '') + ' ' + d.u;
+      if (d.ml) txt += ' = ' + sig(lo / d.ml) + (hi > lo ? '–' + sig(hi / d.ml) : '') + ' mL';
+    }
+    var name = it ? '<a href="' + href(it) + '">' + esc(d.n) + '</a>' : esc(d.n);
+    return '<div class="pzd"><div class="pzn">' + name + (d.r ? ' <span class="muted">' + esc(d.r) + '</span>' : '') + '</div>' +
+      '<div class="pzv">' + esc(txt) + (capped ? ' <span class="cap">max</span>' : '') + '</div>' +
+      (d.b ? '<div class="pzb">' + esc(d.b) + '</div>' : '') + '</div>';
+  }
+  view.querySelectorAll('#t-pz .zb').forEach(function (b) {
+    b.onclick = function () { var z = ZONES.filter(function (x) { return x.n === b.dataset.z; })[0]; setKg(String(z.w)); };
+  });
+  runMl(); runDrip(); runBurn(); runMap(); runPeds();
 }
 var ABOUT = items.filter(function (i) { return i.t === 'a'; })[0];
 $('foot').innerHTML = disclaimer();
