@@ -16,5 +16,6 @@ description: Class Ib sodium-channel blocking antidysrhythmic used for shock-ref
 * **Dosing:**
 * **Cardiac Arrest:** 1 mg/kg IV/IO
 * **Tachycardia with a Pulse (Adult):** 1–1.5 mg/kg IV; repeat q 5 min to max 3 mg/kg
+* **Conscious IO patient:** 0.5 mg/kg slow IO, max 40 mg, for infusion pain
 * **Contraindications:** Stokes-Adams syndrome, Wolff-Parkinson-White syndrome, severe SA/AV/intraventricular heart block without pacemaker
 * **Protocols:** See: resus-cardiac-arrest, See: cv-tachycardia
