@@ -235,6 +235,10 @@ header .ib:focus-visible { outline-color: var(--orange); }
 .zb { border: 2px solid rgba(0,0,0,.25); border-radius: 10px; padding: 8px 4px; cursor: pointer; font-weight: 800; font-size: .9rem; line-height: 1.15; background: var(--zc); color: var(--zt); }
 .zb small { display: block; font-weight: 600; font-size: .74rem; opacity: .9; }
 .zb.on { outline: 3px solid var(--text); outline-offset: 2px; }
+.btn2 { display: block; width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--field); background: var(--bg); color: var(--text); font-weight: 700; font-size: .9rem; cursor: pointer; }
+.zgrid[hidden] { display: none; }
+.pzu { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-size: .86rem; }
+.pzu button { border: 1px solid var(--field); background: var(--card); color: var(--text); border-radius: 99px; padding: 5px 12px; font-weight: 700; cursor: pointer; }
 .zhead { background: var(--zc); color: var(--zt); border: 1px solid rgba(0,0,0,.2); border-radius: 8px; padding: 8px 10px; font-size: .95rem; }
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: .9rem; }
 .kv dt { color: var(--muted); font-weight: 700; }
@@ -546,7 +550,7 @@ var ZONES = [
     eq: ['6.0', '6.5', '18.5–19.5 cm', 'Miller or Mac 2–3', '2.5–3', '80 mm', '10–12 Fr', '16–20 g', 'Child / small adult'] }
 ];
 function sig(v) { return v >= 100 ? Math.round(v) : v >= 10 ? +v.toFixed(1) : +v.toPrecision(2); }   // 2 significant figures under 10
-var pzOpen = ['Resuscitation'];
+var pzOpen = ['Resuscitation'], pzPrev = null;
 function zoneFor(kg) { return ZONES.filter(function (z) { return kg >= z.min && kg < z.max; })[0]; }
 /* k: [low, high] per kg; u: unit; max/min: dose caps; ml: concentration per mL for a volume; b: basis shown under the dose; f: fixed weight-band dose */
 function J(lo, hi, mx) { return function (kg) { return Math.round(Math.min(lo * kg, mx)) + (hi ? '–' + Math.round(Math.min(hi * kg, mx)) : '') + ' J'; }; }
@@ -644,8 +648,9 @@ function tools() {
     '<div class="hint">Type in either box. 1 kg = 2.2046 lb. The kg weight fills in the calculators below.</div></div>';
 
   var pz = '<div class="card tool" id="t-pz"><h2>Pediatric color zones</h2>' +
-    '<div class="hint" style="margin-top:0">Colors line up with standard length-based tapes. Tap a zone to use its weight, or enter a weight above.</div>' +
-    '<div class="zgrid" role="group" aria-label="Color zone">' + ZONES.map(function (z) {
+    '<div class="hint" style="margin-top:0">Colors line up with standard length-based tapes. Open the zones and tap one to use its weight, or enter a weight above. The zones stay closed for weights over 36 kg.</div>' +
+    '<button class="btn2" id="pzt" aria-expanded="false" aria-controls="pzg">Show color zones</button>' +
+    '<div class="zgrid" id="pzg" role="group" aria-label="Color zone" hidden>' + ZONES.map(function (z) {
       return '<button class="zb" data-z="' + z.n + '" aria-pressed="false" style="--zc:' + z.c + ';--zt:' + z.tc + '">' + z.n + '<small>' + z.r + ' kg</small></button>'; }).join('') + '</div>' +
     '<div class="out" id="pzo" role="status" aria-live="polite"></div>' +
     '<div class="hint">Doses follow 2025 PALS first, then the updated MATC medication pages for drugs PALS doesn’t dose, and are capped at each listed maximum. Equipment sizes follow PALS and length-based tape charts. Measure with the tape itself; this does not replace it.</div></div>';
@@ -839,9 +844,11 @@ function tools() {
   function runPeds() {
     var o = $('pzo'); if (!o) return;
     var kg = calc.kg === '' ? NaN : parseFloat(calc.kg), z = zoneFor(kg);
+    if (kg > 36) showZones(false);   // adult-size weight: keep the colour buttons out of reach
+    var undo = pzPrev && pzPrev.to === calc.kg ? '<div class="pzu"><span>Weight changed from ' + esc(pzPrev.from) + ' kg to ' + esc(pzPrev.to) + ' kg.</span><button id="pzundo">Undo</button></div>' : '';
     view.querySelectorAll('#t-pz .zb').forEach(function (b) { var on = !!z && b.dataset.z === z.n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-    if (!isFinite(kg)) { o.innerHTML = '<span class="muted">Tap the color where the child’s heel lands on the tape, or enter a weight above.</span>'; return; }
-    var h = '';
+    if (!isFinite(kg)) { o.innerHTML = '<span class="muted">Open the color zones and tap the color where the child’s heel lands on the tape, or enter a weight above.</span>'; return; }
+    var h = undo;
     if (z) {
       h += '<div class="zhead" style="--zc:' + z.c + ';--zt:' + z.tc + '"><b>' + z.n + '</b> · ' + z.r + ' kg · ' + z.age + '</div>';
       h += '<div class="muted" style="margin-top:6px">Doses for <b>' + fmt(kg, 1) + ' kg</b>' + (Math.abs(kg - z.w) < 0.01 ? ' (zone weight)' : '') + '</div>';
@@ -856,6 +863,7 @@ function tools() {
       return '<details class="pzg" data-g="' + g[0] + '"' + (pzOpen.indexOf(g[0]) >= 0 ? ' open' : '') + '><summary>' + g[0] + '</summary>' + g[1].map(function (d) { return doseRow(d, kg); }).join('') + '</details>';
     }).join('');
     o.innerHTML = h;
+    var ub = $('pzundo'); if (ub) ub.onclick = function () { var f = pzPrev.from; pzPrev = null; setKg(f); };
     o.querySelectorAll('details').forEach(function (d) {   // remember which dose groups are open while the weight changes
       d.ontoggle = function () { pzOpen = [].map.call(o.querySelectorAll('details[open]'), function (x) { return x.dataset.g; }); };
     });
@@ -876,8 +884,20 @@ function tools() {
       (d.b ? '<div class="pzb">' + esc(d.b) + '</div>' : '') + '</div>';
   }
   view.querySelectorAll('#t-pz .zb').forEach(function (b) {
-    b.onclick = function () { var z = ZONES.filter(function (x) { return x.n === b.dataset.z; })[0]; setKg(String(z.w)); };
+    b.onclick = function () {
+      var z = ZONES.filter(function (x) { return x.n === b.dataset.z; })[0], was = calc.kg;
+      pzPrev = was !== '' && parseFloat(was) !== z.w ? { from: was, to: String(z.w) } : null;   // offer an undo when a tap replaces a typed weight
+      setKg(String(z.w));
+    };
   });
+  function showZones(on) {
+    calc.pzOpen = on;
+    $('pzg').hidden = !on;
+    $('pzt').setAttribute('aria-expanded', String(on));
+    $('pzt').textContent = on ? 'Hide color zones' : 'Show color zones';
+  }
+  $('pzt').onclick = function () { showZones(!calc.pzOpen); };
+  if (calc.pzOpen) showZones(true);
   runMl(); runDrip(); runBurn(); runMap(); runPeds();
 }
 var ABOUT = items.filter(function (i) { return i.t === 'a'; })[0];
